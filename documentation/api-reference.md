@@ -1,259 +1,120 @@
 # API Reference
 
-All API routes are located in `app/api/` and accept only `POST` requests. There is no authentication required -- these are public form submission endpoints.
+Four `POST` endpoints under `/api/*`. They are called by the site's own forms; there is no public API and no authentication. All responses are JSON.
+
+Common behaviour for **every** endpoint:
+
+| Concern | Behaviour |
+|---|---|
+| Body size | Rejected with **413** above the limit (100 KB; 20 KB newsletter; 62 MB apply) |
+| Honeypot | A filled hidden `website` field → **400** `Invalid submission` (contact, newsletter) |
+| CAPTCHA | If `TURNSTILE_SECRET_KEY` is set, the form must include `cf-turnstile-response`; missing/invalid/unverifiable → **400**. Unset → skipped |
+| Rate limit | **5 requests / hour / IP** and **3 / hour per recipient email**, else **429** `Too many requests. Please try again later.` (in-memory, resets on restart) |
+| Text fields | Trimmed, control characters removed (CR/LF never allowed in single-line fields), length-capped |
+| `locale` | Optional. One of `en de fr it da no nl`; the visitor confirmation email is sent in that language. Unknown/missing → `en`. Emails to the HBC team are always English |
+| Errors | `{ "error": "<message>" }`. A **500** is always generic (`An unexpected error occurred. Please try again later.`); `details` is added only when `NODE_ENV=development` |
+
+Two emails are sent per successful request: a notification to the HBC team (reply-to = visitor) and a confirmation to the visitor.
 
 ---
 
-## Contact Form
+## `POST /api/contact`
 
-### `POST /api/contact`
+`multipart/form-data`
 
-Handles general inquiries from the contact page. Sends a notification email to the office and a confirmation email to the sender.
+| Field | Required | Max | Notes |
+|---|---|---|---|
+| `name` | ✅ | 120 | |
+| `email` | ✅ | 254 | validated, lowercased |
+| `consent` | ✅ | | must be exactly `on` |
+| `company` | | 160 | |
+| `phone` | | 40 | |
+| `service` | | 120 | shown in the email subject |
+| `message` | | 5000 | newlines kept |
+| `locale`, `website`, `cf-turnstile-response` | | | see above |
 
-**Content-Type:** `multipart/form-data` (FormData)
-
-**Request Fields:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | string | Yes | Sender's full name |
-| `email` | string | Yes | Sender's email address |
-| `company` | string | No | Sender's company name |
-| `phone` | string | No | Sender's phone number |
-| `service` | string | No | Service of interest |
-| `message` | string | No | Inquiry message |
-| `consent` | string | Yes | Must be `"on"` (checkbox checked) |
-| `website` | string | No | Honeypot field -- must be empty |
-
-**Success Response (200):**
+Recipient: `CONTACT_RECIPIENT_EMAIL` (default `office@hbc-engineering.com`). From: `SMTP_FROM_CONTACT`.
 
 ```json
-{
-  "success": true,
-  "message": "Message sent successfully",
-  "officeEmailId": "<message-id@mxrouting.net>",
-  "senderEmailId": "<message-id@mxrouting.net>"
-}
+200 { "success": true, "message": "Message sent successfully" }
+400 { "error": "Missing required fields: name and email" }
+400 { "error": "Please enter a valid email address" }
+400 { "error": "You must agree to be contacted" }
 ```
 
-**Error Responses:**
+## `POST /api/newsletter`
 
-| Status | Condition | Response |
-|--------|-----------|----------|
-| 400 | Honeypot filled (bot) | `{ "error": "Invalid submission" }` |
-| 400 | Missing name or email | `{ "error": "Missing required fields: name and email" }` |
-| 400 | Consent not checked | `{ "error": "You must agree to be contacted" }` |
-| 500 | SMTP or server error | `{ "error": "An unexpected error occurred..." }` |
+`multipart/form-data`: `email` ✅, `locale`, `website`, `cf-turnstile-response`.
 
-**Emails sent:**
-1. **To office:** Subject `New Contact Form: {service} - {name}`, Reply-To set to sender
-2. **To sender:** Subject `We received your message - HBC Group`
+Recipient: `NEWSLETTER_RECIPIENT_EMAIL`. The office receives the address to add to the list; the subscriber receives a welcome email. (There is no mailing-list integration: adding to a list is manual.)
+
+```json
+200 { "success": true, "message": "Thank you for subscribing to our newsletter!" }
+400 { "error": "Email is required" }  |  { "error": "Please enter a valid email address" }
+```
+
+## `POST /api/corporate`
+
+`application/json` (meeting request)
+
+| Field | Required | Max |
+|---|---|---|
+| `name` ✅, `email` ✅ | | 120 / 254 |
+| `consent` ✅ | | `true`, `"on"` or `"true"` |
+| `company`, `phone`, `topic`, `size`, `date`, `time` | | 160 / 40 / 160 / 60 / 40 / 40 |
+| `message` | | 5000 |
+| `locale`, `cf-turnstile-response` | | |
+
+Recipient: `CORPORATE_RECIPIENT_EMAIL`.
+
+```json
+200 { "success": true, "message": "Meeting request sent successfully" }
+400 { "error": "Invalid request body" }                       // malformed JSON
+400 { "error": "You must agree to the privacy policy" }
+```
+
+## `POST /api/apply`
+
+`multipart/form-data` (job application)
+
+| Field | Required | Notes |
+|---|---|---|
+| `name`, `email`, `phone` | ✅ | |
+| `cv` | ✅ | one file: `pdf`, `doc`, `docx` |
+| `files` | | up to **5** additional files: `pdf doc docx png jpg jpeg zip` |
+| `phoneCountryCode`, `profile`, `addressStreet`, `addressLine2`, `addressCity`, `addressRegion`, `addressPostal`, `addressCountry`, `coverLetter`, `signature` | | `profile` must be an http(s) URL, otherwise it is dropped |
+| `position` | | job title; HR receives this (English) |
+| `slug` | | job slug (`[a-z0-9-]` only); used for the application ID and to localize the title in the applicant's email |
+| `locale`, `cf-turnstile-response` | | |
+
+Every file is checked **on the server**: allowed extension, ≤ **10 MB** each. File names are sanitised before being used as attachment names.
+
+Recipient: `APPLICATION_RECIPIENT_EMAIL` (default `careers@hbc-engineering.com`) with the files attached. From: `SMTP_FROM`.
+
+```json
+200 { "success": true, "message": "Application submitted successfully", "applicationId": "industrial-mechanic-1794766807535" }
+400 { "error": "Missing required fields: name, email, or phone" }
+400 { "error": "CV is required" }
+400 { "error": "File type not allowed: .exe" }
+400 { "error": "Each file must be 10MB or less" }
+400 { "error": "Up to 5 additional files are allowed" }
+```
+
+`applicationId` is the same ID printed in both emails; the apply form passes it to the thank-you page.
 
 ---
 
-## Job Application
+## Testing the endpoints
 
-### `POST /api/apply`
+```bash
+# validation (nothing is sent)
+curl -i -X POST localhost:3000/api/contact -F name=A -F email=a@b.co        # 400 consent
 
-Handles job applications with file uploads. Sends application with attachments to HR and a confirmation email to the applicant.
-
-**Content-Type:** `multipart/form-data` (FormData)
-
-**Request Fields:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | string | Yes | Applicant's full name |
-| `email` | string | Yes | Applicant's email |
-| `phoneCountryCode` | string | No | Phone country code (e.g., `+1`) |
-| `phone` | string | Yes | Phone number |
-| `profile` | string | No | LinkedIn/portfolio URL |
-| `addressStreet` | string | No | Street address |
-| `addressLine2` | string | No | Address line 2 |
-| `addressCity` | string | No | City |
-| `addressRegion` | string | No | State/region |
-| `addressPostal` | string | No | Postal code |
-| `addressCountry` | string | No | Country |
-| `position` | string | No | Position title |
-| `coverLetter` | string | No | Cover letter text |
-| `slug` | string | No | Job slug (used in application ID) |
-| `signature` | string | No | Digital signature text |
-| `cv` | File | Yes | CV file (PDF, DOC, DOCX) |
-| `files` | File[] | No | Additional documents (up to 5) |
-
-**File Constraints:**
-- CV: Max 10MB, required
-- Additional files: Max 10MB each, up to 5 files
-- Allowed types: PDF, DOC, DOCX, PNG, JPG, JPEG, ZIP
-
-**Success Response (200):**
-
-```json
-{
-  "success": true,
-  "message": "Application submitted successfully",
-  "hrEmailId": "<message-id@mxrouting.net>",
-  "applicantEmailId": "<message-id@mxrouting.net>"
-}
+# full flow without real email: run the sink, point the app at it
+node scripts/smtp-sink.mjs /tmp/mails &
+SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_SECURE=false SMTP_USER=u SMTP_PASSWORD=p npm run dev
+curl -X POST localhost:3000/api/contact -F name=Ann -F email=ann@example.com -F consent=on -F locale=de
+ls /tmp/mails            # two .eml files; the confirmation is in German
 ```
 
-**Error Responses:**
-
-| Status | Condition | Response |
-|--------|-----------|----------|
-| 400 | Missing name, email, or phone | `{ "error": "Missing required fields: name, email, or phone" }` |
-| 400 | No CV file | `{ "error": "CV is required" }` |
-| 500 | SMTP or server error | `{ "error": "An unexpected error occurred..." }` |
-
-**Emails sent:**
-1. **To HR:** Subject `New Application: {position} - {name}`, with file attachments, Reply-To set to applicant
-2. **To applicant:** Subject `Application Received - {position} at HBC Group`, includes application ID and next steps timeline
-
-**Application ID format:** `{slug}-{timestamp}` (e.g., `industrial-electrician-1709913600000`)
-
----
-
-## Corporate Meeting Request
-
-### `POST /api/corporate`
-
-Handles corporate/B2B meeting scheduling requests. Sends notification to the corporate team and confirmation to the requester.
-
-**Content-Type:** `application/json`
-
-**Request Body:**
-
-```json
-{
-  "name": "John Smith",
-  "email": "john@company.com",
-  "company": "ACME Corp",
-  "phone": "+1-555-0123",
-  "topic": "Industrial Maintenance",
-  "size": "50-200 employees",
-  "date": "2025-03-15",
-  "time": "10:00 AM",
-  "message": "We'd like to discuss maintenance contracts.",
-  "consent": true
-}
-```
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | string | Yes | Contact's full name |
-| `email` | string | Yes | Contact's email |
-| `company` | string | No | Company name |
-| `phone` | string | No | Phone number |
-| `topic` | string | No | Meeting topic |
-| `size` | string | No | Company size |
-| `date` | string | No | Preferred meeting date |
-| `time` | string | No | Preferred meeting time |
-| `message` | string | No | Additional message |
-| `consent` | boolean | Yes | Must be `true` |
-
-**Success Response (200):**
-
-```json
-{
-  "success": true,
-  "message": "Meeting request sent successfully",
-  "officeEmailId": "<message-id@mxrouting.net>",
-  "senderEmailId": "<message-id@mxrouting.net>"
-}
-```
-
-**Error Responses:**
-
-| Status | Condition | Response |
-|--------|-----------|----------|
-| 400 | Missing name or email | `{ "error": "Missing required fields: name and email" }` |
-| 400 | Consent not given | `{ "error": "You must agree to the privacy policy" }` |
-| 500 | SMTP or server error | `{ "error": "An unexpected error occurred..." }` |
-
-**Emails sent:**
-1. **To corporate team:** Subject `New Meeting Request: {topic} - {name}`, Reply-To set to sender
-2. **To sender:** Subject `Meeting Request Received - HBC Group`
-
----
-
-## Newsletter Subscription
-
-### `POST /api/newsletter`
-
-Handles newsletter signups from the site footer. Sends notification to office and welcome email to subscriber.
-
-**Content-Type:** `multipart/form-data` (FormData)
-
-**Request Fields:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `email` | string | Yes | Subscriber's email address |
-| `website` | string | No | Honeypot field -- must be empty |
-
-**Email Validation:** Basic regex pattern `^[^\s@]+@[^\s@]+\.[^\s@]+$`
-
-**Success Response (200):**
-
-```json
-{
-  "success": true,
-  "message": "Thank you for subscribing to our newsletter!",
-  "notificationEmailId": "<message-id@mxrouting.net>",
-  "confirmationEmailId": "<message-id@mxrouting.net>"
-}
-```
-
-**Error Responses:**
-
-| Status | Condition | Response |
-|--------|-----------|----------|
-| 400 | Honeypot filled (bot) | `{ "error": "Invalid submission" }` |
-| 400 | Missing email | `{ "error": "Email is required" }` |
-| 400 | Invalid email format | `{ "error": "Please enter a valid email address" }` |
-| 500 | SMTP or server error | `{ "error": "An unexpected error occurred..." }` |
-
-**Emails sent:**
-1. **To office:** Subject `New Newsletter Subscription: {email}`
-2. **To subscriber:** Subject `Welcome to HBC Group Newsletter`
-
----
-
-## Common Patterns
-
-### Error Response in Development vs Production
-
-All API routes include environment-aware error details:
-
-```json
-// Development (NODE_ENV === "development")
-{
-  "error": "An unexpected error occurred. Please try again later.",
-  "details": "SMTP connection timeout after 30000ms"
-}
-
-// Production
-{
-  "error": "An unexpected error occurred. Please try again later."
-}
-```
-
-### SMTP Transport Configuration
-
-All routes create a Nodemailer transporter with the same configuration:
-
-```typescript
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,           // heracles.mxrouting.net
-  port: parseInt(process.env.SMTP_PORT), // 587
-  secure: process.env.SMTP_SECURE === "true", // false for 587
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASSWORD,
-  },
-});
-```
-
-### Bot Prevention
-
-Contact and newsletter forms use a honeypot field (`website`). If the field contains any value, the submission is rejected with HTTP 400.
+Automated coverage: `tests/routes.test.ts` (handlers with a mocked transport) and `scripts/smoke.mjs` (real server + sink).

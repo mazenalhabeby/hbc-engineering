@@ -38,14 +38,14 @@
 - [ ] Verified on desktop and mobile viewports
 - [ ] Checked all affected pages load without errors
 - [ ] Tested form submissions (if applicable)
-- [ ] Verified email delivery (if API changes)
+- [ ] Verified email delivery (if API changes; the SMTP sink in `scripts/smtp-sink.mjs` is enough)
 - [ ] Checked all 7 locales (if translation changes)
-- [ ] Build passes: `npm run build`
+- [ ] `npm run check` passes (lint + typecheck + tests); CI also runs the build, smoke test and Docker build
 
 ## Code Quality
 
-- [ ] No TypeScript errors
-- [ ] Lint passes: `npm run lint`
+- [ ] Tests added or updated for changed behaviour (`tests/`)
+- [ ] Internal links use `Link` from `@/i18n/navigation`
 - [ ] No `console.log` left in code
 - [ ] No secrets or credentials in code
 - [ ] New env vars added to `.env.local.example`

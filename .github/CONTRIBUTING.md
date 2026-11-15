@@ -36,7 +36,8 @@ Open http://localhost:3000
 | Utilities | camelCase | `lib/utils.ts` |
 | Hooks | `use-` prefix, kebab-case | `hooks/use-outside-click.tsx` |
 | Translations | locale code | `messages/en.json` |
-| Types | PascalCase | `types/shop.ts` |
+| Zod schemas | lowercase, one per form | `lib/schemas/contact.ts` |
+| Tests | `*.test.ts` in `tests/` | `tests/schemas.test.ts` |
 | Config | camelCase | `config/site.ts` |
 
 ### Component Pattern
@@ -93,7 +94,7 @@ return NextResponse.json(
 - Use `cn()` from `lib/utils.ts` for conditional classNames
 - Use `useTranslations()` for all user-facing text
 - Use `next/image` for all images (never raw `<img>`)
-- Use `next/link` for internal navigation
+- Use `Link` from `@/i18n/navigation` for internal navigation (**never `next/link`**: it drops the language prefix)
 - Use `next/font` for fonts (never external `<link>` tags)
 - Prefer `dynamic()` imports for heavy components
 - Keep animations accessible (respect `prefers-reduced-motion`)
@@ -125,25 +126,24 @@ Types:
 - docs: documentation only
 ```
 
-Examples from the project:
+Examples:
 ```
-add compact HBC Shop button to navbar
-update navbar: add Workwear shop button, remove Intelligent Building
-fix TypeScript error in FireProtectionBadge transition
-add fire-protection.tech floating badge with smooth animations
+add: Danish translation of the careers pages
+fix: navbar active item missing on direct page load
+refactor: extract shared pinned showcase component
+update: rate limit for the newsletter endpoint
 ```
 
 ### PR Process
 
 1. Create a feature branch from `main`
 2. Make your changes
-3. Run `npm run lint` to check for issues
-4. Run `npm run build` to verify the build succeeds
-5. Push your branch and open a PR
-6. Fill out the PR template
-7. Request review from a team member
-8. Merge after approval (squash or regular merge)
-9. Deployment happens automatically on push to `main`
+3. Run `npm run check` (lint + typecheck + tests); fix anything it reports
+4. Push your branch and open a PR: CI runs the same checks plus build, a smoke test and a Docker build
+5. Fill out the PR template
+6. Request review from a team member
+7. Merge after approval and green CI
+8. Deployment happens automatically on push to `main`, **only if CI passes**
 
 ---
 
@@ -151,90 +151,49 @@ add fire-protection.tech floating badge with smooth animations
 
 ### Add a New Page
 
-1. Create directory: `app/[locale]/my-page/`
-2. Create `page.tsx`:
+1. Create `app/[locale]/my-page/page.tsx`. Server component by default; call `setRequestLocale` so the page is pre-rendered per language:
    ```typescript
+   import { use } from 'react';
    import { useTranslations } from 'next-intl';
    import { setRequestLocale } from 'next-intl/server';
+   import { routeMetadata } from '@/lib/seo';
 
-   export default async function MyPage({ params }: { params: Promise<{ locale: string }> }) {
-     const { locale } = await params;
+   export const generateMetadata = routeMetadata('myPage', '/my-page');
+
+   export default function MyPage({ params }: { params: Promise<{ locale: string }> }) {
+     const { locale } = use(params);
      setRequestLocale(locale);
      const t = useTranslations('myPage');
-
      return <main>{t('title')}</main>;
    }
    ```
-3. Add translations to all 7 files in `messages/`:
-   ```json
-   {
-     "myPage": {
-       "title": "My Page Title"
-     }
-   }
-   ```
-4. Add route to `lib/urls.ts`:
-   ```typescript
-   myPage: { label: "myPage", href: "/my-page" },
-   ```
-5. Optionally add to navbar in `components/navbar/Navbar.tsx`
+   (For a **client** page, put the `generateMetadata` export in a sibling `layout.tsx`: see `app/[locale]/company/layout.tsx`.)
+2. Add the page text to **all 7** `messages/*.json` (`myPage.*`) **and** an entry `meta.pages.myPage` with `title` and `description` (about 150 characters).
+3. Add `'myPage'` to `PageKey` and `'/my-page'` to `PUBLIC_PATHS` in `lib/seo.ts` (this puts it in the sitemap with all language alternates).
+4. Add the route to `lib/urls.ts`; optionally add it to `components/navbar/Navbar.tsx`.
+5. `npm test`: the message tests tell you if a language is missing keys.
 
-### Add an API Endpoint
+### Add an API Endpoint / Form
 
-1. Create directory: `app/api/my-route/`
-2. Create `route.ts`:
-   ```typescript
-   import { NextRequest, NextResponse } from "next/server";
+Follow the existing four routes. Each one has the same shape:
 
-   export async function POST(request: NextRequest) {
-     try {
-       const data = await request.json();
-       // Validate and process
-       return NextResponse.json({ success: true }, { status: 200 });
-     } catch (error) {
-       return NextResponse.json(
-         { error: "An unexpected error occurred." },
-         { status: 500 }
-       );
-     }
-   }
-   ```
+1. **Schema:** `lib/schemas/<name>.ts` with Zod (`text()`, `requiredText()`, `emailField()`, `localeField` from `./common`). Use it in the browser form too.
+2. **Route:** `app/api/<name>/route.ts`: `tooLarge()` → parse → honeypot → `verifyTurnstile()` → `parseInput(schema, …)` → `guard()` → build emails → send. Copy `app/api/contact/route.ts`.
+3. **Email:** `lib/server/email/<name>.ts` returning `{ office, confirmation }`. Escape every user value with `esc()` (the layout helpers do it for you); visitor-facing wording goes in `messages/*.json` under `email.*`.
+4. **Tests:** add cases to `tests/routes.test.ts` and `tests/emails.test.ts`.
+5. **Docs:** add the endpoint to `documentation/api-reference.md`.
 
 ### Add a New Translation Key
 
-1. Decide on the namespace (e.g., `"myPage"`)
-2. Add the key to **all 7** message files:
-   - `messages/en.json`
-   - `messages/de.json`
-   - `messages/fr.json`
-   - `messages/it.json`
-   - `messages/da.json`
-   - `messages/no.json`
-   - `messages/nl.json`
-3. Use in component:
-   ```typescript
-   const t = useTranslations('myPage');
-   return <h1>{t('heading')}</h1>;
-   ```
+1. Add the key to **all 7** message files (`messages/en.json`, `de`, `fr`, `it`, `da`, `no`, `nl`) with the same placeholders (`{name}`) and tags (`<b>…</b>`).
+2. Use it: `const t = useTranslations('myPage'); t('heading')`.
+3. `npm test` fails with the exact locale/key if anything is missing, empty or has mismatched placeholders. Email strings must not contain `<` or `&`.
 
 ### Add a New Job Listing
 
-1. Edit `app/[locale]/careers/jobsData.ts`
-2. Add a new object to the `jobs` array:
-   ```typescript
-   {
-     slug: "my-job-slug",
-     title: "Job Title",
-     location: "Location",
-     type: "Full-Time",
-     summary: "Brief description...",
-     responsibilities: ["..."],
-     qualifications: ["..."],
-     benefits: ["..."],
-     tags: ["Tag1", "Tag2"],
-   }
-   ```
-3. The job detail and apply pages are generated automatically from the slug
+1. Add the English data to `app/[locale]/careers/jobsData.ts` (slug, title, responsibilities, qualifications, preferred, benefits, …). It is also the fallback.
+2. Add the same job under `careers.jobs.<slug>` in **all 7** `messages/*.json` (title, location, type, hours, travel, summary, tags, responsibilities, qualifications, preferred, benefits). `tests/messages.test.ts` fails if a locale is missing the content.
+3. The listing, detail page, apply page, sitemap entry and SEO metadata are generated from the slug.
 
 ### Add a shadcn/ui Component
 
@@ -256,4 +215,7 @@ This adds the component to `components/ui/` and installs any required Radix prim
 - [ ] No `dangerouslySetInnerHTML` with user input
 - [ ] External links have `rel="noopener noreferrer"`
 - [ ] Images use `next/image` component
-- [ ] New environment variables added to `.env.local.example`
+- [ ] New environment variables added to `.env.local.example` and the README table
+- [ ] Any new user-controlled value in an email goes through `esc()`
+- [ ] Internal links use `Link` from `@/i18n/navigation`
+- [ ] `npm run check` passes

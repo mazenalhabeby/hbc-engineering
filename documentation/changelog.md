@@ -4,6 +4,40 @@ Implementation history ordered newest to oldest.
 
 ---
 
+## 2026-11 - Security, platform and internationalization overhaul
+
+**Security hotfix**
+- Next.js patched (critical RCE advisory); production audit went from 10 vulnerabilities (1 critical) to 0
+- Form endpoints hardened: HTML escaping in emails, header-injection protection, server-side field/file validation, rate limiting (per IP and per recipient), body-size caps, shared SMTP transport
+- Removed the real SMTP password from `.env.local.example` (**rotate it; it remains in git history**), the personal Gmail fallback recipient, the IP-geolocation call and the hotlinked 404 image
+- Added security headers (nosniff, frame, referrer, permissions, HSTS)
+
+**Platform**
+- Next.js 15 → 16, Zod 3 → 4, react-hook-form resolvers 3 → 7, Nodemailer 7 → 10, Tailwind 4.3, three 0.187, Vitest 5; Node 22 in Docker/CI; `middleware.ts` → `proxy.ts`; flat ESLint config
+- Removed unused packages (`leva`, `qrcode`, `mini-svg-data-uri`, duplicate `motion`), dead components and leftover template content (an Aceternity timeline was live on the company page)
+- Dockerfile: Node 22, sharp musl binary chosen per architecture, `NEXT_PUBLIC_*` build args
+
+**Forms**
+- One Zod schema per form shared by browser and server (`lib/schemas`), one email layout + a template per form (`lib/server/email`), one mail transport; the four routes went from ~1,240 to ~170 lines
+- Optional Cloudflare Turnstile CAPTCHA on all forms
+- Application IDs now match across the HR email, the applicant's email and the thank-you page
+
+**Rendering and structure**
+- Home, careers, contact, fire protection and intelligent building are now pre-rendered (they were rendered per request); job pages are pre-rendered with real 404s
+- Large files split (apply form 1,149 → 444 lines + modules; IT form 885 → 510), duplicated pinned-showcase code shared, presentation pages moved to server components
+- All internal links now keep the visitor's language; navbar active state works on direct loads
+
+**Internationalization and SEO**
+- Careers job details, apply form, thank-you page and **visitor confirmation emails** translated into de, fr, it, da, no, nl
+- Localized titles/descriptions, canonical + hreflang, sitemap (98 URLs), robots, social preview image, Organization JSON-LD, manifest fix
+- Legal notice and privacy policy remain English-only (need a qualified legal translation)
+
+**Quality**
+- 155 automated tests (sanitizers, schemas, translation-file integrity, email templates, API routes), a 568-check smoke test with a fake SMTP server, CI pipeline (lint, types, tests, audit, build, smoke, Docker) that gates deploys, Dependabot
+- Documentation rewritten against the current code
+
+---
+
 ## 2025-02-22 - UI Refinements
 
 - Edited performance settings ("prefurmice")

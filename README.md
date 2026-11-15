@@ -1,142 +1,131 @@
 # HBC Engineering
 
-Multi-language corporate website for HBC Engineering -- industrial maintenance, fire protection, smart building systems, and IT solutions.
+Multi-language corporate website for HBC Engineering: industrial maintenance, fire protection, smart building systems and IT solutions. Seven languages, a careers portal with job applications, contact / meeting / newsletter forms, and a 3D logo.
 
-## Quick Start
+## Quick start
 
 ```bash
-git clone <REPO_URL>              # 1. Clone the repo
-cd hbc && npm install             # 2. Install dependencies
-cp .env.local.example .env.local  # 3. Set up environment
-# Edit .env.local with SMTP credentials
-npm run dev                       # 4. Start dev server
-open http://localhost:3000        # 5. Open in browser
+git clone <REPO_URL> && cd hbc
+npm install
+cp .env.local.example .env.local   # fill in SMTP credentials (see "Configuration")
+npm run dev                        # http://localhost:3000
 ```
 
-> **GitHub Access:** Go to [github.com/hbc-group](https://github.com/hbc-group) and find the **hbc** repository. You must be a member of the hbc-group organization. Contact your team lead for access.
+> **GitHub access:** the repository lives in the `hbc-group` GitHub organization. Ask your team lead for access.
+
+Requires **Node.js 22** (Node 20 is end-of-life; Next.js 16 needs ≥ 20.9).
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server (Turbopack) |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `next typegen` + `tsc --noEmit` (works from a fresh checkout) |
+| `npm test` | Unit + route tests (Vitest) |
+| `npm run test:smoke` | Smoke test against a running server (`BASE_URL=…`, optional `SINK_DIR=…`) |
+| `npm run check` | lint + typecheck + tests (run before pushing) |
 
 ## Architecture
 
 ```
-┌──────────────────────────────────────────────────┐
-│                 Client Browser                   │
-│  React 19 + Three.js + Framer Motion + Tailwind  │
-└────────────────────┬─────────────────────────────┘
-                     │ HTTPS
-┌────────────────────┼─────────────────────────────┐
-│              Next.js 15 Server                   │
-│                    │                             │
-│  ┌─────────────────┼──────────────────────┐      │
-│  │         Middleware (next-intl)          │      │
-│  │     Locale detection & routing         │      │
-│  └─────────────────┼──────────────────────┘      │
-│                    │                             │
-│     ┌──────────────┼──────────────┐              │
-│     │              │              │              │
-│  ┌──▼───┐   ┌──────▼─────┐  ┌────▼────┐         │
-│  │Pages │   │ API Routes │  │ Static  │         │
-│  │(SSR) │   │  (POST)    │  │ Assets  │         │
-│  └──────┘   └──────┬─────┘  └─────────┘         │
-│                    │                             │
-└────────────────────┼─────────────────────────────┘
-                     │ SMTP (port 587)
-              ┌──────▼──────┐
-              │   MXroute   │
-              │ Email SMTP  │
-              └─────────────┘
+Browser ── React 19, Framer Motion, Three.js, Tailwind 4
+   │
+   ▼
+Next.js 16 (App Router)
+   ├─ proxy.ts ........... next-intl locale detection / prefixing
+   ├─ app/[locale]/* ..... pages, pre-rendered per language (SSG)
+   ├─ app/api/* .......... form endpoints (contact, newsletter, corporate, apply)
+   ├─ app/sitemap.ts, robots.ts, og.png/ ... SEO
+   └─ lib/schemas, lib/server ... shared validation, mail, security
+   │
+   ▼  SMTP (nodemailer)
+MXroute mailbox → office inbox + a confirmation email to the visitor (in their language)
 ```
 
-## Tech Stack
+There is no database: every form submission becomes an email. See [documentation/architecture.md](documentation/architecture.md).
 
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Framework | Next.js (App Router, Turbopack) | 15.5.3 |
-| UI | React | 19.1.0 |
-| Language | TypeScript (strict) | 5.x |
-| Styling | Tailwind CSS + shadcn/ui | 4.x |
-| Animations | Framer Motion | 12.23.22 |
-| 3D | Three.js + React Three Fiber | 0.180.0 |
-| Forms | React Hook Form + Zod | 7.64.0 |
-| i18n | next-intl (7 languages) | 4.3.12 |
-| Email | Nodemailer (MXroute SMTP) | 7.0.11 |
-| CI/CD | GitHub Actions (SSH deploy) | -- |
+## Tech stack
 
-## Project Structure
+| | |
+|---|---|
+| Framework | Next.js **16.4** (App Router, Turbopack, `output: standalone`) |
+| UI | React **19.3**, Tailwind CSS **4.3**, shadcn/ui (Radix), Framer Motion **14** |
+| 3D | three **0.187** + @react-three/fiber **9.8** |
+| Forms & validation | react-hook-form **7.9**, Zod **4.6** (schemas shared by browser and server) |
+| i18n | next-intl **4.15**, 7 languages |
+| Email | Nodemailer **10** (MXroute SMTP) |
+| Spam protection | honeypot + rate limiting + optional Cloudflare Turnstile |
+| Tests | Vitest **3**, smoke script, SMTP sink |
+| CI/CD | GitHub Actions → SSH deploy of a Docker image |
+
+## Languages
+
+`en` (default, no URL prefix), `de`, `fr`, `it`, `da`, `no`, `nl` → `/contact`, `/de/contact`, `/fr/contact`, …
+
+Translations live in `messages/<locale>.json` (identical key sets, enforced by tests). The `email` namespace holds the visitor-facing email copy; emails to the HBC team are English.
+
+## Project structure
 
 ```
-hbc/
-├── app/
-│   ├── [locale]/              # Pages with i18n routing
-│   │   ├── page.tsx           # Home
-│   │   ├── industrial/        # Industrial maintenance
-│   │   ├── fire-protection/   # Fire protection
-│   │   ├── it-solutions/      # IT solutions
-│   │   ├── intelligent-building/
-│   │   ├── company/           # About
-│   │   ├── contact/           # Contact form
-│   │   ├── corporate/         # Meeting requests
-│   │   ├── careers/           # Job listings & applications
-│   │   └── privacy-policy/
-│   └── api/                   # REST endpoints
-│       ├── contact/           # POST - contact form
-│       ├── apply/             # POST - job application
-│       ├── corporate/         # POST - meeting request
-│       └── newsletter/        # POST - newsletter signup
-├── components/                # React components
-│   ├── ui/                    # shadcn/ui primitives
-│   ├── navbar/                # Navigation
-│   └── [feature components]
-├── i18n/                      # Internationalization config
-├── messages/                  # Translations (en, de, fr, it, da, no, nl)
-├── lib/                       # Utilities
-├── config/                    # Site configuration
-├── providers/                 # React providers
-├── styles/                    # Global CSS
-├── public/                    # Static assets (images, 3D models)
-└── .github/                   # CI/CD & templates
+app/
+├─ [locale]/            pages (home, company, industrial, fire-protection, intelligent-building,
+│                       it-solutions, contact, corporate, careers/…, legal, privacy-policy)
+├─ api/                 contact · newsletter · corporate · apply
+├─ og.png/route.tsx     social preview image
+├─ sitemap.ts · robots.ts
+components/             UI components (ui/ = shadcn primitives, navbar/, pinned-showcase/, Turnstile.tsx …)
+lib/
+├─ schemas/             Zod schemas per form (shared client + server)
+├─ server/              mail transport, email templates (email/), security (rate limit, escaping), Turnstile
+├─ sanitize.ts          pure helpers: esc, clean, isEmail, safeUrl
+└─ seo.ts               canonical URLs, hreflang, localized metadata helpers
+i18n/                   routing.ts (pure config) · navigation.ts (Link, useRouter …) · request.ts
+messages/               translations (7 files)
+tests/                  Vitest suites
+scripts/                smoke.mjs · smtp-sink.mjs · optimize-images.mjs
+.github/workflows/      ci.yml (checks) · deploy.yml (deploy, gated on CI)
 ```
 
-## Supported Languages
+## Configuration
 
-| Code | Language | URL Example |
-|------|----------|-------------|
-| `en` | English (default) | `/contact` |
-| `de` | German | `/de/contact` |
-| `fr` | French | `/fr/contact` |
-| `it` | Italian | `/it/contact` |
-| `da` | Danish | `/da/contact` |
-| `no` | Norwegian | `/no/contact` |
-| `nl` | Dutch | `/nl/contact` |
+Copy `.env.local.example` to `.env.local`. Never commit real credentials.
 
-## Scripts
+| Variable | Purpose |
+|---|---|
+| `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` `SMTP_USER` `SMTP_PASSWORD` | SMTP account used to send all email |
+| `SMTP_FROM`, `SMTP_FROM_CONTACT` | "From" for careers / other emails |
+| `CONTACT_RECIPIENT_EMAIL` `CORPORATE_RECIPIENT_EMAIL` `NEWSLETTER_RECIPIENT_EMAIL` `APPLICATION_RECIPIENT_EMAIL` | Where submissions go (default `office@` / `careers@hbc-engineering.com`) |
+| `OFFICE_EMAIL` `CAREERS_EMAIL` | Addresses shown in confirmation emails |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (**inlined at build time**) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Optional CAPTCHA; forms work without them |
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server with Turbopack |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `ANALYZE=true npm run build` | Bundle analysis |
+To test emails locally without sending anything real:
+
+```bash
+node scripts/smtp-sink.mjs /tmp/mails &          # fake SMTP server, writes .eml files
+SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_SECURE=false SMTP_USER=u SMTP_PASSWORD=p npm run dev
+```
+
+## Quality gates & deployment
+
+Every pull request runs `.github/workflows/ci.yml`: lint, typecheck, tests, `npm audit` (production, high+), build, a smoke test against the built server with a local SMTP sink, and a Docker build-and-run job. Pushing to `main` runs the same checks first and **deploys only if they pass** (`deploy.yml` → SSH → `/srv/hbc-site/deploy.sh`). Details: [documentation/deployment.md](documentation/deployment.md).
 
 ## Documentation
 
-Full documentation is in the [`documentation/`](./documentation/) folder:
-
-| Document | Description |
-|----------|-------------|
-| [README.md](./documentation/README.md) | Project overview & setup |
-| [architecture.md](./documentation/architecture.md) | System design & data flow |
-| [setup-guide.md](./documentation/setup-guide.md) | Full dev environment setup |
-| [api-reference.md](./documentation/api-reference.md) | All API endpoints |
-| [design-system.md](./documentation/design-system.md) | Colors, fonts, components |
-| [security.md](./documentation/security.md) | Security features |
-| [deployment.md](./documentation/deployment.md) | CI/CD & production |
-| [troubleshooting.md](./documentation/troubleshooting.md) | Common issues & fixes |
-| [changelog.md](./documentation/changelog.md) | Implementation history |
-
-## Contributing
-
-See [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for code conventions, git workflow, and how-to guides.
+| | |
+|---|---|
+| [architecture.md](documentation/architecture.md) | Rendering, i18n, form pipeline, SEO |
+| [api-reference.md](documentation/api-reference.md) | The four form endpoints |
+| [security.md](documentation/security.md) | Controls in place and known limits |
+| [careers.md](documentation/careers.md) | Job listings and the application flow |
+| [deployment.md](documentation/deployment.md) | CI/CD, Docker, environment |
+| [setup-guide.md](documentation/setup-guide.md) | Local environment |
+| [design-system.md](documentation/design-system.md) | Colors, fonts, components |
+| [troubleshooting.md](documentation/troubleshooting.md) | Common problems |
+| [changelog.md](documentation/changelog.md) | History |
+| [CONTRIBUTING.md](.github/CONTRIBUTING.md) | Conventions and workflow |
 
 ## License
 

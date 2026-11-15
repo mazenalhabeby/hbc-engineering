@@ -1,287 +1,92 @@
 # Architecture
 
-## System Overview
+## Overview
 
-HBC Engineering is a server-rendered Next.js application using the App Router with locale-based routing for internationalization. It has no database -- all data is hardcoded or submitted via email through SMTP.
-
-```
-                           ┌─────────────────────────────────────────────┐
-                           │              Client Browser                │
-                           │                                            │
-                           │  ┌──────────┐  ┌──────────┐  ┌─────────┐  │
-                           │  │ React UI │  │ 3D Logo  │  │ Framer  │  │
-                           │  │ (shadcn) │  │ (Three)  │  │ Motion  │  │
-                           │  └────┬─────┘  └────┬─────┘  └────┬────┘  │
-                           │       │             │             │        │
-                           │       └─────────────┼─────────────┘        │
-                           │                     │                      │
-                           └─────────────────────┼──────────────────────┘
-                                                 │
-                                    HTTPS (port 3000 dev)
-                                                 │
-                           ┌─────────────────────┼──────────────────────┐
-                           │              Next.js Server                │
-                           │                     │                      │
-                           │  ┌──────────────────┼───────────────────┐  │
-                           │  │           Middleware                  │  │
-                           │  │     (next-intl locale detection)     │  │
-                           │  └──────────────────┼───────────────────┘  │
-                           │                     │                      │
-                           │         ┌───────────┼───────────┐          │
-                           │         │           │           │          │
-                           │    ┌────▼───┐  ┌────▼───┐  ┌───▼────┐     │
-                           │    │ Pages  │  │  API   │  │ Static │     │
-                           │    │ (SSR/  │  │ Routes │  │ Assets │     │
-                           │    │  SSG)  │  │ (POST) │  │        │     │
-                           │    └────────┘  └───┬────┘  └────────┘     │
-                           │                    │                       │
-                           └────────────────────┼───────────────────────┘
-                                                │
-                                          SMTP (port 587)
-                                                │
-                                     ┌──────────▼──────────┐
-                                     │   MXroute SMTP      │
-                                     │   (Email Delivery)  │
-                                     │                     │
-                                     │  heracles.mxrouting │
-                                     │       .net          │
-                                     └─────────────────────┘
-```
-
----
-
-## Application Layers
-
-### 1. Middleware Layer
-
-**File:** `middleware.ts`
-
-The middleware intercepts every non-API, non-static request and handles locale detection/routing via `next-intl`.
-
-```typescript
-// middleware.ts
-import createMiddleware from 'next-intl/middleware';
-import { routing } from '@/i18n/routing';
-
-export default createMiddleware(routing);
-export const config = {
-  matcher: ['/((?!_next|.*\\..*|api).*)']
-};
-```
-
-**Request flow:**
-1. Request comes in (e.g., `/de/contact`)
-2. Middleware extracts locale from URL
-3. If locale is valid, sets it for the request
-4. If no locale in URL and locale is default (`en`), serves without prefix
-5. API routes (`/api/*`) and static files bypass middleware entirely
-
-### 2. Page Rendering Layer
-
-**Directory:** `app/[locale]/`
-
-All pages use the `[locale]` dynamic segment for i18n. Pages are a mix of Server Components (default) and Client Components (interactive parts).
-
-**Layout chain:**
-```
-app/[locale]/layout.tsx
-├── <html> with locale, fonts
-├── NextIntlClientProvider
-│   ├── HBCGrandLoaderFull (splash screen)
-│   ├── LenisProvider (smooth scrolling)
-│   │   ├── GlassyNavbar
-│   │   ├── {children} (page content)
-│   │   └── CinematicFooter
-│   └── FireProtectionBadge (floating)
-```
-
-**Page components load order:**
-1. Layout renders with navbar, footer, loader
-2. Page-specific content renders (Server Component)
-3. Client Components hydrate (forms, animations, 3D)
-4. Dynamic imports load lazily (FireProtectionBadge, sections)
-
-### 3. API Layer
-
-**Directory:** `app/api/`
-
-Four POST-only API routes handle form submissions. All follow the same pattern:
+A statically pre-rendered, seven-language marketing site on **Next.js 16 (App Router)** with four server endpoints that turn form submissions into emails. There is no database and no user accounts.
 
 ```
-Request → Validate → Create SMTP Transport → Send Email(s) → Response
+                      ┌────────────────────────────────────────────┐
+ Browser ───────────▶ │  proxy.ts  (next-intl: locale detection)   │
+                      └───────────────┬────────────────────────────┘
+                                      │
+              ┌───────────────────────┼───────────────────────────┐
+              ▼                       ▼                           ▼
+   app/[locale]/*  (SSG)      app/api/*  (dynamic)     sitemap · robots · og.png
+   pages per language         contact · newsletter     SEO endpoints (static)
+                              corporate · apply
+                                      │
+                                      ▼
+                         lib/server  (validate → limit → email)
+                                      │ SMTP
+                                      ▼
+                          MXroute → office inbox + visitor
 ```
 
-| Route | Input Format | Sends To | Confirmation |
-|-------|-------------|----------|-------------|
-| `/api/contact` | FormData | CONTACT_RECIPIENT_EMAIL | Yes, to sender |
-| `/api/apply` | FormData (multipart) | APPLICATION_RECIPIENT_EMAIL | Yes, to applicant |
-| `/api/corporate` | JSON | CORPORATE_RECIPIENT_EMAIL | Yes, to sender |
-| `/api/newsletter` | FormData | NEWSLETTER_RECIPIENT_EMAIL | Yes, to subscriber |
+## Routing and rendering
 
-Each API route:
-- Creates a new Nodemailer SMTP transporter per request
-- Sends styled HTML + plain text fallback emails
-- Sends confirmation email back to the user
-- Returns JSON with success status and email message IDs
+* **`proxy.ts`** (was `middleware.ts` before Next 16) runs next-intl's middleware. `localePrefix: "as-needed"`: English has no prefix, every other language does (`/de/contact`).
+* **Pre-rendering.** Every page under `app/[locale]` is generated at build time for all 7 languages (`generateStaticParams` in the layout). Server pages call `setRequestLocale(locale)`; without it next-intl falls back to per-request rendering. The apply form (`/careers/[slug]/apply`) is the one dynamic page. Job detail pages are pre-rendered via `generateStaticParams` over `jobsData.ts`.
+* **Server vs client components.** Presentation-only pages and sections are server components (fire protection, intelligent building, job detail, About, Values, …). Pages that use scroll animation, forms or `dynamic(..., { ssr: false })` are client components. Client pages get their metadata from a sibling `layout.tsx` (see SEO).
+* **Static assets** are cached immutably (`next.config.ts` headers); images go through `next/image` (AVIF/WebP, `sharp` in the Docker image).
 
-### 4. Internationalization Layer
+## Internationalization
 
-**Directory:** `i18n/` and `messages/`
+| Concern | Where |
+|---|---|
+| Locale list, default, prefix mode | `i18n/routing.ts` (pure config, safe anywhere) |
+| `Link`, `useRouter`, `usePathname` | `i18n/navigation.ts` |
+| Loading messages per request | `i18n/request.ts` |
+| Translations | `messages/<locale>.json` |
 
-```
-i18n/
-├── routing.ts      # Locale list, default, prefix strategy
-├── request.ts      # Server-side message loading
-└── navigation.ts   # Typed Link, useRouter, usePathname
+**Always use `Link` from `@/i18n/navigation` for internal links**, not `next/link`; the latter drops the language prefix. (`app/not-found.tsx` is the exception: it lives outside the language routes.)
 
-messages/
-├── en.json         # ~1190 lines of translations
-├── de.json
-├── fr.json
-├── it.json
-├── da.json
-├── no.json
-└── nl.json
-```
+`tests/messages.test.ts` enforces identical keys, matching placeholders and tags, no empty values, and that every message formats, across all locales. The `meta.*` namespace feeds page titles/descriptions; the `email.*` namespace feeds visitor emails.
 
-**Supported locales:** `en` (default), `de`, `fr`, `it`, `da`, `no`, `nl`
+Job content (responsibilities, qualifications, …) is in `messages/<locale>.json → careers.jobs.<slug>`, with English fallback data in `app/[locale]/careers/jobsData.ts`. **Legal notice and privacy policy are English-only** pending a qualified legal translation.
 
-**Locale prefix strategy:** `as-needed` -- English URLs have no prefix (`/contact`), other locales get prefixed (`/de/contact`).
-
-**Usage in components:**
-```typescript
-// Server Component
-import { useTranslations } from 'next-intl';
-
-function MyComponent() {
-  const t = useTranslations('navbar');
-  return <span>{t('contact')}</span>;
-}
-```
-
-### 5. Component Architecture
+## Form pipeline
 
 ```
-components/
-├── ui/                     # Primitives (shadcn/ui + custom)
-│   ├── button.tsx          # Radix Slot-based button
-│   ├── dialog.tsx          # Radix Dialog
-│   ├── accordion.tsx       # Radix Accordion
-│   ├── select.tsx          # Radix Select
-│   ├── input.tsx           # Styled input
-│   ├── textarea.tsx        # Styled textarea
-│   ├── checkbox.tsx        # Radix Checkbox
-│   ├── AuroraBackground    # Animated blob background
-│   ├── background-boxes    # CSS grid hover effect
-│   ├── Hero.tsx            # Reusable hero section
-│   └── CTA.tsx             # Call-to-action block
-│
-├── navbar/Navbar.tsx       # Top-level navigation
-│   ├── Desktop menu (pill-shaped glassmorphism bar)
-│   ├── Mobile drawer (portal-based, slide-in)
-│   ├── ShopButton (links to 8bc.store)
-│   └── LanguageDialog (dynamic import)
-│
-├── Footer.tsx              # Company info, links, newsletter
-├── ContactForm.tsx         # Zod-validated contact form
-├── HBCGrandLoaderFull.tsx  # Full-screen branded loader
-├── FireProtectionBadge.tsx # Floating external link badge
-├── HeroAnimated.tsx        # Framer Motion hero
-├── ServicesCarousel.tsx    # Apple-style cards carousel
-├── GradientBlobs.tsx       # Animated background blobs
-├── TiltCard.tsx            # 3D tilt-on-hover card
-├── GlassCard.tsx           # Glassmorphism card
-└── 3d_logo/                # React Three Fiber logo scene
+Browser form ──▶ shared Zod schema (lib/schemas/*)  friendly errors before the round trip
+      │  FormData / JSON  (+ locale, + Turnstile token)
+      ▼
+POST /api/<form>
+  1. tooLarge()         Content-Length cap (100 KB; 62 MB for applications)
+  2. parse body
+  3. honeypot           hidden `website` field → 400
+  4. verifyTurnstile()  skipped until TURNSTILE_SECRET_KEY is set; then fails closed
+  5. schema.safeParse   trims, strips control chars, caps lengths, validates email, normalises locale
+  6. guard()            rate limit: 5/hour per IP, 3/hour per recipient address
+  7. build emails       lib/server/email/*   (office email: English; confirmation: visitor's language)
+  8. send via SMTP      lib/server/mail.ts   (one shared transport)
+  └▶ { success: true, … }   or  { error }   (500s never leak internals)
 ```
 
-### 6. Styling Architecture
+`lib/schemas/` is imported by both the browser (contact, newsletter and corporate forms validate with it before submitting) and the API routes, so validation cannot drift. The careers apply form keeps its larger multi-step schema in `app/[locale]/careers/[slug]/apply/schema.ts`; its messages are translation keys, translated by a resolver wrapper in the page.
 
-The app uses Tailwind CSS v4 with OKLCH color space and CSS custom properties:
+## Email
 
-```
-styles/globals.css
-├── Tailwind imports (@import "tailwindcss")
-├── Theme variables (:root / .dark)
-│   ├── --primary (OKLCH warm color)
-│   ├── --secondary (OKLCH blue)
-│   ├── --background, --foreground
-│   ├── --card, --popover, --muted, etc.
-│   └── --chart-1 through --chart-5
-├── Utility classes
-│   ├── .font-geist, .font-geist-mono
-│   ├── .font-orbitron, .font-manrope
-│   └── .animate-appear
-├── Custom animations
-│   ├── aurora-drift-1 through aurora-drift-5
-│   ├── aurora-shimmer
-│   ├── btn-pulse
-│   └── nf-appear (404 page)
-└── Component styles (.not-found, .box-cell)
-```
+* `lib/server/email/layout.ts`: shared HTML shell, palettes, helpers (`field`, `section`, `esc`, …) and `FOUNDED_YEAR` (feeds the "Engineering Excellence Since …" tagline).
+* One template file per form returns `{ office|hr, confirmation }` as `{ subject, html, text }`.
+* **Escaping:** every user value is HTML-escaped in the HTML part; plain text keeps the raw value. Header injection is prevented by `clean()` (no CR/LF in single-line fields).
+* **Languages:** the visitor's locale travels with the submission. `lib/server/i18n.ts` builds a translator with `createTranslator` (no request context needed). Unknown or missing locales fall back to English. Messages in the `email` namespace must stay HTML-safe (no `<` or `&`); a test enforces this.
+* Application IDs (`<slug>-<timestamp>`) are generated once and appear in both the HR email and the applicant's confirmation, and on the thank-you page.
 
----
+## SEO
 
-## Data Flow
+`lib/seo.ts` is the single source of truth: `SITE_URL`, `alternates()` (canonical + hreflang for all locales + `x-default`), `routeMetadata()` / `homeMetadata()`, OpenGraph locale mapping. Every page exports `generateMetadata` (server pages) or has a `layout.tsx` doing so (client pages). Also: `app/sitemap.ts` (pages × locales, with language alternates), `app/robots.ts`, `app/og.png/route.tsx` (static 1200×630 preview card), Organization JSON-LD in the root layout, `noindex` on the apply and thank-you pages.
 
-### Contact Form Submission
+## Layout and key components
 
-```
-User fills form → Client validates (Zod) → FormData POST to /api/contact
-                                                      │
-                                              Honeypot check
-                                              Field validation
-                                                      │
-                                              ┌───────▼───────┐
-                                              │ SMTP Transport │
-                                              └───────┬───────┘
-                                                      │
-                                    ┌─────────────────┼─────────────────┐
-                                    │                                   │
-                          ┌─────────▼─────────┐             ┌──────────▼──────────┐
-                          │ Notification Email │             │ Confirmation Email  │
-                          │ → Office inbox     │             │ → User inbox        │
-                          └───────────────────┘             └─────────────────────┘
-```
+Root layout (`app/[locale]/layout.tsx`): fonts (`next/font`), `HBCGrandLoaderFull` (preloader), `LenisProvider` (smooth scroll), `Navbar`, page, `Footer` (with the newsletter form). The home page composes `Hero` (3D logo via React Three Fiber, client-only), `CoreServices`, `About`, `ValuesSection`, `SolutionsByAudience`. `components/pinned-showcase/` is the shared scroll-pinned showcase used by the industrial and IT pages.
 
-### Job Application Submission
+## External services
 
-```
-User fills multi-step form → Uploads CV + files → Review step → Submit
-                                                                   │
-                                                          FormData POST
-                                                          /api/apply
-                                                                   │
-                                                   ┌───────────────┼───────────────┐
-                                                   │                               │
-                                     ┌─────────────▼──────────────┐    ┌──────────▼──────────┐
-                                     │ HR Email (with attachments) │    │ Applicant Email      │
-                                     │ Subject: New Application    │    │ Subject: App Received│
-                                     │ Reply-To: applicant email   │    │ Next steps timeline  │
-                                     └────────────────────────────┘    └─────────────────────┘
-```
+| Service | Use |
+|---|---|
+| MXroute (SMTP) | All outgoing email |
+| Cloudflare Turnstile | Optional CAPTCHA (script loads lazily; the footer newsletter loads it only after the visitor focuses the form) |
+| `shop.hbc-engineering.com` | External shop (link in the navbar) |
+| LinkedIn | Company profile link / structured data |
 
----
-
-## Infrastructure Components
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| Web Server | Next.js Standalone | SSR + API routes |
-| SMTP | MXroute (heracles.mxrouting.net:587) | Email delivery |
-| CDN/Assets | Next.js built-in | Static files, images |
-| 3D Assets | GLB files served statically | 3D logo model |
-| CI/CD | GitHub Actions | Automated deployment |
-| Production Server | SSH-accessible Linux server | Hosts the app at /srv/hbc-site/ |
-
----
-
-## External Integrations
-
-| Service | URL | Purpose |
-|---------|-----|---------|
-| MXroute SMTP | heracles.mxrouting.net | Email sending |
-| 8BC Store | https://8bc.store | Workwear shop (external link) |
-| LinkedIn | linkedin.com/company/hbc-engineering | Social link |
-| WhatsApp | wa.me/436601234567 | Contact link |
-| Unsplash | images.unsplash.com | Remote images |
-| Aceternity | assets.aceternity.com | UI component assets |
+No third-party fonts or analytics are loaded at runtime; the apply form no longer calls any IP-geolocation service.

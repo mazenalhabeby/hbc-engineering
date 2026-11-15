@@ -8,8 +8,8 @@ Complete step-by-step guide to get the HBC Engineering project running locally.
 
 | Tool | Minimum Version | Install Link |
 |------|----------------|-------------|
-| Node.js | 18.x | https://nodejs.org/ |
-| npm | 9.x | Bundled with Node.js |
+| Node.js | **22.x** (Next.js 16 needs ≥ 20.9; Node 20 is end-of-life) | https://nodejs.org/ |
+| npm | 10.x | Bundled with Node.js |
 | Git | 2.x | https://git-scm.com/ |
 
 **Recommended:**
@@ -42,7 +42,7 @@ cd hbc
 npm install
 ```
 
-This installs ~413 packages including Next.js, React, Three.js, Tailwind CSS, and all other dependencies.
+This installs Next.js, React, Three.js, Tailwind CSS, Vitest and the other dependencies.
 
 ## Step 4: Configure Environment Variables
 
@@ -59,7 +59,7 @@ Edit `.env.local` with your actual credentials:
 | `SMTP_HOST` | MXroute SMTP server | `heracles.mxrouting.net` |
 | `SMTP_PORT` | SMTP port (587 for TLS, 465 for SSL) | `587` |
 | `SMTP_SECURE` | SSL mode (`false` for 587, `true` for 465) | `false` |
-| `SMTP_USER` | Email account | `a.dessouky@hbc-engineering.com` |
+| `SMTP_USER` | Email account | `your-smtp-user@example.com` |
 | `SMTP_PASSWORD` | Email password | *(get from team lead)* |
 
 ### Email "From" Addresses
@@ -84,7 +84,11 @@ Edit `.env.local` with your actual credentials:
 
 | Variable | Description | Example Value |
 |----------|-------------|---------------|
-| `NEXT_PUBLIC_SITE_URL` | Public site URL (for OG tags) | `https://hbc-engineering.com` |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (canonical links, sitemap, social previews; inlined at build time) | `https://hbc-engineering.com` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (optional; build time) | *(empty = no CAPTCHA)* |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret (optional; server only) | *(empty = no CAPTCHA)* |
+
+> For local work you don't need real SMTP credentials: use the SMTP sink (see *Email Testing* below).
 
 ## Step 5: Start Development Server
 
@@ -105,16 +109,22 @@ The server starts with Turbopack at `http://localhost:3000`.
 | German locale | http://localhost:3000/de | German translated content |
 | Contact form | http://localhost:3000/contact | Form with validation |
 | Careers page | http://localhost:3000/careers | 3 job listings |
-| Job application | Click "Apply Now" on any job | Multi-step form |
+| Job application | Click "Apply now" on any job | Two-step form (translated in every language) |
 | Corporate page | http://localhost:3000/corporate | Meeting request form |
-| 404 page | http://localhost:3000/nonexistent | Custom 404 with animation |
+| 404 page | http://localhost:3000/nonexistent | Custom 404 page |
 
 ### Email Testing
 
-1. Fill out the contact form at `/contact`
-2. Check the recipient inbox (configured in `.env.local`)
-3. Verify both the notification email and confirmation email arrive
-4. Check that HTML formatting and content are correct
+**Without sending anything real (recommended for development):**
+
+```bash
+node scripts/smtp-sink.mjs /tmp/mails &      # fake SMTP server; stores every message as an .eml file
+SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_SECURE=false SMTP_USER=u SMTP_PASSWORD=p npm run dev
+```
+
+Submit any form, then open the files in `/tmp/mails`: each submission produces two emails (office notification in English, visitor confirmation in the form's language, e.g. try `/de/contact`).
+
+**With real SMTP:** fill in `.env.local`, submit the contact form, and check both the notification and the confirmation email arrive with correct formatting.
 
 ---
 
@@ -122,11 +132,14 @@ The server starts with Turbopack at `http://localhost:3000`.
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start dev server with Turbopack (http://localhost:3000) |
-| `npm run build` | Create production build with Turbopack |
-| `npm run start` | Start production server (after build) |
-| `npm run lint` | Run ESLint on the codebase |
-| `ANALYZE=true npm run build` | Build with bundle analysis |
+| `npm run dev` | Dev server with Turbopack (http://localhost:3000) |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `next typegen` + `tsc --noEmit` (works on a fresh checkout) |
+| `npm test` / `npm run test:watch` | Vitest (unit, message integrity, email templates, API routes) |
+| `npm run test:smoke` | Smoke test against a running server (`BASE_URL=…`; add `SINK_DIR=…` to verify emails) |
+| `npm run check` | lint + typecheck + tests: run before every push |
 
 ---
 
@@ -139,7 +152,8 @@ The server starts with Turbopack at `http://localhost:3000`.
 | `postcss.config.mjs` | PostCSS with Tailwind CSS v4 |
 | `eslint.config.mjs` | ESLint with Next.js + TypeScript rules |
 | `components.json` | shadcn/ui: New York style, Lucide icons, Neutral base |
-| `middleware.ts` | next-intl locale routing middleware |
+| `proxy.ts` | next-intl locale routing (named `middleware.ts` before Next.js 16) |
+| `vitest.config.ts` | Test runner config (`@/` alias, UTC time zone) |
 | `.env.local.example` | Environment variables template |
 
 ---
@@ -177,7 +191,7 @@ kill -9 <PID>
 ### SMTP emails not sending
 
 1. Verify `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` in `.env.local`
-2. Test SMTP connection: `telnet heracles.mxrouting.net 587`
+2. Test SMTP connection: `telnet <SMTP_HOST> 587`
 3. Ensure port 587 isn't blocked by firewall
 4. Check the terminal for error logs when submitting a form
 

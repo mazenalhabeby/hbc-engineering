@@ -1,152 +1,36 @@
-# Security Documentation
+# Security
 
-## Security Features Overview
+## Controls in place
 
-| Feature | Implementation | Status |
-|---------|---------------|--------|
-| SMTP Credentials | Server-side only (`.env.local`) | Active |
-| Honeypot Bot Prevention | Hidden `website` field on forms | Active |
-| Form Validation (Client) | Zod schemas via React Hook Form | Active |
-| Form Validation (Server) | Manual field checks in API routes | Active |
-| Email Encryption | STARTTLS via SMTP port 587 | Active |
-| File Type Validation | Whitelist (PDF, DOC, DOCX, images, ZIP) | Active |
-| File Size Limits | 10MB per file | Active |
-| Consent Verification | Required checkbox on all forms | Active |
-| Error Message Sanitization | Generic messages in production | Active |
-| DNS Prefetch Control | Header enabled | Active |
-| Static Asset Caching | Immutable cache headers (1 year) | Active |
+| Area | Control | Where |
+|---|---|---|
+| **Secrets** | SMTP and other credentials only via environment variables; `.env.local` is git-ignored; `.env.local.example` contains placeholders only | `.env.local.example` |
+| **Input handling** | Every field is trimmed, stripped of control characters, length-capped and validated server-side with Zod; non-string values are rejected | `lib/schemas/*`, `lib/sanitize.ts` |
+| **Email injection (HTML)** | All user values are HTML-escaped in email HTML; `javascript:`/`data:` links are dropped (`safeUrl`) | `lib/server/email/*` |
+| **Email injection (headers)** | CR/LF removed from single-line fields, so subjects and addresses can't inject headers (`Bcc:` etc.) | `clean()` |
+| **Mail abuse** | Rate limit 5/hour/IP and 3/hour per recipient address; body-size caps; honeypot field; optional Cloudflare Turnstile (fails closed once configured) | `lib/server/security.ts`, `turnstile.ts` |
+| **Uploads** | Server-side extension allow-list, 10 MB per file, max 5 extra files; sanitised attachment names; files are only emailed, never stored or served | `lib/schemas/apply.ts`, `app/api/apply` |
+| **Error handling** | 500s are generic; internals only in development | `lib/server/forms.ts` |
+| **Privacy** | No third-party calls at runtime from the forms (the former IP-geolocation lookup was removed); no analytics; fonts self-hosted; country pre-selected from the browser language | |
+| **HTTP headers** | `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic/geolocation off), `Strict-Transport-Security` (2 years) | `next.config.ts` |
+| **Dependencies** | `npm audit --omit=dev --audit-level=high` runs in CI; Dependabot opens weekly update PRs | `.github/` |
+| **Deploys** | Deploy only runs after lint, types, tests, build, smoke test and Docker build pass | `.github/workflows/deploy.yml` |
 
----
+## Known limits (accepted or to be aware of)
 
-## Environment Variables Security
+* **Rate limiting is in memory.** It works for the current single-container deployment but resets on restart and is not shared between instances. If you scale horizontally, move it to a shared store (e.g. Redis).
+* **Turnstile is optional until configured.** Until `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time) and `TURNSTILE_SECRET_KEY` are set, only the honeypot and rate limits protect the forms.
+* **No Content-Security-Policy yet.** The site uses inline scripts/styles (Next.js, JSON-LD, three.js). Adding a nonce-based CSP is a worthwhile hardening step.
+* **Confirmation emails go to the address entered.** Rate limits per recipient bound abuse, but a visitor can still trigger up to 3 confirmation emails/hour to someone else's address.
+* **Uploads are validated by extension and size, not by content.** Files are never opened or stored by the server; scanning is the mailbox provider's job.
+* **Audit status.** Production dependencies: 0 known vulnerabilities (CI enforces this). The full `npm audit` reports 8 moderate findings that are all one dev-only chain: `minimatch` inside `typescript-eslint` (via `eslint-config-next`). It is never shipped, and the suggested "fix" would downgrade Next.js, so it is intentionally left until `eslint-config-next` updates.
+* **Legal/Privacy pages are English-only** pending a qualified translation (compliance, not a code issue).
 
-All sensitive data is stored in `.env.local` which is:
+## Credentials hygiene
 
-- Listed in `.gitignore` (never committed)
-- Only accessible server-side (API routes)
-- Template provided as `.env.local.example` (without real credentials)
+* An older version of `.env.local.example` contained a real SMTP password. It was removed from the file but **remains in git history**, so that mailbox password must be treated as compromised and rotated (done outside the repo). Don't paste real values into the example file.
+* Use separate credentials for production and development; development should point at `scripts/smtp-sink.mjs`.
 
-**Server-only variables** (never exposed to the browser):
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`
-- `SMTP_USER`, `SMTP_PASSWORD`
-- `SMTP_FROM`, `SMTP_FROM_CONTACT`
-- All `*_RECIPIENT_EMAIL` variables
-- `OFFICE_EMAIL`, `CAREERS_EMAIL`
+## Reporting
 
-**Public variables** (exposed to the browser via `NEXT_PUBLIC_` prefix):
-- `NEXT_PUBLIC_SITE_URL` - Used for metadata/OG tags only
-
----
-
-## Bot Prevention
-
-Two forms use honeypot fields:
-
-### Contact Form (`/api/contact`)
-```typescript
-const website = formData.get("website") as string;
-if (website) {
-  return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
-}
-```
-
-### Newsletter Form (`/api/newsletter`)
-```typescript
-const website = formData.get("website") as string;
-if (website) {
-  return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
-}
-```
-
-The `website` field is hidden from real users via CSS. Bots that auto-fill all fields will trigger the honeypot and be rejected.
-
----
-
-## Input Validation
-
-### Client-Side (Zod + React Hook Form)
-
-Forms use Zod schemas for real-time validation:
-- Required field checks
-- Email format validation
-- Phone number format validation
-- URL validation for profile links
-- File size and type validation
-
-### Server-Side (API Routes)
-
-Every API route validates:
-1. Required fields present (`name`, `email`, etc.)
-2. Consent checkbox checked
-3. Honeypot field empty (where applicable)
-4. File presence (CV required for applications)
-5. Email format (newsletter route uses regex)
-
----
-
-## Email Security
-
-### SMTP Connection
-
-- **Protocol:** STARTTLS (port 587)
-- **Authentication:** Username + password required
-- **Provider:** MXroute (heracles.mxrouting.net)
-- **Encryption:** TLS for data in transit
-
-### Email Sending
-
-- Reply-To headers set to the original sender (not the SMTP account)
-- From addresses use verified domain emails
-- Both HTML and plain text versions sent (prevents spam filtering)
-- File attachments properly buffered and encoded
-
----
-
-## Error Handling
-
-### Development Mode
-
-Detailed error messages returned for debugging:
-```json
-{
-  "error": "An unexpected error occurred. Please try again later.",
-  "details": "SMTP connection timeout after 30000ms"
-}
-```
-
-### Production Mode
-
-Generic error messages only:
-```json
-{
-  "error": "An unexpected error occurred. Please try again later."
-}
-```
-
-Stack traces and internal error details are logged server-side only (`console.error`).
-
----
-
-## Security Best Practices for Developers
-
-1. **Never commit `.env.local`** -- it contains SMTP credentials
-2. **Never expose SMTP credentials** in client components -- they are server-only
-3. **Always validate on the server** -- client-side validation can be bypassed
-4. **Keep honeypot fields** on all public forms
-5. **Check consent flags** before processing submissions
-6. **Use the `NEXT_PUBLIC_` prefix** only for values safe to expose in the browser
-7. **Rotate SMTP passwords** regularly via MXroute control panel
-8. **Monitor email sending** for unusual volume or patterns
-9. **Keep dependencies updated** -- run `npm audit` periodically
-10. **Review file uploads** -- ensure file type and size limits are enforced
-
----
-
-## Headers
-
-Configured in `next.config.ts`:
-
-| Header | Value | Applied To |
-|--------|-------|-----------|
-| `X-DNS-Prefetch-Control` | `on` | All routes |
-| `Cache-Control` | `public, max-age=31536000, immutable` | `/images/*`, `/_next/static/*`, `/_next/image/*`, `/hbc-logo.glb` |
+Report suspected vulnerabilities privately to the team lead; do not open a public issue.

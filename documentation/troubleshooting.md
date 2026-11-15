@@ -6,7 +6,8 @@
 |---------|-------|----------|
 | `npm install` fails | Corrupted cache or lockfile | `npm cache clean --force && rm -rf node_modules package-lock.json && npm install` |
 | Port 3000 in use | Another process on the port | `lsof -i :3000` then `kill -9 <PID>` |
-| Build fails | TypeScript errors | Run `npm run lint` to identify issues |
+| Build fails | TypeScript or lint errors | Run `npm run check` (lint + typecheck + tests) to find them |
+| `Cannot find module './x.png'` in `tsc` | `next-env.d.ts` not generated yet (it is git-ignored) | `npm run typecheck` runs `next typegen` first; or run `npm run dev` / `npm run build` once |
 | Build OOM | Not enough memory | `NODE_OPTIONS=--max-old-space-size=4096 npm run build` |
 | Turbopack crash | Incompatible package | Try without Turbopack: modify `dev` script to `next dev` |
 | Module not found | Missing dependency | `npm install` then restart dev server |
@@ -17,7 +18,8 @@
 |---------|-------|----------|
 | "Connection timeout" | Firewall blocking port 587 | Check firewall rules, allow outbound 587 |
 | "Authentication failed" | Wrong credentials | Verify `SMTP_USER` and `SMTP_PASSWORD` in `.env.local` |
-| "Connection refused" | Wrong host or port | Check `SMTP_HOST` (should be `heracles.mxrouting.net`) |
+| "Connection refused" | Wrong host or port | Check `SMTP_HOST` / `SMTP_PORT` (and that nothing is blocking the connection) |
+| `SMTP is not configured` in the logs | `SMTP_HOST`, `SMTP_USER` or `SMTP_PASSWORD` missing | Set all three (forms return a generic 500 until you do) |
 | "ECONNRESET" | SSL/TLS mismatch | For port 587: `SMTP_SECURE=false`. For port 465: `SMTP_SECURE=true` |
 | Emails go to spam | Domain reputation | Add SPF/DKIM records, use verified from address |
 | No emails received | Wrong recipient | Check `*_RECIPIENT_EMAIL` vars in `.env.local` |
@@ -27,17 +29,21 @@
 
 ```bash
 # Quick connectivity test
-telnet heracles.mxrouting.net 587
+telnet <SMTP_HOST> 587
 
 # If telnet is not available
-nc -zv heracles.mxrouting.net 587
+nc -zv <SMTP_HOST> 587
 ```
 
 ## API Issues
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| 400 on contact form | Honeypot triggered or missing fields | Ensure `website` field is empty, `name`/`email` filled |
+| 400 on contact form | Honeypot triggered or missing fields | Ensure `website` field is empty, `name`/`email` filled, consent ticked |
+| 429 "Too many requests" | Rate limit: 5/hour/IP, 3/hour per recipient address | Wait an hour, or restart the server in development (the limiter is in memory) |
+| 400 "Please complete the CAPTCHA" / "CAPTCHA verification failed" | `TURNSTILE_SECRET_KEY` is set but the token is missing/expired | Make sure `NEXT_PUBLIC_TURNSTILE_SITE_KEY` was set **at build time**; tokens are single-use and expire after a few minutes |
+| 413 "Payload too large" | Body above the limit (100 KB; 62 MB for applications) | Reduce the attachment sizes |
+| Confirmation email in English | The form didn't send a supported `locale` (or the language has no email text) | Check the page URL prefix; unknown locales fall back to English by design |
 | 400 on application | Missing CV file | CV file is required |
 | 400 "consent" error | Checkbox not checked | Ensure consent checkbox is checked |
 | 500 on form submit | SMTP error | Check terminal logs for SMTP error details |
@@ -52,10 +58,13 @@ nc -zv heracles.mxrouting.net 587
 | Animations janky | Too many concurrent animations | Reduce motion: check `prefers-reduced-motion` support |
 | Translations missing | Key not in message file | Add the missing key to all 7 `messages/*.json` files |
 | Wrong language shown | Locale not detected | Check URL prefix, clear browser cookies |
+| Clicking a link switches to English | An internal link uses `next/link` (drops the prefix) | Import `Link` from `@/i18n/navigation` instead |
+| `tests/messages.test.ts` fails | A translation file drifted from English | The failure names the locale and key: add the missing key, fix the `{placeholder}`/`<tag>` to match English, or remove the stale key |
+| Email text shows `{name}` or odd characters | ICU placeholder typo or an apostrophe before `{` in a message | Fix the string in the `email` namespace; the message tests catch this |
 | Navbar not visible | Z-index conflict | Navbar is `z-40`, ensure nothing overlaps |
 | Mobile menu broken | Portal not mounted | Check `document.body` is available (client-side only) |
-| Images not loading | Remote pattern not configured | Add domain to `remotePatterns` in `next.config.ts` |
-| Fonts not loading | Network issue | Check DNS prefetch for fonts.googleapis.com |
+| Images not loading | Remote image host not allowed | Only local images are allowed by default; add the host to `images.remotePatterns` in `next.config.ts` |
+| Fonts not loading | Font files failed to build | Fonts are self-hosted by `next/font` at build time; rebuild and check the build log |
 | 404 on valid page | Locale not recognized | Ensure locale is one of: en, de, fr, it, da, no, nl |
 
 ## Deployment Issues
@@ -66,6 +75,9 @@ nc -zv heracles.mxrouting.net 587
 | SSH "host key verification" | Server not in known_hosts | The workflow handles this; check `ssh-keyscan` step |
 | Deploy script fails | Script not found or not executable | Ensure `/srv/hbc-site/deploy.sh` exists and is `chmod +x` |
 | Site down after deploy | Build error on server | SSH in and check logs, run build manually |
+| Canonical/OG URLs say `localhost` | `NEXT_PUBLIC_SITE_URL` not set at build time | Pass it as a Docker **build arg** (see [deployment.md](./deployment.md)); runtime env vars don't affect `NEXT_PUBLIC_*` |
+| Image optimization 500 in Docker | sharp's musl binary missing | The Dockerfile installs it per architecture; rebuild without cache |
+| Deploy didn't run after a merge | The CI `verify` job failed | Open the failed run in GitHub Actions; fix and push |
 
 ---
 
@@ -92,10 +104,11 @@ npm run build
 npm run lint
 ```
 
-### Bundle Analysis
+### Run the Tests
 
 ```bash
-ANALYZE=true npm run build
+npm test                      # unit + route tests
+npm run test:smoke            # against a running server (BASE_URL=http://localhost:3000)
 ```
 
 ### Check Environment Variables
@@ -108,8 +121,8 @@ cat .env.local | grep -v PASSWORD
 ### Check Node.js Version
 
 ```bash
-node --version  # Should be 18+
-npm --version   # Should be 9+
+node --version  # 22.x
+npm --version   # 10+
 ```
 
 ---

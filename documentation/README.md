@@ -1,253 +1,41 @@
-# HBC Engineering - Project Documentation
+# HBC Engineering: Project Documentation
 
-**HBC Engineering** is a multi-language corporate website for an industrial engineering company offering maintenance, fire protection, smart building systems, and IT solutions. Built with Next.js 15, React 19, and TypeScript.
+Multi-language (7) corporate website for HBC Engineering: industrial maintenance, fire protection, smart buildings and IT solutions. Next.js 16 · React 19 · TypeScript · Tailwind 4. Overview, quick start and versions are in the [root README](../README.md).
 
----
+## Read in this order
 
-## Getting Access
+1. [setup-guide.md](./setup-guide.md): get it running locally (including a safe way to test email)
+2. [architecture.md](./architecture.md): how requests, languages, forms, email and SEO fit together
+3. [api-reference.md](./api-reference.md): the four form endpoints
+4. [security.md](./security.md): controls in place and honest limits
+   · [careers.md](./careers.md): job listings and the application flow
+5. [deployment.md](./deployment.md): CI gate, Docker, environment
+6. [troubleshooting.md](./troubleshooting.md): symptoms → fixes
+7. [design-system.md](./design-system.md): colors, typography, components
+8. [changelog.md](./changelog.md) · [../.github/CONTRIBUTING.md](../.github/CONTRIBUTING.md)
 
-Log in to your GitHub account, go to [github.com/hbc-group](https://github.com/hbc-group), and find the **hbc** repository. You must be a member of the hbc-group organization to access it. Contact your team lead if you can't find it.
+## Where do I change…?
 
-### Clone & Setup
+| I want to… | Go to |
+|---|---|
+| Edit page text in any language | `messages/<locale>.json` (keep all 7 files in sync; `npm test` tells you what's missing) |
+| Add a language | `i18n/routing.ts` (+ a new `messages/<locale>.json`, + OG locale in `lib/seo.ts`); tests enforce completeness |
+| Change a page title/description (SEO) | `messages/*.json → meta.pages.<page>` |
+| Add or change a job | `app/[locale]/careers/jobsData.ts` (English data, slug) **and** `messages/*.json → careers.jobs.<slug>` |
+| Change what a form accepts | `lib/schemas/<form>.ts` (used by browser and server) |
+| Change an email | `lib/server/email/<form>.ts` (structure) and `messages/*.json → email.*` (visitor-facing wording) |
+| Change who receives submissions | Environment variables (`*_RECIPIENT_EMAIL`), see the README |
+| Change the founding year in email footers | `FOUNDED_YEAR` in `lib/server/email/layout.ts` |
+| Change company contact details | `config/site.ts` |
+| Add a page | `app/[locale]/<name>/page.tsx` + entry in `PUBLIC_PATHS` (`lib/seo.ts`) + `meta.pages` text + nav entry in `lib/urls.ts` |
+| Add an internal link | `Link` from `@/i18n/navigation`, never `next/link` |
+| Tune rate limits / upload rules | `lib/server/security.ts`, `lib/schemas/apply.ts` |
+| Enable the CAPTCHA | Set the Turnstile keys, see [deployment.md](./deployment.md) |
+
+## Before you push
 
 ```bash
-# 1. Clone the repository
-git clone <REPO_URL>
-cd hbc
-
-# 2. Install dependencies
-npm install
-
-# 3. Set up environment variables
-cp .env.local.example .env.local
-# Edit .env.local with your SMTP credentials
-
-# 4. Start the development server
-npm run dev
-
-# 5. Open in browser
-open http://localhost:3000
+npm run check          # lint + typecheck + tests (what CI runs first)
 ```
 
----
-
-## Prerequisites
-
-| Tool       | Version   | Install                                      |
-|------------|-----------|----------------------------------------------|
-| Node.js    | 18+       | https://nodejs.org/                          |
-| npm        | 9+        | Bundled with Node.js                         |
-| Git        | 2.x       | https://git-scm.com/                         |
-| VS Code    | Latest    | https://code.visualstudio.com/ (recommended) |
-
----
-
-## Project Overview
-
-HBC Engineering is a B2B corporate website that showcases industrial services across four divisions:
-
-- **Industrial Maintenance** - Electrical, mechanical, hydraulic, welding, and PLC services for heavy-duty machinery
-- **Fire Protection** - Fire safety systems and compliance services
-- **IT Solutions** - Software development, cloud/DevOps, AI, security, data, and web3 services
-- **Intelligent Building** - Smart home, energy management, and security systems
-
-### Core User Flow
-
-1. Visitor lands on the homepage with animated hero and service overview
-2. Navigates to specific service pages for detailed information
-3. Submits inquiries via the contact form or schedules corporate meetings
-4. Browses open job positions and submits applications with file uploads
-5. Subscribes to the newsletter via the footer
-6. Switches between 7 supported languages
-
-### Who Uses It
-
-- **Potential clients** exploring industrial services
-- **Job seekers** applying for open positions
-- **Corporate partners** scheduling B2B meetings
-- **Internal HR** receiving applications via email
-
----
-
-## Table of Contents
-
-| Document | Description |
-|----------|-------------|
-| [architecture.md](./architecture.md) | System architecture, component hierarchy, data flow |
-| [setup-guide.md](./setup-guide.md) | Full development environment setup |
-| [api-reference.md](./api-reference.md) | All REST API endpoints with examples |
-| [design-system.md](./design-system.md) | Colors, typography, animations, components |
-| [security.md](./security.md) | Security features and authentication |
-| [deployment.md](./deployment.md) | CI/CD pipeline and production deployment |
-| [troubleshooting.md](./troubleshooting.md) | Common issues and debugging |
-| [changelog.md](./changelog.md) | Implementation history |
-
----
-
-## Tech Stack
-
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Framework | Next.js (App Router) | 15.5.3 |
-| UI Library | React | 19.1.0 |
-| Language | TypeScript | 5.x |
-| Styling | Tailwind CSS | 4.x |
-| Components | shadcn/ui (Radix UI) | New York style |
-| Animations | Framer Motion | 12.23.22 |
-| 3D Graphics | Three.js + React Three Fiber | 0.180.0 / 9.3.0 |
-| Forms | React Hook Form + Zod | 7.64.0 / 3.25.76 |
-| i18n | next-intl | 4.3.12 |
-| Email | Nodemailer (MXroute SMTP) | 7.0.11 |
-| Icons | Lucide React + Tabler Icons | 0.544.0 / 3.35.0 |
-| Scrolling | Lenis | 1.0.42 |
-| Notifications | Sonner | 2.0.7 |
-| Bundler | Turbopack | Built into Next.js |
-| Linting | ESLint | 9.x |
-| Image Processing | Sharp | 0.34.5 |
-
----
-
-## Project Structure
-
-```
-hbc/
-├── app/
-│   ├── [locale]/                   # Locale-based routing (i18n)
-│   │   ├── page.tsx                # Home page
-│   │   ├── layout.tsx              # Root layout (providers, navbar, footer)
-│   │   ├── industrial/page.tsx     # Industrial maintenance services
-│   │   ├── fire-protection/page.tsx # Fire protection services
-│   │   ├── it-solutions/page.tsx   # IT solutions with multi-step form
-│   │   ├── intelligent-building/   # Smart building services
-│   │   ├── company/page.tsx        # About / company page
-│   │   ├── contact/page.tsx        # Contact form
-│   │   ├── corporate/page.tsx      # Corporate meeting request
-│   │   ├── careers/                # Job listings
-│   │   │   ├── page.tsx            # All positions
-│   │   │   ├── jobsData.ts         # Job definitions (hardcoded)
-│   │   │   ├── [slug]/page.tsx     # Job detail
-│   │   │   ├── [slug]/apply/       # Application form
-│   │   │   └── thank-you/          # Confirmation page
-│   │   ├── privacy-policy/         # Legal page
-│   │   └── section/                # Shared home page sections
-│   │       ├── Hero.tsx
-│   │       ├── CoreServices.tsx
-│   │       ├── About.tsx
-│   │       ├── ValuesSection.tsx
-│   │       └── SolutionsByAudience.tsx
-│   ├── api/                        # Backend API routes
-│   │   ├── contact/route.ts        # Contact form handler
-│   │   ├── apply/route.ts          # Job application handler
-│   │   ├── corporate/route.ts      # Meeting request handler
-│   │   └── newsletter/route.ts     # Newsletter signup handler
-│   └── not-found.tsx               # Custom 404 page
-├── components/
-│   ├── ui/                         # shadcn/ui components
-│   │   ├── button.tsx
-│   │   ├── dialog.tsx
-│   │   ├── accordion.tsx
-│   │   ├── select.tsx
-│   │   ├── input.tsx
-│   │   ├── textarea.tsx
-│   │   ├── checkbox.tsx
-│   │   ├── separator.tsx
-│   │   ├── timeline.tsx
-│   │   ├── apple-cards-carousel.tsx
-│   │   ├── AuroraBackground.tsx
-│   │   ├── background-boxes.tsx
-│   │   ├── Hero.tsx
-│   │   ├── CTA.tsx
-│   │   └── FaqAccordion.tsx
-│   ├── navbar/Navbar.tsx           # Main navigation
-│   ├── Footer.tsx                  # Site footer
-│   ├── ContactForm.tsx             # Reusable contact form
-│   ├── HBCGrandLoaderFull.tsx      # Splash screen loader
-│   ├── FireProtectionBadge.tsx     # Floating badge
-│   ├── LanguageDialog.tsx          # Language switcher
-│   ├── HeroAnimated.tsx            # Animated hero section
-│   ├── ServicesCarousel.tsx        # Service showcase
-│   ├── 3d_logo/                    # 3D logo components
-│   ├── map/                        # Map components
-│   └── [other UI components]
-├── i18n/
-│   ├── routing.ts                  # Locale config (7 languages)
-│   ├── request.ts                  # Message loading
-│   └── navigation.ts              # Navigation helpers
-├── messages/                       # Translation files (~1190 lines each)
-│   ├── en.json                     # English (default)
-│   ├── de.json                     # German
-│   ├── fr.json                     # French
-│   ├── it.json                     # Italian
-│   ├── da.json                     # Danish
-│   ├── no.json                     # Norwegian
-│   └── nl.json                     # Dutch
-├── lib/
-│   ├── utils.ts                    # cn() helper for className merging
-│   └── urls.ts                     # Route path definitions
-├── config/
-│   └── site.ts                     # Company contact info & metadata
-├── providers/
-│   └── LenisProvider.tsx           # Smooth scrolling provider
-├── hooks/
-│   └── use-outside-click.tsx       # Click-outside hook
-├── types/
-│   └── shop.ts                     # E-commerce type definitions
-├── styles/
-│   └── globals.css                 # Global styles + CSS variables
-├── public/
-│   ├── hbc-logo.glb                # 3D logo model
-│   ├── hbc-logo.svg                # SVG logo
-│   ├── images/                     # 60+ image assets
-│   └── [favicons & PWA icons]
-├── .github/
-│   └── workflows/deploy.yml        # GitHub Actions CI/CD
-├── middleware.ts                    # i18n routing middleware
-├── next.config.ts                  # Next.js configuration
-├── tsconfig.json                   # TypeScript config
-├── components.json                 # shadcn/ui config
-├── .env.local.example              # Environment variables template
-└── package.json                    # Dependencies & scripts
-```
-
----
-
-## Development URLs
-
-After running `npm run dev`:
-
-| URL | Description |
-|-----|-------------|
-| http://localhost:3000 | Home page (English, default locale) |
-| http://localhost:3000/de | Home page (German) |
-| http://localhost:3000/fr | Home page (French) |
-| http://localhost:3000/industrial | Industrial services |
-| http://localhost:3000/fire-protection | Fire protection services |
-| http://localhost:3000/it-solutions | IT solutions |
-| http://localhost:3000/careers | Job listings |
-| http://localhost:3000/contact | Contact form |
-| http://localhost:3000/corporate | Meeting request |
-| http://localhost:3000/company | About page |
-
----
-
-## Key Files Reference
-
-| File | Purpose |
-|------|---------|
-| `app/[locale]/layout.tsx` | Root layout: fonts, providers, navbar, footer, loader |
-| `app/[locale]/page.tsx` | Home page with hero, services, about, values sections |
-| `app/api/contact/route.ts` | Contact form SMTP handler |
-| `app/api/apply/route.ts` | Job application handler with file attachments |
-| `app/api/corporate/route.ts` | Corporate meeting request handler |
-| `app/api/newsletter/route.ts` | Newsletter subscription handler |
-| `app/[locale]/careers/jobsData.ts` | Job listings data (hardcoded, 3 positions) |
-| `components/navbar/Navbar.tsx` | Glassmorphic navigation with language switcher |
-| `components/HBCGrandLoaderFull.tsx` | Animated splash screen loader |
-| `components/ContactForm.tsx` | Reusable contact form with Zod validation |
-| `config/site.ts` | Company info (phone, email, addresses, socials) |
-| `i18n/routing.ts` | i18n configuration (locales, default, prefix) |
-| `lib/urls.ts` | Route path definitions for all pages |
-| `middleware.ts` | next-intl middleware for locale detection |
-| `next.config.ts` | Standalone output, image optimization, caching |
-| `styles/globals.css` | Theme variables (OKLCH), custom animations |
-| `.env.local.example` | All environment variables with descriptions |
+CI additionally builds, smoke-tests the built server with a fake SMTP server, audits production dependencies and builds the Docker image. A deploy happens only if all of that passes.
