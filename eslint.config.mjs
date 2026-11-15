@@ -6,14 +6,10 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    // New React Compiler rules shipped with eslint-config-next 16. They flag
-    // working animation/effect code; kept visible as warnings and cleaned up
-    // in the code-cleanup phase instead of blocking the upgrade.
     rules: {
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/immutability": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/incompatible-library": "warn",
+      // The React Compiler is not enabled, so "this library can't be compiled" notes
+      // (e.g. react-hook-form's watch()) are irrelevant.
+      "react-hooks/incompatible-library": "off",
     },
   },
   globalIgnores(["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]),

@@ -108,8 +108,6 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={locale} data-locale={locale} dir="ltr" suppressHydrationWarning>
       <head>
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         <link rel="preload" href="/hbc-logo.glb" as="fetch" crossOrigin="anonymous" />
       </head>
       <body
@@ -121,7 +119,6 @@ export default async function RootLayout({ children, params }: Props) {
             minShowMs={500}
             revealFrom="bottom-right" // "top-left" | "top-right" | "bottom-left" | "bottom-right"
             title="HBC Engineering"
-            subtitle="Preparing your experience…"
           />
           <LenisProvider>
             <GlassyNavbar />

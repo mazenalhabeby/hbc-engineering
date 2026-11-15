@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useRef } from "react";
-import { TimelineComponent } from "@/components/TimeLineCompanyStore";
 import { paths } from "@/lib/urls";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { PageContainser } from "@/components/PageContainser";
@@ -58,7 +57,6 @@ export default function CompanyPage() {
         cta={{ label: paths.corporate.label, href: paths.corporate.href }}
         heroImage={ASSETS.hero}
       />
-      <TimelineComponent />
       <ValuesInteractive />
       <PresenceParallax />
       <LeadersReveal />

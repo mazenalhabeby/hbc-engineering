@@ -3,11 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { paths } from "@/lib/urls";
 import { useTranslations } from "next-intl";
+import { useIsClient } from "@/hooks/use-is-client";
 
 const LanguageDialog = dynamic(
   () => import("../../components/LanguageDialog").then((m) => m.LanguageDialog),
@@ -261,9 +262,8 @@ function MenuItem({
 /* ---------- Mobile Drawer in a portal (glass only on mobile) ---------- */
 function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
 
-  useEffect(() => setMounted(true), []);
 
   // lock page scroll when open
   useEffect(() => {

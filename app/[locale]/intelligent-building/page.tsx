@@ -1,7 +1,7 @@
-"use client";
-
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { PageContainser } from "@/components/PageContainser";
 import HeroAnimated from "@/components/HeroAnimated";
 import FAQ from "@/components/FAQ";
@@ -50,7 +50,10 @@ const paths = {
 /* --------------------------------------------------------------- */
 /* Page                                                            */
 /* --------------------------------------------------------------- */
-export default function IntelligentBuildingPage() {
+export default function IntelligentBuildingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = use(params);
+  setRequestLocale(locale); // lets this page be pre-rendered per locale
+
   const t = useTranslations("smart");
 
   const faqItems = [
@@ -216,7 +219,7 @@ function BadgesMarquee() {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .marquee-row-2 {
           display: flex;
           gap: 16px;

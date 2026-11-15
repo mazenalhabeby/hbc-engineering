@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     await transporter.sendMail({ from: fromCareers(), to: recipients.applications(), replyTo: data.email, attachments, ...hr });
     await transporter.sendMail({ from: fromCareers(), to: data.email, ...confirmation });
 
-    return NextResponse.json({ success: true, message: "Application submitted successfully" });
+    return NextResponse.json({ success: true, message: "Application submitted successfully", applicationId });
   } catch (error) {
     return serverError("Application submission error", error);
   }

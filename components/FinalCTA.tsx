@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import CTA from "./CTA";
 import Ghost from "./Ghost";

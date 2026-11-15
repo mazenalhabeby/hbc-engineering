@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import Image from "next/image";

@@ -17,9 +17,8 @@ export const BoxesCore = ({ className, ...rest }: { className?: string }) => {
     "#a5b4fc",
     "#c4b5fd",
   ];
-  const getRandomColor = () => {
-    return colors[Math.floor(Math.random() * colors.length)];
-  };
+  // Deterministic spread (no Math.random during render: avoids hydration mismatches)
+  const colorFor = (i: number, j: number) => colors[(i * 7 + j * 3 + ((i * j) % 5)) % colors.length];
 
   return (
     <div
@@ -44,7 +43,7 @@ export const BoxesCore = ({ className, ...rest }: { className?: string }) => {
             <div
               key={`${id}-col-${j}`}
               className="box-cell relative h-8 w-16 border-t border-r border-slate-700/15"
-              style={{ "--hover-color": getRandomColor() } as React.CSSProperties}
+              style={{ "--hover-color": colorFor(i, j) } as React.CSSProperties}
             >
               {j % 2 === 0 && i % 2 === 0 ? (
                 <svg

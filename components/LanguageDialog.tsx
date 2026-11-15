@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import {
@@ -23,6 +23,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useIsClient } from "@/hooks/use-is-client";
 
 const LOCALES = [
   { code: "en", label: "English", sub: "International", flag: "🇬🇧" },
@@ -96,7 +97,7 @@ function getLocaleMeta(code: Locale) {
 export function LanguageDialog() {
   const t = useTranslations("translatorBn");
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const pathname = usePathname() || "/";
 
   const currentLocale: Locale = useMemo(
@@ -105,7 +106,6 @@ export function LanguageDialog() {
   );
   const currentLocaleLabel = getLocaleMeta(currentLocale).label;
 
-  useEffect(() => setMounted(true), []);
 
   const onPick = (next: Locale) => {
     if (next === currentLocale) {
@@ -113,6 +113,7 @@ export function LanguageDialog() {
       return;
     }
     flushSync(() => setOpen(false));
+    // eslint-disable-next-line react-hooks/immutability -- intentional cookie write in an event handler
     document.cookie = `NEXT_LOCALE=${next}; Path=/; Max-Age=${
       60 * 60 * 24 * 365
     }; SameSite=Lax`;

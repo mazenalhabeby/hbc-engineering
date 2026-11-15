@@ -1,10 +1,15 @@
 // app/careers/page.tsx
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { jobs } from "./jobsData";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import CareersHero from "@/components/CareersHero";
 
-export default function Careers() {
+export default function Careers({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = use(params);
+  setRequestLocale(locale); // lets this page be pre-rendered per locale
+
   const t = useTranslations("careers");
 
   return (

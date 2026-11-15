@@ -16,16 +16,8 @@ export default function ThankYouClient() {
   const name = searchParams.get("name") || "there";
   const role = searchParams.get("role") || "the position";
 
-  // Generate application ID on client-side only to avoid hydration mismatch
-  const [appId, setAppId] = React.useState<string>("");
-
-  React.useEffect(() => {
-    setAppId(
-      `${role.replace(/\s+/g, "-").toLowerCase()}-${Date.now()
-        .toString()
-        .slice(-6)}`
-    );
-  }, [role]);
+  // The real application ID (also in the confirmation email), passed from the apply form
+  const appId = searchParams.get("id") || "";
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white pt-12">

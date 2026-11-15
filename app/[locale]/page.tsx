@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import dynamic from "next/dynamic";
 import Hero from "./section/Hero";
 import ServicesSection from "./section/CoreServices";
@@ -15,7 +17,10 @@ const SolutionsShowcaseAnimated = dynamic(
   }
 );
 
-export default function Home() {
+export default function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = use(params);
+  setRequestLocale(locale); // lets this page be pre-rendered per locale
+
   return (
     <main className="font-manrope">
       <Hero />

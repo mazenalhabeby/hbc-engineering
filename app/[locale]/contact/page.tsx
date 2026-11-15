@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import React from "react";
 import Section from "@/components/Section";
 import MapCard from "@/components/map/MapCard";
@@ -9,7 +11,10 @@ import ButtonsRow from "@/components/ButtonsRow";
 import { siteConfig } from "@/config/site";
 import { useTranslations } from "next-intl";
 
-export default function Contact() {
+export default function Contact({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = use(params);
+  setRequestLocale(locale); // lets this page be pre-rendered per locale
+
   const t = useTranslations("contact");
 
   // localized chunks

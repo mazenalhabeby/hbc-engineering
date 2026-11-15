@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability -- three.js scene objects are mutated imperatively by design */
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";

@@ -14,8 +14,6 @@ type Props = {
   revealFrom?: Corner;
   /** Headline text */
   title?: string;
-  /** Subtitle under headline */
-  subtitle?: string;
   /** Show on first paint */
   initialShow?: boolean;
   /** React to #hash-only changes as a "navigation" (default: false) */
@@ -26,7 +24,6 @@ export default function HBCGrandLoaderFull({
   minShowMs = 800,
   revealFrom = "bottom-right",
   title = "HBC Engineering",
-  subtitle = "subtitle",
   initialShow = true,
   showOnHashChange = false,
 }: Props) {

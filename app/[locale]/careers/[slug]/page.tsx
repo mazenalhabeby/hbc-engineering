@@ -1,54 +1,27 @@
-"use client";
-
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { jobs } from "../jobsData";
 
-export default function JobPage() {
-  const { slug } = useParams<{ slug: string }>();
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
-  // Handle potential array type (should be string in this route)
-  const slugStr = Array.isArray(slug) ? slug[0] : slug;
+// Pre-render every job page
+export function generateStaticParams() {
+  return jobs.map((j) => ({ slug: j.slug }));
+}
 
-  // Simple guard while params hydrate on the client
-  if (!slugStr) {
-    return (
-      <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900 py-16">
-        <section className="mx-auto max-w-7xl px-4 py-32 sm:px-6 lg:px-8">
-          <div className="h-6 w-48 animate-pulse rounded bg-slate-200" />
-          <div className="mt-4 h-10 w-80 animate-pulse rounded bg-slate-200" />
-          <div className="mt-6 h-20 w-full max-w-2xl animate-pulse rounded bg-slate-100" />
-        </section>
-      </main>
-    );
-  }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const job = jobs.find((j) => j.slug === slug);
+  return job ? { title: job.title, description: job.summary } : {};
+}
 
-  const job = jobs.find((j) => j.slug === slugStr);
-
-  if (!job) {
-    return (
-      <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
-        <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
-          <div className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Job not found
-            </h1>
-            <p className="mt-2 text-slate-600">
-              The position you’re looking for doesn’t exist or may have been
-              closed.
-            </p>
-            <Link
-              href="/careers"
-              className="mt-6 inline-flex items-center rounded-xl bg-slate-900 px-5 py-3 text-white shadow-sm transition hover:bg-slate-700"
-            >
-              Back to Careers
-            </Link>
-          </div>
-        </section>
-      </main>
-    );
-  }
+export default async function JobPage({ params }: Props) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const job = jobs.find((j) => j.slug === slug);
+  if (!job) notFound(); // real 404 instead of a 200 page saying "not found"
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">

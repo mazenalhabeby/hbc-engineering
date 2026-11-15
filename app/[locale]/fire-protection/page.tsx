@@ -1,7 +1,7 @@
-"use client";
-
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { PageContainser } from "@/components/PageContainser";
 import { paths } from "@/lib/urls";
 import HeroAnimated from "@/components/HeroAnimated";
@@ -41,7 +41,10 @@ const ASSETS = {
 /* ---------------------------------------------------------------- */
 /* Page                                                             */
 /* ---------------------------------------------------------------- */
-export default function FireProtectionPage() {
+export default function FireProtectionPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = use(params);
+  setRequestLocale(locale); // lets this page be pre-rendered per locale
+
   const t = useTranslations("fire");
 
   const faqItems = [
