@@ -1441,5 +1441,75 @@
         "description": "Wie HBC Engineering Ihre personenbezogenen Daten erhebt, verwendet und schützt."
       }
     }
+  },
+  "email": {
+    "common": {
+      "hello": "Hallo {name}!",
+      "whatsNext": "Wie geht es weiter?",
+      "urgentTitle": "Brauchen Sie sofortige Hilfe?",
+      "urgentBody": "Wenn Ihr Anliegen dringend ist, kontaktieren Sie uns gerne direkt:",
+      "emailLabel": "E-Mail",
+      "callSuffix": " oder telefonisch unter {phone}",
+      "tagline": "Technische Exzellenz seit {year}",
+      "automated": "Dies ist eine automatische Bestätigung. Bitte antworten Sie nicht direkt auf diese Nachricht.",
+      "automatedShort": "Dies ist eine automatische Bestätigung."
+    },
+    "contact": {
+      "subject": "Wir haben Ihre Nachricht erhalten - HBC Group",
+      "title": "Nachricht erhalten!",
+      "subtitle": "Vielen Dank für Ihre Kontaktaufnahme mit der HBC Group",
+      "intro": "Wir haben Ihre Anfrage erhalten und unser Team wird sie in Kürze prüfen. Wir antworten auf alle Anfragen innerhalb von 24 Geschäftsstunden.",
+      "next": "Unser Team prüft Ihre Nachricht und meldet sich per E-Mail unter {email}{callSuffix}."
+    },
+    "corporate": {
+      "subject": "Terminanfrage erhalten - HBC Group",
+      "title": "Terminanfrage erhalten!",
+      "subtitle": "Vielen Dank für Ihre Kontaktaufnahme mit der HBC Group",
+      "textIntro": "Vielen Dank für Ihr Interesse an einem Termin mit der HBC Group!",
+      "intro": "Wir haben Ihre Terminanfrage erhalten und unser Unternehmensteam wird sie in Kürze prüfen. Wir beantworten alle Terminanfragen innerhalb von 24 Geschäftsstunden.",
+      "next": "Unser Unternehmensteam prüft Ihre Terminanfrage und meldet sich per E-Mail unter {email}{callSuffix}, um einen passenden Termin zu vereinbaren.",
+      "requestedTitle": "Ihr gewünschter Termin",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "requestedNote": "Wir bemühen uns, Ihren Wunschtermin zu berücksichtigen, oder schlagen bei Bedarf Alternativen vor."
+    },
+    "newsletter": {
+      "subject": "Willkommen beim HBC Group Newsletter",
+      "title": "Willkommen bei unserem Newsletter!",
+      "subtitle": "Vielen Dank für Ihre Anmeldung",
+      "welcome": "Willkommen!",
+      "confirmedTitle": "Anmeldung bestätigt",
+      "confirmedBody": "Sie haben den Newsletter der HBC Group erfolgreich abonniert. Wir halten Sie gerne über Neuigkeiten, Einblicke und Innovationen aus der Technik auf dem Laufenden.",
+      "expectTitle": "Was Sie erwartet",
+      "expectBody": "Sie erhalten regelmäßig Updates zu unseren Projekten, Branchen-Einblicke, Unternehmensnews und exklusive Inhalte direkt in Ihr Postfach.",
+      "connectedTitle": "In Kontakt bleiben",
+      "connectedBody": "Besuchen Sie in der Zwischenzeit gerne unsere Website oder melden Sie sich bei Fragen jederzeit bei uns.",
+      "footer": "Sie erhalten diese E-Mail, weil Sie sich auf hbc-engineering.com für unseren Newsletter angemeldet haben"
+    },
+    "apply": {
+      "subject": "Bewerbung erhalten - {position} bei HBC Group",
+      "title": "Bewerbung erhalten!",
+      "subtitle": "Vielen Dank für Ihre Bewerbung bei der HBC Group",
+      "intro": "Wir haben Ihre Bewerbung für die Stelle „{position}“ erhalten. Diese E-Mail bestätigt, dass Ihre Bewerbung nun von unserem HR-Team geprüft wird.",
+      "detailsTitle": "Bewerbungsdetails",
+      "position": "Stelle",
+      "submitted": "Eingegangen am",
+      "id": "Bewerbungs-ID",
+      "nextTitle": "Wie geht es weiter?",
+      "step1Title": "Prüfung der Bewerbung",
+      "step1Body": "Unser HR-Team prüft Ihre Bewerbung und Qualifikationen sorgfältig innerhalb der nächsten 5–7 Werktage.",
+      "step2Title": "Erstes Gespräch",
+      "step2Body": "Wenn Ihre Qualifikationen zu unseren Anforderungen passen, melden wir uns für ein erstes Telefon- oder Videogespräch.",
+      "step3Title": "Vorstellungsgespräch",
+      "step3Body": "Ausgewählte Kandidat:innen werden zu einem persönlichen Gespräch mit unserem Team und den Abteilungsleitungen eingeladen.",
+      "important": "Wichtig:",
+      "spam": "Bitte prüfen Sie regelmäßig Ihren Spam-Ordner, da unsere E-Mails dort manchmal landen. Fügen Sie {email} zu Ihren Kontakten hinzu, damit Sie unsere Nachrichten erhalten.",
+      "helpTitle": "Brauchen Sie Hilfe?",
+      "helpBody": "Bei Fragen zu Ihrer Bewerbung oder zur Stelle wenden Sie sich gerne an unser HR-Team:",
+      "idNote": "Bitte geben Sie in jeder Korrespondenz Ihre Bewerbungs-ID an:",
+      "positionFallback": "ausgeschriebene Stelle",
+      "positionNA": "k. A.",
+      "positionDefault": "Stelle"
+    }
   }
 }

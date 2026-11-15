@@ -131,6 +131,7 @@ export default function ApplyPage() {
     }
 
     // Meta
+    fd.append("locale", locale); // confirmation email is sent in the applicant's language
     if (job) {
       fd.append("position", job.title);
       fd.append("slug", job.slug);

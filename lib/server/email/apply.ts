@@ -1,7 +1,8 @@
 import { esc } from "@/lib/sanitize";
 import type { ApplyInput } from "@/lib/schemas/apply";
 import type { Mail } from "../mail";
-import { COMPANY, TAGLINE, confirmationFooter, field, kv, lines, messageBox, palettes, section, shell } from "./layout";
+import type { EmailI18n } from "../i18n";
+import { COMPANY, FOUNDED_YEAR, confirmationFooter, field, kv, lines, messageBox, palettes, section, shell, strong } from "./layout";
 
 type Files = { cvName: string; extraNames: string[] };
 
@@ -9,11 +10,13 @@ export function applicationEmails(
   d: ApplyInput,
   files: Files,
   careersEmail: string,
-  applicationId: string
+  applicationId: string,
+  { t, locale }: EmailI18n,
+  /** Job title in the applicant's language (HR emails keep the English title) */
+  positionLocal: string
 ): { hr: Mail; confirmation: Mail } {
   const position = d.position || "Position";
   const attachments = [`${files.cvName} (CV)`, ...files.extraNames];
-  const submitted = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
   const hr: Mail = {
     subject: `New Application: ${position} - ${d.name}`,
@@ -73,66 +76,69 @@ export function applicationEmails(
     ),
   };
 
+  const submittedLocal = new Date().toLocaleDateString(locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  const tagline = t("common.tagline", { year: FOUNDED_YEAR });
+  const positionName = positionLocal || t("apply.positionFallback");
   const step = (n: number, title: string, body: string) =>
     `<div style="margin-bottom: 15px;"><strong>${n}. ${esc(title)}</strong><br><span style="font-size: 14px; color: #6b7280;">${esc(body)}</span></div>`;
 
   const confirmation: Mail = {
-    subject: `Application Received - ${position} at ${COMPANY}`,
+    subject: t("apply.subject", { position: positionLocal || t("apply.positionDefault") }),
     html: shell({
       palette: palettes.green,
       confirmation: true,
-      title: "Application Received!",
-      subtitle: `Thank you for applying to ${COMPANY}`,
+      title: t("apply.title"),
+      subtitle: t("apply.subtitle"),
       body:
-        `<div class="section"><h2>Hello ${esc(d.name)}!</h2><p>We've successfully received your application for the <strong>${esc(d.position || "position")}</strong>. This email confirms that your application is now being reviewed by our HR team.</p></div>` +
-        `<div class="highlight-box"><strong>Application Details:</strong><br><strong>Position:</strong> ${esc(d.position || "N/A")}<br><strong>Submitted:</strong> ${esc(submitted)}<br><strong>Application ID:</strong> ${esc(applicationId)}</div>` +
+        `<div class="section"><h2>${t("common.hello", { name: esc(d.name) })}</h2><p>${t("apply.intro", { position: strong(positionName) })}</p></div>` +
+        `<div class="highlight-box"><strong>${t("apply.detailsTitle")}:</strong><br><strong>${t("apply.position")}:</strong> ${esc(positionLocal || t("apply.positionNA"))}<br><strong>${t("apply.submitted")}:</strong> ${esc(submittedLocal)}<br><strong>${t("apply.id")}:</strong> ${esc(applicationId)}</div>` +
         section(
-          "What Happens Next?",
-          step(1, "Application Review", "Our HR team will carefully review your application and qualifications within the next 5-7 business days.") +
-            step(2, "Initial Screening", "If your qualifications match our requirements, we'll contact you to schedule an initial phone or video interview.") +
-            step(3, "Interview Process", "Selected candidates will be invited for in-person interviews with our team and department managers.")
+          t("apply.nextTitle"),
+          step(1, t("apply.step1Title"), t("apply.step1Body")) +
+            step(2, t("apply.step2Title"), t("apply.step2Body")) +
+            step(3, t("apply.step3Title"), t("apply.step3Body"))
         ) +
-        `<div class="warning-box"><strong>Important:</strong> Please check your spam/junk folder regularly as our emails may sometimes be filtered there. Add <strong>${esc(careersEmail)}</strong> to your contacts to ensure you receive our messages.</div>` +
+        `<div class="warning-box"><strong>${t("apply.important")}</strong> ${t("apply.spam", { email: strong(careersEmail) })}</div>` +
         section(
-          "Need Help?",
-          `<p>If you have any questions about your application or the position, feel free to contact our HR team:</p><p><strong>Email:</strong> <a href="mailto:${esc(careersEmail)}">${esc(careersEmail)}</a></p><p style="font-size: 13px; color: #6b7280;">Please include your Application ID in any correspondence: <strong>${esc(applicationId)}</strong></p>`
+          t("apply.helpTitle"),
+          `<p>${t("apply.helpBody")}</p><p><strong>${t("common.emailLabel")}:</strong> <a href="mailto:${esc(careersEmail)}">${esc(careersEmail)}</a></p><p style="font-size: 13px; color: #6b7280;">${t("apply.idNote")} <strong>${esc(applicationId)}</strong></p>`
         ),
-      footer: confirmationFooter(),
+      footer: confirmationFooter(t("common.automated"), tagline),
     }),
     text: lines(
-      `APPLICATION RECEIVED - ${COMPANY.toUpperCase()}`,
+      `${t("apply.title").toLocaleUpperCase(locale)} - ${COMPANY.toUpperCase()}`,
       "",
-      `Hello ${d.name},`,
+      t("common.hello", { name: d.name }),
       "",
-      `Thank you for applying to ${COMPANY}!`,
+      t("apply.subtitle"),
       "",
-      `We've successfully received your application for the ${d.position || "position"}.`,
+      t("apply.intro", { position: positionName }),
       "",
-      "APPLICATION DETAILS",
-      `Position: ${d.position || "N/A"}`,
-      `Submitted: ${submitted}`,
-      `Application ID: ${applicationId}`,
+      t("apply.detailsTitle").toLocaleUpperCase(locale),
+      `${t("apply.position")}: ${positionLocal || t("apply.positionNA")}`,
+      `${t("apply.submitted")}: ${submittedLocal}`,
+      `${t("apply.id")}: ${applicationId}`,
       "",
-      "WHAT HAPPENS NEXT?",
+      t("apply.nextTitle").toLocaleUpperCase(locale),
       "",
-      "1. Application Review (5-7 business days)",
-      "   Our HR team will carefully review your application and qualifications.",
+      `1. ${t("apply.step1Title")}`,
+      `   ${t("apply.step1Body")}`,
       "",
-      "2. Initial Screening",
-      "   If your qualifications match our requirements, we'll contact you to schedule an initial interview.",
+      `2. ${t("apply.step2Title")}`,
+      `   ${t("apply.step2Body")}`,
       "",
-      "3. Interview Process",
-      "   Selected candidates will be invited for in-person interviews with our team.",
+      `3. ${t("apply.step3Title")}`,
+      `   ${t("apply.step3Body")}`,
       "",
-      `IMPORTANT: Please check your spam/junk folder regularly. Add ${careersEmail} to your contacts.`,
+      `${t("apply.important").toLocaleUpperCase(locale)} ${t("apply.spam", { email: careersEmail })}`,
       "",
-      "NEED HELP?",
-      `Email: ${careersEmail}`,
-      `Please include your Application ID: ${applicationId}`,
+      t("apply.helpTitle").toLocaleUpperCase(locale),
+      `${t("common.emailLabel")}: ${careersEmail}`,
+      `${t("apply.idNote")} ${applicationId}`,
       "",
       "---",
-      `${COMPANY} - ${TAGLINE}`,
-      "This is an automated confirmation email."
+      `${COMPANY} - ${tagline}`,
+      t("common.automatedShort")
     ),
   };
   return { hr, confirmation };

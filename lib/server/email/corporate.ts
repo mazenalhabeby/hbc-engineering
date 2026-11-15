@@ -1,9 +1,10 @@
 import { esc } from "@/lib/sanitize";
 import type { CorporateInput } from "@/lib/schemas/corporate";
 import type { Mail } from "../mail";
-import { COMPANY, TAGLINE, confirmationFooter, field, kv, lines, messageBox, officeFooter, palettes, section, shell, stamp } from "./layout";
+import type { EmailI18n } from "../i18n";
+import { COMPANY, FOUNDED_YEAR, confirmationFooter, field, kv, lines, messageBox, officeFooter, palettes, section, shell, stamp, strong } from "./layout";
 
-export function corporateEmails(d: CorporateInput, officeEmail: string): { office: Mail; confirmation: Mail } {
+export function corporateEmails(d: CorporateInput, officeEmail: string, { t, locale }: EmailI18n): { office: Mail; confirmation: Mail } {
   const office: Mail = {
     subject: `New Meeting Request: ${d.topic || "Corporate Meeting"} - ${d.name}`,
     html: shell({
@@ -51,48 +52,52 @@ export function corporateEmails(d: CorporateInput, officeEmail: string): { offic
   };
 
   const requested = d.date && d.time;
+  const callHtml = d.phone ? t("common.callSuffix", { phone: strong(d.phone) }) : "";
+  const callText = d.phone ? t("common.callSuffix", { phone: d.phone }) : "";
+  const tagline = t("common.tagline", { year: FOUNDED_YEAR });
   const confirmation: Mail = {
-    subject: `Meeting Request Received - ${COMPANY}`,
+    subject: t("corporate.subject"),
     html: shell({
       palette: palettes.green,
       confirmation: true,
-      title: "Meeting Request Received!",
-      subtitle: `Thank you for contacting ${COMPANY}`,
+      title: t("corporate.title"),
+      subtitle: t("corporate.subtitle"),
       body:
-        `<div class="section"><h2>Hello ${esc(d.name)}!</h2><p>We've successfully received your meeting request and our corporate team will review it shortly. We aim to respond to all meeting requests within 24 business hours.</p></div>` +
-        `<div class="highlight-box"><strong>What's Next?</strong><br>Our corporate team will review your meeting request and contact you via email at <strong>${esc(d.email)}</strong>${d.phone ? ` or call you at <strong>${esc(d.phone)}</strong>` : ""} to schedule a convenient time.</div>` +
+        `<div class="section"><h2>${t("common.hello", { name: esc(d.name) })}</h2><p>${t("corporate.intro")}</p></div>` +
+        `<div class="highlight-box"><strong>${t("common.whatsNext")}</strong><br>${t("corporate.next", { email: strong(d.email), callSuffix: callHtml })}</div>` +
         (requested
           ? section(
-              "Your Requested Meeting Time",
-              `<p><strong>Date:</strong> ${esc(d.date)}</p><p><strong>Time:</strong> ${esc(d.time)}</p><p style="font-size: 14px; color: #6b7280;">We'll do our best to accommodate your preferred time, or suggest alternative times if needed.</p>`
+              t("corporate.requestedTitle"),
+              `<p><strong>${t("corporate.date")}:</strong> ${esc(d.date)}</p><p><strong>${t("corporate.time")}:</strong> ${esc(d.time)}</p><p style="font-size: 14px; color: #6b7280;">${t("corporate.requestedNote")}</p>`
             )
           : "") +
         section(
-          "Need Immediate Assistance?",
-          `<p>If your inquiry is urgent, feel free to contact us directly:</p><p><strong>Email:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`
+          t("common.urgentTitle"),
+          `<p>${t("common.urgentBody")}</p><p><strong>${t("common.emailLabel")}:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`
         ),
-      footer: confirmationFooter(),
+      footer: confirmationFooter(t("common.automated"), tagline),
     }),
     text: lines(
-      `MEETING REQUEST RECEIVED - ${COMPANY.toUpperCase()}`,
+      `${t("corporate.title").toLocaleUpperCase(locale)} - ${COMPANY.toUpperCase()}`,
       "",
-      `Hello ${d.name},`,
+      t("common.hello", { name: d.name }),
       "",
-      `Thank you for your interest in meeting with ${COMPANY}!`,
+      t("corporate.textIntro"),
       "",
-      "We've successfully received your meeting request and our corporate team will review it shortly. We aim to respond to all meeting requests within 24 business hours.",
+      t("corporate.intro"),
       "",
-      "WHAT'S NEXT?",
-      `Our corporate team will review your meeting request and contact you via email at ${d.email}${d.phone ? ` or call you at ${d.phone}` : ""} to schedule a convenient time.`,
+      t("common.whatsNext").toLocaleUpperCase(locale),
+      t("corporate.next", { email: d.email, callSuffix: callText }),
       "",
-      requested && `YOUR REQUESTED MEETING TIME\nDate: ${d.date}\nTime: ${d.time}\n\nWe'll do our best to accommodate your preferred time, or suggest alternative times if needed.`,
+      requested &&
+        `${t("corporate.requestedTitle").toLocaleUpperCase(locale)}\n${t("corporate.date")}: ${d.date}\n${t("corporate.time")}: ${d.time}\n\n${t("corporate.requestedNote")}`,
       "",
-      "NEED IMMEDIATE ASSISTANCE?",
-      `Email: ${officeEmail}`,
+      t("common.urgentTitle").toLocaleUpperCase(locale),
+      `${t("common.emailLabel")}: ${officeEmail}`,
       "",
       "---",
-      `${COMPANY} - ${TAGLINE}`,
-      "This is an automated confirmation email."
+      `${COMPANY} - ${tagline}`,
+      t("common.automatedShort")
     ),
   };
   return { office, confirmation };

@@ -2,12 +2,13 @@
 
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Turnstile, { resetTurnstile } from "@/components/Turnstile";
 import { corporateSchema } from "@/lib/schemas/corporate";
 
 export default function MeetingPage() {
   const t = useTranslations("meeting");
+  const locale = useLocale();
 
   const [loading, setLoading] = useState(false);
   const [ok, setOk] = useState<null | "ok" | "err">(null);
@@ -21,7 +22,8 @@ export default function MeetingPage() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    // locale: the confirmation email is sent in the visitor's language
+    const data = { ...Object.fromEntries(new FormData(form).entries()), locale };
 
     // Same schema the server uses
     if (!corporateSchema.safeParse(data).success) {

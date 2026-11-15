@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { text, requiredText, emailField } from "./common";
+import { text, requiredText, emailField, localeField } from "./common";
 
 const MISSING = "Missing required fields: name and email";
 
@@ -10,6 +10,7 @@ export const contactSchema = z.object({
   phone: text(40),
   service: text(120),
   message: text(5000, true),
+  locale: localeField,
   consent: z.literal("on", { message: "You must agree to be contacted" }),
 });
 export type ContactInput = z.output<typeof contactSchema>;

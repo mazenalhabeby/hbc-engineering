@@ -1441,5 +1441,75 @@
         "description": "Comment HBC Engineering collecte, utilise et protège vos données personnelles."
       }
     }
+  },
+  "email": {
+    "common": {
+      "hello": "Bonjour {name} !",
+      "whatsNext": "Et ensuite ?",
+      "urgentTitle": "Besoin d'une aide immédiate ?",
+      "urgentBody": "Si votre demande est urgente, n'hésitez pas à nous contacter directement :",
+      "emailLabel": "E-mail",
+      "callSuffix": " ou vous appellera au {phone}",
+      "tagline": "L'excellence en ingénierie depuis {year}",
+      "automated": "Ceci est un e-mail de confirmation automatique. Merci de ne pas répondre directement à ce message.",
+      "automatedShort": "Ceci est un e-mail de confirmation automatique."
+    },
+    "contact": {
+      "subject": "Nous avons bien reçu votre message - HBC Group",
+      "title": "Message reçu !",
+      "subtitle": "Merci d'avoir contacté HBC Group",
+      "intro": "Nous avons bien reçu votre demande et notre équipe l'examinera rapidement. Nous nous efforçons de répondre à toutes les demandes sous 24 heures ouvrées.",
+      "next": "Notre équipe examinera votre message et vous répondra par e-mail à l'adresse {email}{callSuffix}."
+    },
+    "corporate": {
+      "subject": "Demande de réunion reçue - HBC Group",
+      "title": "Demande de réunion reçue !",
+      "subtitle": "Merci d'avoir contacté HBC Group",
+      "textIntro": "Merci de votre intérêt pour une réunion avec HBC Group !",
+      "intro": "Nous avons bien reçu votre demande de réunion et notre équipe entreprise l'examinera rapidement. Nous répondons à toutes les demandes de réunion sous 24 heures ouvrées.",
+      "next": "Notre équipe entreprise examinera votre demande de réunion et vous contactera par e-mail à l'adresse {email}{callSuffix} afin de convenir d'un créneau.",
+      "requestedTitle": "Créneau de réunion souhaité",
+      "date": "Date",
+      "time": "Heure",
+      "requestedNote": "Nous ferons de notre mieux pour respecter votre créneau, ou nous vous proposerons d'autres horaires si nécessaire."
+    },
+    "newsletter": {
+      "subject": "Bienvenue dans la newsletter de HBC Group",
+      "title": "Bienvenue dans notre newsletter !",
+      "subtitle": "Merci de votre inscription",
+      "welcome": "Bienvenue !",
+      "confirmedTitle": "Inscription confirmée",
+      "confirmedBody": "Vous êtes bien inscrit(e) à la newsletter de HBC Group. Nous serons heureux de vous tenir informé(e) de nos actualités, analyses et innovations en ingénierie.",
+      "expectTitle": "À quoi vous attendre",
+      "expectBody": "Vous recevrez périodiquement dans votre boîte mail des nouvelles de nos projets, des analyses du secteur, l'actualité de l'entreprise et des contenus exclusifs.",
+      "connectedTitle": "Restons en contact",
+      "connectedBody": "En attendant, n'hésitez pas à explorer notre site ou à nous écrire si vous avez des questions.",
+      "footer": "Vous recevez cet e-mail car vous vous êtes inscrit(e) à notre newsletter sur hbc-engineering.com"
+    },
+    "apply": {
+      "subject": "Candidature reçue - {position} chez HBC Group",
+      "title": "Candidature reçue !",
+      "subtitle": "Merci d'avoir postulé chez HBC Group",
+      "intro": "Nous avons bien reçu votre candidature pour le poste « {position} ». Cet e-mail confirme que votre candidature est en cours d'examen par notre équipe RH.",
+      "detailsTitle": "Détails de la candidature",
+      "position": "Poste",
+      "submitted": "Envoyée le",
+      "id": "N° de candidature",
+      "nextTitle": "Et ensuite ?",
+      "step1Title": "Examen de la candidature",
+      "step1Body": "Notre équipe RH examinera attentivement votre candidature et vos qualifications dans les 5 à 7 jours ouvrés.",
+      "step2Title": "Présélection",
+      "step2Body": "Si votre profil correspond à nos attentes, nous vous contacterons pour un premier entretien téléphonique ou vidéo.",
+      "step3Title": "Processus d'entretien",
+      "step3Body": "Les candidats retenus seront invités à des entretiens en personne avec notre équipe et les responsables de département.",
+      "important": "Important :",
+      "spam": "Veuillez vérifier régulièrement votre dossier de courrier indésirable, nos e-mails pouvant parfois y être filtrés. Ajoutez {email} à vos contacts pour être sûr(e) de recevoir nos messages.",
+      "helpTitle": "Besoin d'aide ?",
+      "helpBody": "Pour toute question sur votre candidature ou le poste, contactez notre équipe RH :",
+      "idNote": "Merci d'indiquer votre numéro de candidature dans toute correspondance :",
+      "positionFallback": "poste",
+      "positionNA": "N/D",
+      "positionDefault": "Poste"
+    }
   }
 }

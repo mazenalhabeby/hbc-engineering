@@ -4,6 +4,7 @@ import { TURNSTILE_FIELD, formDataToObject } from "@/lib/schemas/common";
 import { applicationEmails } from "@/lib/server/email/apply";
 import { parseInput, serverError } from "@/lib/server/forms";
 import { fromCareers, getTransporter, recipients } from "@/lib/server/mail";
+import { emailI18n } from "@/lib/server/i18n";
 import { guard, tooLarge } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
@@ -37,11 +38,17 @@ export async function POST(request: NextRequest) {
     );
 
     const applicationId = `${data.slug || "application"}-${Date.now()}`;
+    // The applicant's confirmation goes out in their language; HR keeps the English title
+    const i18n = await emailI18n(data.locale);
+    const titleKey = `jobs.${data.slug}.title`;
+    const positionLocal = data.slug && i18n.tc.has(titleKey) ? i18n.tc(titleKey) : data.position;
     const { hr, confirmation } = applicationEmails(
       data,
       { cvName: safeName(uploads.cv.name), extraNames: uploads.extras.map((f) => safeName(f.name)) },
       recipients.careers(),
-      applicationId
+      applicationId,
+      i18n,
+      positionLocal
     );
 
     const transporter = getTransporter();

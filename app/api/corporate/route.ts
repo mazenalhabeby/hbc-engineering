@@ -4,6 +4,7 @@ import { TURNSTILE_FIELD } from "@/lib/schemas/common";
 import { corporateEmails } from "@/lib/server/email/corporate";
 import { parseInput, serverError } from "@/lib/server/forms";
 import { fromContact, getTransporter, recipients } from "@/lib/server/mail";
+import { emailI18n } from "@/lib/server/i18n";
 import { guard, tooLarge } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
@@ -29,7 +30,8 @@ export async function POST(request: NextRequest) {
     const limited = guard(request, "corporate", data.email);
     if (limited) return limited;
 
-    const { office, confirmation } = corporateEmails(data, recipients.office());
+    const i18n = await emailI18n(data.locale); // confirmation goes out in the visitor's language
+    const { office, confirmation } = corporateEmails(data, recipients.office(), i18n);
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromContact(), to: recipients.corporate(), replyTo: data.email, ...office });
     await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });

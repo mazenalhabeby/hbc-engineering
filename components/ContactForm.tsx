@@ -1,11 +1,13 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import React, { useState } from "react";
 import Turnstile, { resetTurnstile } from "@/components/Turnstile";
 import { contactSchema } from "@/lib/schemas/contact";
 import { formDataToObject } from "@/lib/schemas/common";
 
 export default function ContactForm() {
+  const locale = useLocale();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -21,6 +23,7 @@ export default function ContactForm() {
     // Store form reference before async operation
     const form = e.currentTarget;
     const formData = new FormData(form);
+    formData.set("locale", locale); // confirmation email is sent in this language
 
     // Same schema the server uses, so errors are caught before the round trip
     const check = contactSchema.safeParse(formDataToObject(formData));

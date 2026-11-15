@@ -1,9 +1,10 @@
 import type { NewsletterInput } from "@/lib/schemas/newsletter";
 import type { Mail } from "../mail";
-import { COMPANY, TAGLINE, confirmationFooter, field, lines, officeFooter, palettes, section, shell, stamp } from "./layout";
+import type { EmailI18n } from "../i18n";
+import { COMPANY, FOUNDED_YEAR, confirmationFooter, field, lines, officeFooter, palettes, section, shell, stamp } from "./layout";
 import { esc } from "@/lib/sanitize";
 
-export function newsletterEmails(d: NewsletterInput, officeEmail: string): { office: Mail; confirmation: Mail } {
+export function newsletterEmails(d: NewsletterInput, officeEmail: string, { t, locale }: EmailI18n): { office: Mail; confirmation: Mail } {
   const office: Mail = {
     subject: `New Newsletter Subscription: ${d.email}`,
     html: shell({
@@ -29,35 +30,39 @@ export function newsletterEmails(d: NewsletterInput, officeEmail: string): { off
     ),
   };
 
+  const tagline = t("common.tagline", { year: FOUNDED_YEAR });
   const confirmation: Mail = {
-    subject: `Welcome to ${COMPANY} Newsletter`,
+    subject: t("newsletter.subject"),
     html: shell({
       palette: palettes.green,
       confirmation: true,
-      title: "Welcome to Our Newsletter!",
-      subtitle: "Thank you for subscribing",
+      title: t("newsletter.title"),
+      subtitle: t("newsletter.subtitle"),
       body:
-        section("Subscription Confirmed", `<p>You've successfully subscribed to ${COMPANY}'s newsletter. We're excited to keep you updated with our latest news, insights, and innovations in engineering.</p>`) +
-        `<div class="highlight-box"><strong>What to Expect:</strong><br>You'll receive periodic updates about our projects, industry insights, company news, and exclusive content delivered straight to your inbox.</div>` +
-        section("Stay Connected", `<p>In the meantime, feel free to explore our website or reach out to us if you have any questions.</p><p><strong>Email:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`),
-      footer: confirmationFooter("You're receiving this email because you subscribed to our newsletter at hbc-engineering.com"),
+        section(t("newsletter.confirmedTitle"), `<p>${t("newsletter.confirmedBody")}</p>`) +
+        `<div class="highlight-box"><strong>${t("newsletter.expectTitle")}</strong><br>${t("newsletter.expectBody")}</div>` +
+        section(
+          t("newsletter.connectedTitle"),
+          `<p>${t("newsletter.connectedBody")}</p><p><strong>${t("common.emailLabel")}:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`
+        ),
+      footer: confirmationFooter(t("newsletter.footer"), tagline),
     }),
     text: lines(
-      `NEWSLETTER SUBSCRIPTION CONFIRMED - ${COMPANY.toUpperCase()}`,
+      `${t("newsletter.confirmedTitle").toLocaleUpperCase(locale)} - ${COMPANY.toUpperCase()}`,
       "",
-      "Welcome!",
+      t("newsletter.welcome"),
       "",
-      `You've successfully subscribed to ${COMPANY}'s newsletter. We're excited to keep you updated with our latest news, insights, and innovations in engineering.`,
+      t("newsletter.confirmedBody"),
       "",
-      "WHAT TO EXPECT",
-      "You'll receive periodic updates about our projects, industry insights, company news, and exclusive content delivered straight to your inbox.",
+      t("newsletter.expectTitle").toLocaleUpperCase(locale),
+      t("newsletter.expectBody"),
       "",
-      "STAY CONNECTED",
-      `Email: ${officeEmail}`,
+      t("newsletter.connectedTitle").toLocaleUpperCase(locale),
+      `${t("common.emailLabel")}: ${officeEmail}`,
       "",
       "---",
-      `${COMPANY} - ${TAGLINE}`,
-      "You're receiving this email because you subscribed to our newsletter at hbc-engineering.com"
+      `${COMPANY} - ${tagline}`,
+      t("newsletter.footer")
     ),
   };
   return { office, confirmation };

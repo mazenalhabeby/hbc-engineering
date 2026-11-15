@@ -1,9 +1,10 @@
 import { esc } from "@/lib/sanitize";
 import type { ContactInput } from "@/lib/schemas/contact";
 import type { Mail } from "../mail";
-import { COMPANY, TAGLINE, confirmationFooter, field, kv, lines, messageBox, officeFooter, palettes, section, shell, stamp } from "./layout";
+import type { EmailI18n } from "../i18n";
+import { COMPANY, FOUNDED_YEAR, confirmationFooter, field, kv, lines, messageBox, officeFooter, palettes, section, shell, stamp, strong } from "./layout";
 
-export function contactEmails(d: ContactInput, officeEmail: string): { office: Mail; confirmation: Mail } {
+export function contactEmails(d: ContactInput, officeEmail: string, { t, locale }: EmailI18n): { office: Mail; confirmation: Mail } {
   const office: Mail = {
     subject: `New Contact Form: ${d.service || "General Inquiry"} - ${d.name}`,
     html: shell({
@@ -40,41 +41,43 @@ export function contactEmails(d: ContactInput, officeEmail: string): { office: M
     ),
   };
 
-  const reach = `${d.email}${d.phone ? ` or call you at ${d.phone}` : ""}`;
+  const callHtml = d.phone ? t("common.callSuffix", { phone: strong(d.phone) }) : "";
+  const callText = d.phone ? t("common.callSuffix", { phone: d.phone }) : "";
+  const tagline = t("common.tagline", { year: FOUNDED_YEAR });
   const confirmation: Mail = {
-    subject: `We received your message - ${COMPANY}`,
+    subject: t("contact.subject"),
     html: shell({
       palette: palettes.green,
       confirmation: true,
-      title: "Message Received!",
-      subtitle: `Thank you for contacting ${COMPANY}`,
+      title: t("contact.title"),
+      subtitle: t("contact.subtitle"),
       body:
-        `<div class="section"><h2>Hello ${esc(d.name)}!</h2><p>We've successfully received your inquiry and our team will review it shortly. We aim to respond to all inquiries within 24 business hours.</p></div>` +
-        `<div class="highlight-box"><strong>What's Next?</strong><br>Our team will review your message and get back to you via email at <strong>${esc(d.email)}</strong>${d.phone ? ` or call you at <strong>${esc(d.phone)}</strong>` : ""}.</div>` +
+        `<div class="section"><h2>${t("common.hello", { name: esc(d.name) })}</h2><p>${t("contact.intro")}</p></div>` +
+        `<div class="highlight-box"><strong>${t("common.whatsNext")}</strong><br>${t("contact.next", { email: strong(d.email), callSuffix: callHtml })}</div>` +
         section(
-          "Need Immediate Assistance?",
-          `<p>If your inquiry is urgent, feel free to contact us directly:</p><p><strong>Email:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`
+          t("common.urgentTitle"),
+          `<p>${t("common.urgentBody")}</p><p><strong>${t("common.emailLabel")}:</strong> <a href="mailto:${esc(officeEmail)}">${esc(officeEmail)}</a></p>`
         ),
-      footer: confirmationFooter(),
+      footer: confirmationFooter(t("common.automated"), tagline),
     }),
     text: lines(
-      `MESSAGE RECEIVED - ${COMPANY.toUpperCase()}`,
+      `${t("contact.title").toLocaleUpperCase(locale)} - ${COMPANY.toUpperCase()}`,
       "",
-      `Hello ${d.name},`,
+      t("common.hello", { name: d.name }),
       "",
-      `Thank you for contacting ${COMPANY}!`,
+      t("contact.subtitle"),
       "",
-      "We've successfully received your inquiry and our team will review it shortly. We aim to respond to all inquiries within 24 business hours.",
+      t("contact.intro"),
       "",
-      "WHAT'S NEXT?",
-      `Our team will review your message and get back to you via email at ${reach}.`,
+      t("common.whatsNext").toLocaleUpperCase(locale),
+      t("contact.next", { email: d.email, callSuffix: callText }),
       "",
-      "NEED IMMEDIATE ASSISTANCE?",
-      `Email: ${officeEmail}`,
+      t("common.urgentTitle").toLocaleUpperCase(locale),
+      `${t("common.emailLabel")}: ${officeEmail}`,
       "",
       "---",
-      `${COMPANY} - ${TAGLINE}`,
-      "This is an automated confirmation email."
+      `${COMPANY} - ${tagline}`,
+      t("common.automatedShort")
     ),
   };
   return { office, confirmation };

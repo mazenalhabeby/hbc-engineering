@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Turnstile, { resetTurnstile } from "@/components/Turnstile";
 import { newsletterSchema } from "@/lib/schemas/newsletter";
 import { formDataToObject } from "@/lib/schemas/common";
@@ -18,6 +18,7 @@ const PANEL_IMAGES = ["/hbc-logo.svg"]; // put files in /public
 
 export default function CinematicFooter() {
   const t = useTranslations("footer");
+  const locale = useLocale();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
@@ -33,6 +34,7 @@ export default function CinematicFooter() {
 
     try {
       const formData = new FormData(e.currentTarget);
+      formData.set("locale", locale); // confirmation email is sent in this language
       const check = newsletterSchema.safeParse(formDataToObject(formData));
       if (!check.success) {
         setSubmitStatus("error");

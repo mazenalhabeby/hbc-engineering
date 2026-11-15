@@ -1,7 +1,10 @@
 import { esc } from "@/lib/sanitize";
 
 export const COMPANY = "HBC Group";
-export const TAGLINE = "Engineering Excellence Since 1994";
+/** Used in the footer tagline ("Engineering Excellence Since {year}"): change it here. */
+export const FOUNDED_YEAR = 1994;
+
+export const strong = (s: string) => `<strong>${esc(s)}</strong>`;
 
 export const stamp = () =>
   new Date().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" });
@@ -68,8 +71,8 @@ export const officeFooter = (what: string, label = "Submission Time") =>
   `<p>${esc(what)}</p><p style="margin: 4px 0 0 0; color: #9ca3af; font-size: 12px;">${label}: ${esc(stamp())}</p>`;
 
 /** Footer for automated confirmations sent to the visitor. */
-export const confirmationFooter = (note = "This is an automated confirmation email. Please do not reply directly to this message.") =>
-  `<p><strong>${COMPANY}</strong></p><p>${TAGLINE}</p><small>${esc(note)}</small>`;
+export const confirmationFooter = (note: string, tagline: string) =>
+  `<p><strong>${COMPANY}</strong></p><p>${esc(tagline)}</p><small>${esc(note)}</small>`;
 
 /** A labelled value row. Returns "" when the value is empty. */
 export function field(label: string, value: string, opts: { href?: string; badge?: boolean } = {}): string {

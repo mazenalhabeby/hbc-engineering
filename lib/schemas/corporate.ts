@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { text, requiredText, emailField } from "./common";
+import { text, requiredText, emailField, localeField } from "./common";
 
 const MISSING = "Missing required fields: name and email";
 
@@ -13,6 +13,7 @@ export const corporateSchema = z.object({
   date: text(40),
   time: text(40),
   message: text(5000, true),
+  locale: localeField,
   consent: z.union([z.literal(true), z.literal("on"), z.literal("true")], {
     message: "You must agree to the privacy policy",
   }),

@@ -4,6 +4,7 @@ import { TURNSTILE_FIELD, formDataToObject } from "@/lib/schemas/common";
 import { newsletterEmails } from "@/lib/server/email/newsletter";
 import { honeypotResponse, parseInput, serverError } from "@/lib/server/forms";
 import { fromContact, getTransporter, recipients } from "@/lib/server/mail";
+import { emailI18n } from "@/lib/server/i18n";
 import { guard, tooLarge } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
@@ -25,7 +26,8 @@ export async function POST(request: NextRequest) {
     const limited = guard(request, "newsletter", data.email);
     if (limited) return limited;
 
-    const { office, confirmation } = newsletterEmails(data, recipients.office());
+    const i18n = await emailI18n(data.locale); // confirmation goes out in the visitor's language
+    const { office, confirmation } = newsletterEmails(data, recipients.office(), i18n);
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromContact(), to: recipients.newsletter(), replyTo: data.email, ...office });
     await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });

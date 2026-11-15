@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { clean, isEmail } from "@/lib/sanitize";
+import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 
 /** Optional text field: missing -> "", control characters stripped, length capped. */
 export const text = (max: number, multiline = false) =>
@@ -16,6 +17,12 @@ export const emailField = (missing = "Email is required") =>
     .default("")
     .transform((v) => clean(v, 254).toLowerCase())
     .pipe(z.string().min(1, missing).refine(isEmail, "Please enter a valid email address"));
+
+/** Visitor language (decides the language of the confirmation email); unknown values fall back to the default. */
+export const localeField = z
+  .string()
+  .default(defaultLocale)
+  .transform((v): Locale => ((locales as readonly string[]).includes(v) ? (v as Locale) : defaultLocale));
 
 /** Field name Cloudflare Turnstile uses for its token. */
 export const TURNSTILE_FIELD = "cf-turnstile-response";

@@ -1441,5 +1441,75 @@
         "description": "Sådan indsamler, bruger og beskytter HBC Engineering dine personoplysninger."
       }
     }
+  },
+  "email": {
+    "common": {
+      "hello": "Hej {name}!",
+      "whatsNext": "Hvad sker der nu?",
+      "urgentTitle": "Brug for hjælp med det samme?",
+      "urgentBody": "Hvis din henvendelse haster, er du velkommen til at kontakte os direkte:",
+      "emailLabel": "E-mail",
+      "callSuffix": " eller ringer til dig på {phone}",
+      "tagline": "Ingeniørmæssig ekspertise siden {year}",
+      "automated": "Dette er en automatisk bekræftelsesmail. Svar venligst ikke direkte på denne besked.",
+      "automatedShort": "Dette er en automatisk bekræftelsesmail."
+    },
+    "contact": {
+      "subject": "Vi har modtaget din besked - HBC Group",
+      "title": "Besked modtaget!",
+      "subtitle": "Tak fordi du kontaktede HBC Group",
+      "intro": "Vi har modtaget din henvendelse, og vores team gennemgår den snarest. Vi besvarer alle henvendelser inden for 24 arbejdstimer.",
+      "next": "Vores team gennemgår din besked og vender tilbage via e-mail på {email}{callSuffix}."
+    },
+    "corporate": {
+      "subject": "Mødeanmodning modtaget - HBC Group",
+      "title": "Mødeanmodning modtaget!",
+      "subtitle": "Tak fordi du kontaktede HBC Group",
+      "textIntro": "Tak for din interesse i et møde med HBC Group!",
+      "intro": "Vi har modtaget din mødeanmodning, og vores virksomhedsteam gennemgår den snarest. Vi besvarer alle mødeanmodninger inden for 24 arbejdstimer.",
+      "next": "Vores virksomhedsteam gennemgår din mødeanmodning og kontakter dig via e-mail på {email}{callSuffix} for at aftale et passende tidspunkt.",
+      "requestedTitle": "Dit ønskede mødetidspunkt",
+      "date": "Dato",
+      "time": "Tidspunkt",
+      "requestedNote": "Vi gør vores bedste for at imødekomme dit ønskede tidspunkt eller foreslår alternativer, hvis det er nødvendigt."
+    },
+    "newsletter": {
+      "subject": "Velkommen til HBC Groups nyhedsbrev",
+      "title": "Velkommen til vores nyhedsbrev!",
+      "subtitle": "Tak for din tilmelding",
+      "welcome": "Velkommen!",
+      "confirmedTitle": "Tilmelding bekræftet",
+      "confirmedBody": "Du er nu tilmeldt HBC Groups nyhedsbrev. Vi glæder os til at holde dig opdateret med nyheder, indsigt og innovation inden for ingeniørkunst.",
+      "expectTitle": "Det kan du forvente",
+      "expectBody": "Du modtager jævnligt opdateringer om vores projekter, brancheindsigt, virksomhedsnyt og eksklusivt indhold direkte i din indbakke.",
+      "connectedTitle": "Hold kontakten",
+      "connectedBody": "Imens er du velkommen til at udforske vores hjemmeside eller kontakte os, hvis du har spørgsmål.",
+      "footer": "Du modtager denne e-mail, fordi du har tilmeldt dig vores nyhedsbrev på hbc-engineering.com"
+    },
+    "apply": {
+      "subject": "Ansøgning modtaget - {position} hos HBC Group",
+      "title": "Ansøgning modtaget!",
+      "subtitle": "Tak for din ansøgning til HBC Group",
+      "intro": "Vi har modtaget din ansøgning til stillingen «{position}». Denne e-mail bekræfter, at din ansøgning nu gennemgås af vores HR-team.",
+      "detailsTitle": "Ansøgningsdetaljer",
+      "position": "Stilling",
+      "submitted": "Sendt",
+      "id": "Ansøgnings-ID",
+      "nextTitle": "Hvad sker der nu?",
+      "step1Title": "Gennemgang af ansøgning",
+      "step1Body": "Vores HR-team gennemgår omhyggeligt din ansøgning og dine kvalifikationer inden for de næste 5-7 hverdage.",
+      "step2Title": "Indledende screening",
+      "step2Body": "Hvis dine kvalifikationer matcher vores krav, kontakter vi dig for at aftale en indledende telefon- eller videosamtale.",
+      "step3Title": "Samtaleforløb",
+      "step3Body": "Udvalgte kandidater inviteres til samtaler med vores team og afdelingsledere.",
+      "important": "Vigtigt:",
+      "spam": "Tjek jævnligt din spam-mappe, da vores e-mails nogle gange havner der. Føj {email} til dine kontakter for at sikre, at du modtager vores beskeder.",
+      "helpTitle": "Brug for hjælp?",
+      "helpBody": "Har du spørgsmål om din ansøgning eller stillingen, er du velkommen til at kontakte vores HR-team:",
+      "idNote": "Oplys venligst dit ansøgnings-ID i al korrespondance:",
+      "positionFallback": "stillingen",
+      "positionNA": "I/A",
+      "positionDefault": "Stilling"
+    }
   }
 }

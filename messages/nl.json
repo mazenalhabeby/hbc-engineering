@@ -1441,5 +1441,75 @@
         "description": "Hoe HBC Engineering uw persoonsgegevens verzamelt, gebruikt en beschermt."
       }
     }
+  },
+  "email": {
+    "common": {
+      "hello": "Hallo {name}!",
+      "whatsNext": "Wat gebeurt er nu?",
+      "urgentTitle": "Direct hulp nodig?",
+      "urgentBody": "Is je vraag dringend? Neem dan gerust rechtstreeks contact met ons op:",
+      "emailLabel": "E-mail",
+      "callSuffix": " of belt je op {phone}",
+      "tagline": "Engineeringexcellentie sinds {year}",
+      "automated": "Dit is een automatische bevestigingsmail. Reageer niet rechtstreeks op dit bericht.",
+      "automatedShort": "Dit is een automatische bevestigingsmail."
+    },
+    "contact": {
+      "subject": "We hebben je bericht ontvangen - HBC Group",
+      "title": "Bericht ontvangen!",
+      "subtitle": "Bedankt voor je contact met HBC Group",
+      "intro": "We hebben je aanvraag ontvangen en ons team bekijkt deze binnenkort. We beantwoorden alle aanvragen binnen 24 werkuren.",
+      "next": "Ons team bekijkt je bericht en neemt per e-mail contact op via {email}{callSuffix}."
+    },
+    "corporate": {
+      "subject": "Afspraakverzoek ontvangen - HBC Group",
+      "title": "Afspraakverzoek ontvangen!",
+      "subtitle": "Bedankt voor je contact met HBC Group",
+      "textIntro": "Bedankt voor je interesse in een afspraak met HBC Group!",
+      "intro": "We hebben je afspraakverzoek ontvangen en ons corporate team bekijkt dit binnenkort. We beantwoorden alle afspraakverzoeken binnen 24 werkuren.",
+      "next": "Ons corporate team bekijkt je afspraakverzoek en neemt per e-mail contact op via {email}{callSuffix} om een geschikt moment af te spreken.",
+      "requestedTitle": "Je gewenste afspraakmoment",
+      "date": "Datum",
+      "time": "Tijd",
+      "requestedNote": "We doen ons best om je gewenste moment mogelijk te maken, of stellen zo nodig alternatieven voor."
+    },
+    "newsletter": {
+      "subject": "Welkom bij de HBC Group-nieuwsbrief",
+      "title": "Welkom bij onze nieuwsbrief!",
+      "subtitle": "Bedankt voor je aanmelding",
+      "welcome": "Welkom!",
+      "confirmedTitle": "Aanmelding bevestigd",
+      "confirmedBody": "Je bent aangemeld voor de nieuwsbrief van HBC Group. We houden je graag op de hoogte van nieuws, inzichten en innovaties in engineering.",
+      "expectTitle": "Wat je kunt verwachten",
+      "expectBody": "Je ontvangt regelmatig updates over onze projecten, brancheinzichten, bedrijfsnieuws en exclusieve inhoud rechtstreeks in je inbox.",
+      "connectedTitle": "Blijf in contact",
+      "connectedBody": "Bekijk in de tussentijd gerust onze website of neem contact met ons op als je vragen hebt.",
+      "footer": "Je ontvangt deze e-mail omdat je je hebt aangemeld voor onze nieuwsbrief op hbc-engineering.com"
+    },
+    "apply": {
+      "subject": "Sollicitatie ontvangen - {position} bij HBC Group",
+      "title": "Sollicitatie ontvangen!",
+      "subtitle": "Bedankt voor je sollicitatie bij HBC Group",
+      "intro": "We hebben je sollicitatie voor de functie “{position}” ontvangen. Deze e-mail bevestigt dat je sollicitatie nu door ons HR-team wordt beoordeeld.",
+      "detailsTitle": "Sollicitatiegegevens",
+      "position": "Functie",
+      "submitted": "Verzonden op",
+      "id": "Sollicitatie-ID",
+      "nextTitle": "Wat gebeurt er nu?",
+      "step1Title": "Beoordeling van de sollicitatie",
+      "step1Body": "Ons HR-team beoordeelt je sollicitatie en kwalificaties zorgvuldig binnen de komende 5-7 werkdagen.",
+      "step2Title": "Eerste selectie",
+      "step2Body": "Als je kwalificaties aansluiten bij onze eisen, nemen we contact op voor een eerste telefonisch of videogesprek.",
+      "step3Title": "Sollicitatiegesprek",
+      "step3Body": "Geselecteerde kandidaten worden uitgenodigd voor gesprekken met ons team en de afdelingsmanagers.",
+      "important": "Belangrijk:",
+      "spam": "Controleer regelmatig je spammap, want onze e-mails kunnen daar soms terechtkomen. Voeg {email} toe aan je contacten om zeker te zijn dat je onze berichten ontvangt.",
+      "helpTitle": "Hulp nodig?",
+      "helpBody": "Heb je vragen over je sollicitatie of de functie? Neem dan contact op met ons HR-team:",
+      "idNote": "Vermeld je sollicitatie-ID bij alle correspondentie:",
+      "positionFallback": "functie",
+      "positionNA": "n.v.t.",
+      "positionDefault": "Functie"
+    }
   }
 }

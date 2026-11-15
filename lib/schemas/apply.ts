@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { safeUrl } from "@/lib/sanitize";
-import { text, requiredText, emailField } from "./common";
+import { text, requiredText, emailField, localeField } from "./common";
 
 export const applySchema = z.object({
   name: requiredText(120, "Missing required fields: name, email, or phone"),
@@ -18,6 +18,7 @@ export const applySchema = z.object({
   position: text(160),
   slug: text(80).transform((v) => v.replace(/[^a-z0-9-]/gi, "")),
   signature: text(160),
+  locale: localeField,
 });
 export type ApplyInput = z.output<typeof applySchema>;
 
