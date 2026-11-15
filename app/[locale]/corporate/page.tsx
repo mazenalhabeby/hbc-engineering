@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import Turnstile, { resetTurnstile } from "@/components/Turnstile";
+import { corporateSchema } from "@/lib/schemas/corporate";
 
 export default function MeetingPage() {
   const t = useTranslations("meeting");
@@ -21,7 +23,8 @@ export default function MeetingPage() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    if (!String(data.email || "").includes("@") || !data.name) {
+    // Same schema the server uses
+    if (!corporateSchema.safeParse(data).success) {
       setOk("err");
       return;
     }
@@ -51,6 +54,7 @@ export default function MeetingPage() {
       console.error("Corporate form submission error:", error);
       setOk("err");
     } finally {
+      resetTurnstile();
       setLoading(false);
     }
   }
@@ -161,7 +165,7 @@ export default function MeetingPage() {
                     {t.rich("form.consentHtml", {
                       link: (chunks) => (
                         <Link
-                          href="/privacy"
+                          href="/privacy-policy"
                           className="underline underline-offset-2"
                         >
                           {chunks}
@@ -169,6 +173,10 @@ export default function MeetingPage() {
                       ),
                     })}
                   </p>
+                </div>
+
+                <div className="md:col-span-2">
+                  <Turnstile />
                 </div>
 
                 <div className="md:col-span-2 mt-2 flex items-center gap-3">

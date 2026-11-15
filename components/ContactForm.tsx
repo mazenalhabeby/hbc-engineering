@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Turnstile, { resetTurnstile } from "@/components/Turnstile";
+import { contactSchema } from "@/lib/schemas/contact";
+import { formDataToObject } from "@/lib/schemas/common";
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,31 +22,32 @@ export default function ContactForm() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    try {
-      console.log("Submitting form to /api/contact...");
+    // Same schema the server uses, so errors are caught before the round trip
+    const check = contactSchema.safeParse(formDataToObject(formData));
+    if (!check.success) {
+      setSubmitStatus("error");
+      setErrorMessage(check.error.issues[0]?.message ?? "Please check the form.");
+      setIsSubmitting(false);
+      return;
+    }
 
+    try {
       const response = await fetch("/api/contact", {
         method: "POST",
         body: formData,
       });
 
-      console.log("Response status:", response.status);
-      console.log("Response ok:", response.ok);
-
       // Check if response is JSON
       const contentType = response.headers.get("content-type");
-      console.log("Content-Type:", contentType);
 
       if (!contentType || !contentType.includes("application/json")) {
         throw new Error("Server did not return JSON response");
       }
 
       const data = await response.json();
-      console.log("Response data:", data);
 
       if (response.ok) {
         setSubmitStatus("success");
-        console.log("Form submitted successfully!");
         // Reset form using stored reference
         form.reset();
       } else {
@@ -63,6 +67,7 @@ export default function ContactForm() {
         `Network error: ${errorMsg}. Please check your connection and try again.`
       );
     } finally {
+      resetTurnstile();
       setIsSubmitting(false);
     }
   };
@@ -222,6 +227,7 @@ export default function ContactForm() {
             I agree to be contacted by HBC Group about my request.
           </label>
         </div>
+        <Turnstile />
         <button
           type="submit"
           disabled={isSubmitting}

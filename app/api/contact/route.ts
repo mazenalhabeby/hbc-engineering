@@ -1,266 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getTransporter } from "@/lib/server/mail";
-import { esc, clean, isEmail, guard, tooLarge } from "@/lib/server/security";
-
-// Target email for receiving contact form submissions
-const CONTACT_EMAIL = process.env.CONTACT_RECIPIENT_EMAIL || "office@hbc-engineering.com";
-const OFFICE_EMAIL = process.env.OFFICE_EMAIL || "office@hbc-engineering.com";
+import { contactSchema } from "@/lib/schemas/contact";
+import { TURNSTILE_FIELD, formDataToObject } from "@/lib/schemas/common";
+import { contactEmails } from "@/lib/server/email/contact";
+import { honeypotResponse, parseInput, serverError } from "@/lib/server/forms";
+import { fromContact, getTransporter, recipients } from "@/lib/server/mail";
+import { guard, tooLarge } from "@/lib/server/security";
+import { verifyTurnstile } from "@/lib/server/turnstile";
 
 export async function POST(request: NextRequest) {
   try {
     const big = tooLarge(request, 100_000);
     if (big) return big;
-    const formData = await request.formData();
 
-    // Honeypot check (bot prevention)
-    if (formData.get("website")) {
-      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
-    }
+    const input = formDataToObject(await request.formData());
+    if (input.website) return honeypotResponse(); // hidden field: only bots fill it
 
-    const name = clean(formData.get("name"), 120);
-    const company = clean(formData.get("company"), 160);
-    const email = clean(formData.get("email"), 254).toLowerCase();
-    const phone = clean(formData.get("phone"), 40);
-    const service = clean(formData.get("service"), 120);
-    const message = clean(formData.get("message"), 5000, true);
-    const consent = formData.get("consent");
+    const captcha = await verifyTurnstile(request, input[TURNSTILE_FIELD]);
+    if (captcha) return captcha;
 
-    if (!name || !email) {
-      return NextResponse.json({ error: "Missing required fields: name and email" }, { status: 400 });
-    }
-    if (!isEmail(email)) {
-      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
-    }
-    if (consent !== "on") {
-      return NextResponse.json({ error: "You must agree to be contacted" }, { status: 400 });
-    }
-    const limited = guard(request, "contact", email);
+    const parsed = parseInput(contactSchema, input);
+    if ("response" in parsed) return parsed.response;
+    const data = parsed.data;
+
+    const limited = guard(request, "contact", data.email);
     if (limited) return limited;
 
+    const { office, confirmation } = contactEmails(data, recipients.office());
     const transporter = getTransporter();
+    await transporter.sendMail({ from: fromContact(), to: recipients.contact(), replyTo: data.email, ...office });
+    await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });
 
-    // Build email HTML content
-    const htmlContent = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); color: white; padding: 30px; border-radius: 8px 8px 0 0; }
-    .header h1 { margin: 0; font-size: 24px; }
-    .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
-    .section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #e5e7eb; }
-    .section h2 { margin-top: 0; color: #1f2937; font-size: 18px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
-    .field { margin-bottom: 12px; }
-    .label { font-weight: 600; color: #4b5563; display: inline-block; min-width: 140px; }
-    .value { color: #1f2937; }
-    .message-box { background: #f3f4f6; padding: 15px; border-radius: 6px; border-left: 4px solid #0f172a; margin-top: 10px; white-space: pre-wrap; }
-    .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 14px; }
-    .service-badge { background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 12px; display: inline-block; font-size: 14px; font-weight: 500; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>New Contact Form Submission</h1>
-      <p style="margin: 8px 0 0 0; opacity: 0.9;">From HBC Group Website</p>
-    </div>
-
-    <div class="content">
-      <!-- Contact Information -->
-      <div class="section">
-        <h2>Contact Information</h2>
-        <div class="field">
-          <span class="label">Name:</span>
-          <span class="value">${esc(name)}</span>
-        </div>
-        ${company ? `
-        <div class="field">
-          <span class="label">Company:</span>
-          <span class="value">${esc(company)}</span>
-        </div>
-        ` : ''}
-        <div class="field">
-          <span class="label">Email:</span>
-          <span class="value"><a href="mailto:${esc(email)}">${esc(email)}</a></span>
-        </div>
-        ${phone ? `
-        <div class="field">
-          <span class="label">Phone:</span>
-          <span class="value"><a href="tel:${esc(phone)}">${esc(phone)}</a></span>
-        </div>
-        ` : ''}
-      </div>
-
-      <!-- Service Interest -->
-      ${service ? `
-      <div class="section">
-        <h2>Service Interest</h2>
-        <span class="service-badge">${esc(service)}</span>
-      </div>
-      ` : ''}
-
-      <!-- Message -->
-      ${message ? `
-      <div class="section">
-        <h2>Message</h2>
-        <div class="message-box">${esc(message)}</div>
-      </div>
-      ` : ''}
-    </div>
-
-    <div class="footer">
-      <p>This inquiry was submitted through the HBC Group contact form.</p>
-      <p style="margin: 4px 0 0 0; color: #9ca3af; font-size: 12px;">Submission Time: ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' })}</p>
-    </div>
-  </div>
-</body>
-</html>
-    `.trim();
-
-    // Plain text version
-    const textContent = `
-New Contact Form Submission
-
-CONTACT INFORMATION
-Name: ${name}
-${company ? `Company: ${company}` : ''}
-Email: ${email}
-${phone ? `Phone: ${phone}` : ''}
-
-${service ? `SERVICE INTEREST\n${service}\n` : ''}
-
-${message ? `MESSAGE\n${message}\n` : ''}
-
----
-Submission Time: ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' })}
-    `.trim();
-
-    // Build confirmation email for the sender
-    const confirmationHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px; border-radius: 8px 8px 0 0; text-align: center; }
-    .header h1 { margin: 0; font-size: 28px; }
-    .checkmark { font-size: 48px; margin-bottom: 10px; }
-    .content { background: #f9fafb; padding: 30px; }
-    .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #e5e7eb; }
-    .card h2 { margin-top: 0; color: #1f2937; font-size: 18px; border-bottom: 2px solid #10b981; padding-bottom: 8px; }
-    .highlight-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 15px; border-radius: 4px; margin: 15px 0; }
-    .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 14px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="checkmark">✓</div>
-      <h1>Message Received!</h1>
-      <p style="margin: 10px 0 0 0; opacity: 0.9; font-size: 16px;">Thank you for contacting HBC Group</p>
-    </div>
-
-    <div class="content">
-      <div class="card">
-        <h2>Hello ${esc(name)}!</h2>
-        <p>We've successfully received your inquiry and our team will review it shortly. We aim to respond to all inquiries within 24 business hours.</p>
-      </div>
-
-      <div class="highlight-box">
-        <strong>What's Next?</strong><br>
-        Our team will review your message and get back to you via email at <strong>${esc(email)}</strong>${phone ? ` or call you at <strong>${esc(phone)}</strong>` : ''}.
-      </div>
-
-      <div class="card">
-        <h2>Need Immediate Assistance?</h2>
-        <p>If your inquiry is urgent, feel free to contact us directly:</p>
-        <p style="margin-top: 10px;">
-          <strong>Email:</strong> <a href="mailto:${esc(OFFICE_EMAIL)}" style="color: #10b981;">${esc(OFFICE_EMAIL)}</a>
-        </p>
-      </div>
-    </div>
-
-    <div class="footer">
-      <p><strong>HBC Group</strong></p>
-      <p>Engineering Excellence Since 1994</p>
-      <p style="margin-top: 15px; font-size: 12px; color: #9ca3af;">
-        This is an automated confirmation email. Please do not reply directly to this message.
-      </p>
-    </div>
-  </div>
-</body>
-</html>
-    `.trim();
-
-    const confirmationText = `
-MESSAGE RECEIVED - HBC GROUP
-
-Hello ${name},
-
-Thank you for contacting HBC Group!
-
-We've successfully received your inquiry and our team will review it shortly. We aim to respond to all inquiries within 24 business hours.
-
-WHAT'S NEXT?
-Our team will review your message and get back to you via email at ${email}${phone ? ` or call you at ${phone}` : ''}.
-
-NEED IMMEDIATE ASSISTANCE?
-Email: ${OFFICE_EMAIL}
-
----
-HBC Group - Engineering Excellence Since 1994
-This is an automated confirmation email.
-    `.trim();
-
-    // Send email to office (main notification)
-    const officeEmail = await transporter.sendMail({
-      from: process.env.SMTP_FROM_CONTACT || `"HBC Group" <${process.env.SMTP_USER}>`,
-      to: CONTACT_EMAIL,
-      replyTo: email,
-      subject: `New Contact Form: ${service || "General Inquiry"} - ${name}`,
-      text: textContent,
-      html: htmlContent,
-    });
-
-    console.log("Office email sent successfully:", officeEmail.messageId);
-
-    // Send confirmation email to sender
-    const senderEmail = await transporter.sendMail({
-      from: process.env.SMTP_FROM_CONTACT || `"HBC Group" <${process.env.SMTP_USER}>`,
-      to: email,
-      subject: `We received your message - HBC Group`,
-      text: confirmationText,
-      html: confirmationHtml,
-    });
-
-    console.log("Sender confirmation email sent successfully:", senderEmail.messageId);
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Message sent successfully",
-        officeEmailId: officeEmail.messageId,
-        senderEmailId: senderEmail.messageId
-      },
-      { status: 200 }
-    );
-
+    return NextResponse.json({ success: true, message: "Message sent successfully" });
   } catch (error) {
-    console.error("Contact form submission error:", error);
-    const errorMessage = error instanceof Error ? error.message : "Unknown error";
-    console.error("Error details:", errorMessage);
-
-    return NextResponse.json(
-      {
-        error: "An unexpected error occurred. Please try again later.",
-        details: process.env.NODE_ENV === "development" ? errorMessage : undefined
-      },
-      { status: 500 }
-    );
+    return serverError("Contact form submission error", error);
   }
 }

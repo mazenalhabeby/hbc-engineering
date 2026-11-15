@@ -15,6 +15,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast, Toaster } from "sonner";
 import { jobs } from "../../jobsData";
+import Turnstile, { resetTurnstile } from "@/components/Turnstile";
 
 /* ---------------------------------- STEP CONFIG ---------------------------------- */
 const STEPS = ["Personal & Documents", "Review"] as const;
@@ -251,8 +252,13 @@ export default function ApplyPage() {
       fd.append("slug", job.slug);
     }
 
+    // Cloudflare Turnstile token (only present once a site key is configured)
+    const captcha = document.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+    if (captcha?.value) fd.append("cf-turnstile-response", captcha.value);
+
     const res = await fetch("/api/apply", { method: "POST", body: fd });
     if (!res.ok) {
+      resetTurnstile(); // tokens are single-use
       const errorData = await res
         .json()
         .catch(() => ({ error: "Application failed." }));
@@ -520,6 +526,10 @@ export default function ApplyPage() {
                   </SummarySection>
                 </div>
               </fieldset>
+
+              <div className={step === STEPS.length - 1 ? "mt-6" : "hidden"}>
+                <Turnstile />
+              </div>
 
               {/* Navigation buttons */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

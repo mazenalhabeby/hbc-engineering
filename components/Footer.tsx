@@ -6,6 +6,9 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { useTranslations } from "next-intl";
+import Turnstile, { resetTurnstile } from "@/components/Turnstile";
+import { newsletterSchema } from "@/lib/schemas/newsletter";
+import { formDataToObject } from "@/lib/schemas/common";
 
 /* ========= EDIT THESE ========= */
 const EMAIL_LOCAL_PARTS = ["office", "careers"]; // first item is default
@@ -19,6 +22,8 @@ export default function CinematicFooter() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  // Cloudflare's script only loads once the visitor interacts with the form
+  const [captchaArmed, setCaptchaArmed] = useState(false);
 
   const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,6 +33,12 @@ export default function CinematicFooter() {
 
     try {
       const formData = new FormData(e.currentTarget);
+      const check = newsletterSchema.safeParse(formDataToObject(formData));
+      if (!check.success) {
+        setSubmitStatus("error");
+        setErrorMessage(check.error.issues[0]?.message ?? "Please check your email address.");
+        return;
+      }
       const response = await fetch("/api/newsletter", {
         method: "POST",
         body: formData,
@@ -47,6 +58,7 @@ export default function CinematicFooter() {
       setSubmitStatus("error");
       setErrorMessage("Network error. Please check your connection and try again.");
     } finally {
+      resetTurnstile();
       setIsSubmitting(false);
     }
   };
@@ -104,7 +116,11 @@ export default function CinematicFooter() {
             </div>
           </div>
 
-          <form className="w-full max-w-md" onSubmit={handleNewsletterSubmit}>
+          <form
+            className="w-full max-w-md"
+            onSubmit={handleNewsletterSubmit}
+            onFocus={() => setCaptchaArmed(true)}
+          >
             <label className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-white/60">
               {t("subscribe")}
             </label>
@@ -146,6 +162,7 @@ export default function CinematicFooter() {
                 {isSubmitting ? "..." : t("send")}
               </button>
             </div>
+            {captchaArmed && <Turnstile interactionOnly />}
             {/* Success/Error Messages */}
             {submitStatus === "success" && (
               <motion.div

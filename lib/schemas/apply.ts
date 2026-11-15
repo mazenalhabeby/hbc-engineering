@@ -1,0 +1,50 @@
+import { z } from "zod";
+import { safeUrl } from "@/lib/sanitize";
+import { text, requiredText, emailField } from "./common";
+
+export const applySchema = z.object({
+  name: requiredText(120, "Missing required fields: name, email, or phone"),
+  email: emailField("Missing required fields: name, email, or phone"),
+  phoneCountryCode: text(8),
+  phone: requiredText(40, "Missing required fields: name, email, or phone"),
+  profile: text(500).transform(safeUrl),
+  addressStreet: text(200),
+  addressLine2: text(200),
+  addressCity: text(100),
+  addressRegion: text(100),
+  addressPostal: text(20),
+  addressCountry: text(100),
+  coverLetter: text(5000, true),
+  position: text(160),
+  slug: text(80).transform((v) => v.replace(/[^a-z0-9-]/gi, "")),
+  signature: text(160),
+});
+export type ApplyInput = z.output<typeof applySchema>;
+
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_EXTRA_FILES = 5;
+export const CV_EXTENSIONS = ["pdf", "doc", "docx"];
+export const EXTRA_EXTENSIONS = ["pdf", "doc", "docx", "png", "jpg", "jpeg", "zip"];
+
+const extOf = (f: File) => f.name.split(".").pop()?.toLowerCase() ?? "";
+const fileProblem = (f: File, allowed: string[]) =>
+  !allowed.includes(extOf(f))
+    ? `File type not allowed: .${extOf(f)}`
+    : f.size > MAX_FILE_BYTES
+      ? "Each file must be 10MB or less"
+      : null;
+
+/** Validate the uploaded CV and extra files. Usable in the browser and on the server. */
+export function validateApplicationFiles(
+  cv: unknown,
+  extras: unknown[]
+): { error: string } | { cv: File; extras: File[] } {
+  if (!(cv instanceof File) || cv.size === 0) return { error: "CV is required" };
+  const files = extras.filter((f): f is File => f instanceof File && f.size > 0);
+  if (files.length > MAX_EXTRA_FILES) {
+    return { error: `Up to ${MAX_EXTRA_FILES} additional files are allowed` };
+  }
+  const problem =
+    fileProblem(cv, CV_EXTENSIONS) ?? files.map((f) => fileProblem(f, EXTRA_EXTENSIONS)).find(Boolean);
+  return problem ? { error: problem } : { cv, extras: files };
+}
