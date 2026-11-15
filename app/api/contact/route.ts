@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { getTransporter } from "@/lib/server/mail";
+import { esc, clean, isEmail, guard, tooLarge } from "@/lib/server/security";
 
 // Target email for receiving contact form submissions
 const CONTACT_EMAIL = process.env.CONTACT_RECIPIENT_EMAIL || "office@hbc-engineering.com";
@@ -7,53 +8,36 @@ const OFFICE_EMAIL = process.env.OFFICE_EMAIL || "office@hbc-engineering.com";
 
 export async function POST(request: NextRequest) {
   try {
+    const big = tooLarge(request, 100_000);
+    if (big) return big;
     const formData = await request.formData();
 
-    // Extract all form fields
-    const name = formData.get("name") as string;
-    const company = formData.get("company") as string;
-    const email = formData.get("email") as string;
-    const phone = formData.get("phone") as string;
-    const service = formData.get("service") as string;
-    const message = formData.get("message") as string;
-    const consent = formData.get("consent") as string;
-
     // Honeypot check (bot prevention)
-    const website = formData.get("website") as string;
-    if (website) {
-      // If honeypot field is filled, it's likely a bot
-      return NextResponse.json(
-        { error: "Invalid submission" },
-        { status: 400 }
-      );
+    if (formData.get("website")) {
+      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
     }
 
-    // Validate required fields
+    const name = clean(formData.get("name"), 120);
+    const company = clean(formData.get("company"), 160);
+    const email = clean(formData.get("email"), 254).toLowerCase();
+    const phone = clean(formData.get("phone"), 40);
+    const service = clean(formData.get("service"), 120);
+    const message = clean(formData.get("message"), 5000, true);
+    const consent = formData.get("consent");
+
     if (!name || !email) {
-      return NextResponse.json(
-        { error: "Missing required fields: name and email" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Missing required fields: name and email" }, { status: 400 });
     }
-
-    // Validate consent checkbox
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
+    }
     if (consent !== "on") {
-      return NextResponse.json(
-        { error: "You must agree to be contacted" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "You must agree to be contacted" }, { status: 400 });
     }
+    const limited = guard(request, "contact", email);
+    if (limited) return limited;
 
-    // Configure SMTP transporter with MXroute
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    });
+    const transporter = getTransporter();
 
     // Build email HTML content
     const htmlContent = `
@@ -90,22 +74,22 @@ export async function POST(request: NextRequest) {
         <h2>Contact Information</h2>
         <div class="field">
           <span class="label">Name:</span>
-          <span class="value">${name}</span>
+          <span class="value">${esc(name)}</span>
         </div>
         ${company ? `
         <div class="field">
           <span class="label">Company:</span>
-          <span class="value">${company}</span>
+          <span class="value">${esc(company)}</span>
         </div>
         ` : ''}
         <div class="field">
           <span class="label">Email:</span>
-          <span class="value"><a href="mailto:${email}">${email}</a></span>
+          <span class="value"><a href="mailto:${esc(email)}">${esc(email)}</a></span>
         </div>
         ${phone ? `
         <div class="field">
           <span class="label">Phone:</span>
-          <span class="value"><a href="tel:${phone}">${phone}</a></span>
+          <span class="value"><a href="tel:${esc(phone)}">${esc(phone)}</a></span>
         </div>
         ` : ''}
       </div>
@@ -114,7 +98,7 @@ export async function POST(request: NextRequest) {
       ${service ? `
       <div class="section">
         <h2>Service Interest</h2>
-        <span class="service-badge">${service}</span>
+        <span class="service-badge">${esc(service)}</span>
       </div>
       ` : ''}
 
@@ -122,7 +106,7 @@ export async function POST(request: NextRequest) {
       ${message ? `
       <div class="section">
         <h2>Message</h2>
-        <div class="message-box">${message}</div>
+        <div class="message-box">${esc(message)}</div>
       </div>
       ` : ''}
     </div>
@@ -183,20 +167,20 @@ Submission Time: ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeS
 
     <div class="content">
       <div class="card">
-        <h2>Hello ${name}!</h2>
+        <h2>Hello ${esc(name)}!</h2>
         <p>We've successfully received your inquiry and our team will review it shortly. We aim to respond to all inquiries within 24 business hours.</p>
       </div>
 
       <div class="highlight-box">
         <strong>What's Next?</strong><br>
-        Our team will review your message and get back to you via email at <strong>${email}</strong>${phone ? ` or call you at <strong>${phone}</strong>` : ''}.
+        Our team will review your message and get back to you via email at <strong>${esc(email)}</strong>${phone ? ` or call you at <strong>${esc(phone)}</strong>` : ''}.
       </div>
 
       <div class="card">
         <h2>Need Immediate Assistance?</h2>
         <p>If your inquiry is urgent, feel free to contact us directly:</p>
         <p style="margin-top: 10px;">
-          <strong>Email:</strong> <a href="mailto:${OFFICE_EMAIL}" style="color: #10b981;">${OFFICE_EMAIL}</a>
+          <strong>Email:</strong> <a href="mailto:${esc(OFFICE_EMAIL)}" style="color: #10b981;">${esc(OFFICE_EMAIL)}</a>
         </p>
       </div>
     </div>

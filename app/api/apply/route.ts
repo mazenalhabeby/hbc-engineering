@@ -1,63 +1,71 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { getTransporter } from "@/lib/server/mail";
+import { esc, clean, isEmail, safeUrl, guard, tooLarge } from "@/lib/server/security";
 
 // Target email for receiving applications
-const RECIPIENT_EMAIL = process.env.APPLICATION_RECIPIENT_EMAIL || "amd07dev@gmail.com";
+const RECIPIENT_EMAIL = process.env.APPLICATION_RECIPIENT_EMAIL || "careers@hbc-engineering.com";
 const CAREERS_EMAIL = process.env.CAREERS_EMAIL || "careers@hbc-engineering.com"
 
 export async function POST(request: NextRequest) {
   try {
+    const big = tooLarge(request, 62 * 1024 * 1024);
+    if (big) return big;
     const formData = await request.formData();
 
-    // Extract all form fields
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const phoneCountryCode = formData.get("phoneCountryCode") as string;
-    const phone = formData.get("phone") as string;
-    const profile = formData.get("profile") as string;
+    const name = clean(formData.get("name"), 120);
+    const email = clean(formData.get("email"), 254).toLowerCase();
+    const phoneCountryCode = clean(formData.get("phoneCountryCode"), 8);
+    const phone = clean(formData.get("phone"), 40);
+    const profile = safeUrl(clean(formData.get("profile"), 500));
 
-    const addressStreet = formData.get("addressStreet") as string;
-    const addressLine2 = formData.get("addressLine2") as string;
-    const addressCity = formData.get("addressCity") as string;
-    const addressRegion = formData.get("addressRegion") as string;
-    const addressPostal = formData.get("addressPostal") as string;
-    const addressCountry = formData.get("addressCountry") as string;
+    const addressStreet = clean(formData.get("addressStreet"), 200);
+    const addressLine2 = clean(formData.get("addressLine2"), 200);
+    const addressCity = clean(formData.get("addressCity"), 100);
+    const addressRegion = clean(formData.get("addressRegion"), 100);
+    const addressPostal = clean(formData.get("addressPostal"), 20);
+    const addressCountry = clean(formData.get("addressCountry"), 100);
 
-    const coverLetter = formData.get("coverLetter") as string;
-    const position = formData.get("position") as string;
-    const slug = formData.get("slug") as string;
-    const signature = formData.get("signature") as string;
+    const coverLetter = clean(formData.get("coverLetter"), 5000, true);
+    const position = clean(formData.get("position"), 160);
+    const slug = clean(formData.get("slug"), 80).replace(/[^a-z0-9-]/gi, "");
+    const signature = clean(formData.get("signature"), 160);
 
-    // Validate required fields
     if (!name || !email || !phone) {
-      return NextResponse.json(
-        { error: "Missing required fields: name, email, or phone" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Missing required fields: name, email, or phone" }, { status: 400 });
+    }
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
-    // Get CV file (required)
-    const cvFile = formData.get("cv") as File;
-    if (!cvFile) {
-      return NextResponse.json(
-        { error: "CV is required" },
-        { status: 400 }
-      );
+    // Files: validated on the server (never trust the browser-side checks)
+    const MAX_BYTES = 10 * 1024 * 1024;
+    const CV_EXT = new Set(["pdf", "doc", "docx"]);
+    const EXTRA_EXT = new Set(["pdf", "doc", "docx", "png", "jpg", "jpeg", "zip"]);
+    const fileError = (f: File, allowed: Set<string>) => {
+      const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
+      if (!allowed.has(ext)) return `File type not allowed: .${ext}`;
+      if (f.size > MAX_BYTES) return "Each file must be 10MB or less";
+      return null;
+    };
+    const safeName = (n: string) => n.replace(/[^\w.\- ]/g, "_").slice(-100) || "file";
+
+    const cvEntry = formData.get("cv");
+    if (!(cvEntry instanceof File) || cvEntry.size === 0) {
+      return NextResponse.json({ error: "CV is required" }, { status: 400 });
     }
+    const cvFile = cvEntry;
+    const additionalFiles = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
+    if (additionalFiles.length > 5) {
+      return NextResponse.json({ error: "Up to 5 additional files are allowed" }, { status: 400 });
+    }
+    const badFile = fileError(cvFile, CV_EXT) ?? additionalFiles.map((f) => fileError(f, EXTRA_EXT)).find(Boolean);
+    if (badFile) {
+      return NextResponse.json({ error: badFile }, { status: 400 });
+    }
+    const limited = guard(request, "apply", email, 5);
+    if (limited) return limited;
 
-    // Get additional files (optional)
-    const additionalFiles = formData.getAll("files") as File[];
-
-    // Configure SMTP transporter with MXroute
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    });
+    const transporter = getTransporter();
 
     // Convert files to attachments format for Nodemailer
     const attachments = [];
@@ -65,7 +73,7 @@ export async function POST(request: NextRequest) {
     // Add CV
     const cvBuffer = await cvFile.arrayBuffer();
     attachments.push({
-      filename: cvFile.name,
+      filename: safeName(cvFile.name),
       content: Buffer.from(cvBuffer),
     });
 
@@ -74,7 +82,7 @@ export async function POST(request: NextRequest) {
       if (file && file.size > 0) {
         const buffer = await file.arrayBuffer();
         attachments.push({
-          filename: file.name,
+          filename: safeName(file.name),
           content: Buffer.from(buffer),
         });
       }
@@ -115,20 +123,20 @@ export async function POST(request: NextRequest) {
         <h2>Personal Information</h2>
         <div class="field">
           <span class="label">Name:</span>
-          <span class="value">${name}</span>
+          <span class="value">${esc(name)}</span>
         </div>
         <div class="field">
           <span class="label">Email:</span>
-          <span class="value"><a href="mailto:${email}">${email}</a></span>
+          <span class="value"><a href="mailto:${esc(email)}">${esc(email)}</a></span>
         </div>
         <div class="field">
           <span class="label">Phone:</span>
-          <span class="value">${phoneCountryCode} ${phone}</span>
+          <span class="value">${esc(phoneCountryCode)} ${esc(phone)}</span>
         </div>
         ${profile ? `
         <div class="field">
           <span class="label">Profile:</span>
-          <span class="value"><a href="${profile}" target="_blank">${profile}</a></span>
+          <span class="value"><a href="${esc(profile)}" target="_blank">${esc(profile)}</a></span>
         </div>
         ` : ''}
       </div>
@@ -138,31 +146,31 @@ export async function POST(request: NextRequest) {
         <h2>Address</h2>
         <div class="field">
           <span class="label">Street:</span>
-          <span class="value">${addressStreet}</span>
+          <span class="value">${esc(addressStreet)}</span>
         </div>
         ${addressLine2 ? `
         <div class="field">
           <span class="label">Address Line 2:</span>
-          <span class="value">${addressLine2}</span>
+          <span class="value">${esc(addressLine2)}</span>
         </div>
         ` : ''}
         <div class="field">
           <span class="label">City:</span>
-          <span class="value">${addressCity}</span>
+          <span class="value">${esc(addressCity)}</span>
         </div>
         ${addressRegion ? `
         <div class="field">
           <span class="label">State/Region:</span>
-          <span class="value">${addressRegion}</span>
+          <span class="value">${esc(addressRegion)}</span>
         </div>
         ` : ''}
         <div class="field">
           <span class="label">Postal Code:</span>
-          <span class="value">${addressPostal}</span>
+          <span class="value">${esc(addressPostal)}</span>
         </div>
         <div class="field">
           <span class="label">Country:</span>
-          <span class="value">${addressCountry}</span>
+          <span class="value">${esc(addressCountry)}</span>
         </div>
       </div>
 
@@ -170,7 +178,7 @@ export async function POST(request: NextRequest) {
       ${coverLetter ? `
       <div class="section">
         <h2>Cover Letter</h2>
-        <div class="cover-letter">${coverLetter}</div>
+        <div class="cover-letter">${esc(coverLetter)}</div>
       </div>
       ` : ''}
 
@@ -179,8 +187,8 @@ export async function POST(request: NextRequest) {
         <div class="attachments">
           <strong>Attachments:</strong>
           <ul style="margin: 8px 0 0 0; padding-left: 20px;">
-            <li>${cvFile.name} (CV)</li>
-            ${additionalFiles.map(f => `<li>${f.name}</li>`).join('')}
+            <li>${esc(cvFile.name)} (CV)</li>
+            ${additionalFiles.map(f => `<li>${esc(f.name)}</li>`).join('')}
           </ul>
         </div>
       </div>
@@ -189,14 +197,14 @@ export async function POST(request: NextRequest) {
       <div class="section">
         <h2>Digital Signature</h2>
         <div class="field">
-          <span class="value">${signature}</span>
+          <span class="value">${esc(signature)}</span>
         </div>
       </div>
     </div>
 
     <div class="footer">
       <p>This application was submitted through the HBC Group careers portal.</p>
-      <p style="margin: 4px 0 0 0; color: #9ca3af; font-size: 12px;">Application ID: ${slug}-${Date.now()}</p>
+      <p style="margin: 4px 0 0 0; color: #9ca3af; font-size: 12px;">Application ID: ${esc(slug)}-${Date.now()}</p>
     </div>
   </div>
 </body>
@@ -272,7 +280,7 @@ Application ID: ${slug}-${Date.now()}
 
     <div class="content">
       <div class="card">
-        <h2>Hello ${name}!</h2>
+        <h2>Hello ${esc(name)}!</h2>
         <p>We've successfully received your application for the <strong>${position || "position"}</strong>. This email confirms that your application is now being reviewed by our HR team.</p>
       </div>
 
@@ -280,7 +288,7 @@ Application ID: ${slug}-${Date.now()}
         <strong>Application Details:</strong><br>
         <strong>Position:</strong> ${position || "N/A"}<br>
         <strong>Submitted:</strong> ${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}<br>
-        <strong>Application ID:</strong> ${slug}-${Date.now()}
+        <strong>Application ID:</strong> ${esc(slug)}-${Date.now()}
       </div>
 
       <div class="next-steps">
@@ -312,17 +320,17 @@ Application ID: ${slug}-${Date.now()}
       </div>
 
       <div class="warning-box">
-        <strong>⚠️ Important:</strong> Please check your spam/junk folder regularly as our emails may sometimes be filtered there. Add <strong>${CAREERS_EMAIL}</strong> to your contacts to ensure you receive our messages.
+        <strong>⚠️ Important:</strong> Please check your spam/junk folder regularly as our emails may sometimes be filtered there. Add <strong>${esc(CAREERS_EMAIL)}</strong> to your contacts to ensure you receive our messages.
       </div>
 
       <div class="card">
         <h2>Need Help?</h2>
         <p>If you have any questions about your application or the position, feel free to contact our HR team:</p>
         <p style="margin-top: 10px;">
-          <strong>Email:</strong> <a href="mailto:${CAREERS_EMAIL}" style="color: #10b981;">${CAREERS_EMAIL}</a>
+          <strong>Email:</strong> <a href="mailto:${esc(CAREERS_EMAIL)}" style="color: #10b981;">${esc(CAREERS_EMAIL)}</a>
         </p>
         <p style="margin-top: 10px; font-size: 13px; color: #6b7280;">
-          Please include your Application ID in any correspondence: <strong>${slug}-${Date.now()}</strong>
+          Please include your Application ID in any correspondence: <strong>${esc(slug)}-${Date.now()}</strong>
         </p>
       </div>
     </div>

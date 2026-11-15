@@ -182,34 +182,17 @@ export default function ApplyPage() {
 
   const [step, setStep] = React.useState(0);
 
-  // Auto-detect user's country based on geolocation
+  // Pre-select the country from the browser locale (e.g. "de-AT" -> AT).
+  // Done locally: no visitor IP is sent to any third-party service.
   React.useEffect(() => {
-    async function detectCountry() {
-      try {
-        const res = await fetch("https://ipapi.co/json/");
-        if (res.ok) {
-          const data = await res.json();
-          const userCountryCode = data.country_code; // e.g., "AT", "US"
-
-          // Find matching country in our list
-          const matchedCountry = countryCodes.find(
-            (c) => c.countryCode === userCountryCode
-          );
-
-          if (matchedCountry) {
-            // Set phone country code
-            setValue("phoneCountryCode", matchedCountry.code);
-            // Set address country
-            setValue("addressCountry", matchedCountry.country);
-          }
-        }
-      } catch (error) {
-        // Silently fail - keep default values
-        console.error("Failed to detect country:", error);
-      }
+    const region = navigator.language?.split("-")[1]?.toUpperCase();
+    const matchedCountry = region
+      ? countryCodes.find((c) => c.countryCode === region)
+      : undefined;
+    if (matchedCountry) {
+      setValue("phoneCountryCode", matchedCountry.code);
+      setValue("addressCountry", matchedCountry.country);
     }
-
-    detectCountry();
   }, [setValue]);
 
   const job = React.useMemo(

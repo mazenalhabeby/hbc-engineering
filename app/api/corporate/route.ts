@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { getTransporter } from "@/lib/server/mail";
+import { esc, clean, isEmail, guard, tooLarge } from "@/lib/server/security";
 
 // Target email for receiving corporate/meeting requests
 const CORPORATE_EMAIL = process.env.CORPORATE_RECIPIENT_EMAIL || "office@hbc-engineering.com";
@@ -7,37 +8,39 @@ const OFFICE_EMAIL = process.env.OFFICE_EMAIL || "office@hbc-engineering.com";
 
 export async function POST(request: NextRequest) {
   try {
-    const data = await request.json();
+    const big = tooLarge(request, 100_000);
+    if (big) return big;
+    let data: Record<string, unknown>;
+    try {
+      data = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    }
 
-    // Extract all form fields
-    const { name, email, company, phone, topic, size, date, time, message, consent } = data;
+    const name = clean(data.name, 120);
+    const email = clean(data.email, 254).toLowerCase();
+    const company = clean(data.company, 160);
+    const phone = clean(data.phone, 40);
+    const topic = clean(data.topic, 160);
+    const size = clean(data.size, 60);
+    const date = clean(data.date, 40);
+    const time = clean(data.time, 40);
+    const message = clean(data.message, 5000, true);
+    const consent = data.consent === true || data.consent === "on" || data.consent === "true";
 
-    // Validate required fields
     if (!name || !email) {
-      return NextResponse.json(
-        { error: "Missing required fields: name and email" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Missing required fields: name and email" }, { status: 400 });
     }
-
-    // Validate consent
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
+    }
     if (!consent) {
-      return NextResponse.json(
-        { error: "You must agree to the privacy policy" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "You must agree to the privacy policy" }, { status: 400 });
     }
+    const limited = guard(request, "corporate", email);
+    if (limited) return limited;
 
-    // Configure SMTP transporter with MXroute
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    });
+    const transporter = getTransporter();
 
     // Build email HTML content
     const htmlContent = `
@@ -75,22 +78,22 @@ export async function POST(request: NextRequest) {
         <h2>Contact Information</h2>
         <div class="field">
           <span class="label">Name:</span>
-          <span class="value">${name}</span>
+          <span class="value">${esc(name)}</span>
         </div>
         <div class="field">
           <span class="label">Email:</span>
-          <span class="value"><a href="mailto:${email}">${email}</a></span>
+          <span class="value"><a href="mailto:${esc(email)}">${esc(email)}</a></span>
         </div>
         ${company ? `
         <div class="field">
           <span class="label">Company:</span>
-          <span class="value">${company}</span>
+          <span class="value">${esc(company)}</span>
         </div>
         ` : ''}
         ${phone ? `
         <div class="field">
           <span class="label">Phone:</span>
-          <span class="value"><a href="tel:${phone}">${phone}</a></span>
+          <span class="value"><a href="tel:${esc(phone)}">${esc(phone)}</a></span>
         </div>
         ` : ''}
       </div>
@@ -101,25 +104,25 @@ export async function POST(request: NextRequest) {
         ${topic ? `
         <div class="field">
           <span class="label">Topic:</span>
-          <span class="badge">${topic}</span>
+          <span class="badge">${esc(topic)}</span>
         </div>
         ` : ''}
         ${size ? `
         <div class="field">
           <span class="label">Company Size:</span>
-          <span class="value">${size}</span>
+          <span class="value">${esc(size)}</span>
         </div>
         ` : ''}
         ${date ? `
         <div class="field">
           <span class="label">Preferred Date:</span>
-          <span class="value">${date}</span>
+          <span class="value">${esc(date)}</span>
         </div>
         ` : ''}
         ${time ? `
         <div class="field">
           <span class="label">Preferred Time:</span>
-          <span class="value">${time}</span>
+          <span class="value">${esc(time)}</span>
         </div>
         ` : ''}
       </div>
@@ -128,7 +131,7 @@ export async function POST(request: NextRequest) {
       ${message ? `
       <div class="section">
         <h2>Message</h2>
-        <div class="message-box">${message}</div>
+        <div class="message-box">${esc(message)}</div>
       </div>
       ` : ''}
     </div>
@@ -193,20 +196,20 @@ Submission Time: ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeS
 
     <div class="content">
       <div class="card">
-        <h2>Hello ${name}!</h2>
+        <h2>Hello ${esc(name)}!</h2>
         <p>We've successfully received your meeting request and our corporate team will review it shortly. We aim to respond to all meeting requests within 24 business hours.</p>
       </div>
 
       <div class="highlight-box">
         <strong>What's Next?</strong><br>
-        Our corporate team will review your meeting request and contact you via email at <strong>${email}</strong>${phone ? ` or call you at <strong>${phone}</strong>` : ''} to schedule a convenient time.
+        Our corporate team will review your meeting request and contact you via email at <strong>${esc(email)}</strong>${phone ? ` or call you at <strong>${esc(phone)}</strong>` : ''} to schedule a convenient time.
       </div>
 
       ${date && time ? `
       <div class="card">
         <h2>Your Requested Meeting Time</h2>
-        <p><strong>Date:</strong> ${date}</p>
-        <p><strong>Time:</strong> ${time}</p>
+        <p><strong>Date:</strong> ${esc(date)}</p>
+        <p><strong>Time:</strong> ${esc(time)}</p>
         <p style="margin-top: 10px; font-size: 14px; color: #6b7280;">We'll do our best to accommodate your preferred time, or suggest alternative times if needed.</p>
       </div>
       ` : ''}
@@ -215,7 +218,7 @@ Submission Time: ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeS
         <h2>Need Immediate Assistance?</h2>
         <p>If your inquiry is urgent, feel free to contact us directly:</p>
         <p style="margin-top: 10px;">
-          <strong>Email:</strong> <a href="mailto:${OFFICE_EMAIL}" style="color: #10b981;">${OFFICE_EMAIL}</a>
+          <strong>Email:</strong> <a href="mailto:${esc(OFFICE_EMAIL)}" style="color: #10b981;">${esc(OFFICE_EMAIL)}</a>
         </p>
       </div>
     </div>

@@ -1,53 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { getTransporter } from "@/lib/server/mail";
+import { esc, clean, isEmail, guard, tooLarge } from "@/lib/server/security";
 
 // Target email for receiving newsletter subscriptions
 const NEWSLETTER_EMAIL = process.env.NEWSLETTER_RECIPIENT_EMAIL || "office@hbc-engineering.com";
 
 export async function POST(request: NextRequest) {
   try {
+    const big = tooLarge(request, 20_000);
+    if (big) return big;
     const formData = await request.formData();
 
-    // Extract email
-    const email = formData.get("email") as string;
-
     // Honeypot check (bot prevention)
-    const website = formData.get("website") as string;
-    if (website) {
-      // If honeypot field is filled, it's likely a bot
-      return NextResponse.json(
-        { error: "Invalid submission" },
-        { status: 400 }
-      );
+    if (formData.get("website")) {
+      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
     }
 
-    // Validate email
+    const email = clean(formData.get("email"), 254).toLowerCase();
     if (!email) {
-      return NextResponse.json(
-        { error: "Email is required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
-
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "Please enter a valid email address" },
-        { status: 400 }
-      );
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
+    const limited = guard(request, "newsletter", email);
+    if (limited) return limited;
 
-    // Configure SMTP transporter
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    });
+    const transporter = getTransporter();
 
     // Build notification email HTML content for the office
     const notificationHtml = `
@@ -78,7 +57,7 @@ export async function POST(request: NextRequest) {
       <div class="section">
         <h2>Subscriber Email</h2>
         <div class="email-display">
-          <a href="mailto:${email}" style="color: #1f2937; text-decoration: none;">${email}</a>
+          <a href="mailto:${esc(email)}" style="color: #1f2937; text-decoration: none;">${esc(email)}</a>
         </div>
       </div>
 
