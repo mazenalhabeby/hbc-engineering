@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { use } from "react";
 import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
@@ -535,12 +536,12 @@ function TextileCatalogSection() {
 
               {/* learn more CTA */}
               <div className="mt-6 flex items-center justify-end">
-                <a
+                <Link
                   href={paths.contact.href}
                   className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow hover:bg-blue-700"
                 >
                   {t("cta")}
-                </a>
+                </Link>
               </div>
             </motion.article>
           ))}

@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 /* ---------------------------------- STEP CONFIG ---------------------------------- */
-export const STEPS = ["Personal & Documents", "Review"] as const;
+// translation keys (careers.apply.*)
+export const STEPS = ["stepPersonal", "stepReview"] as const;
 export const currencies = ["EUR", "USD"] as const;
 
 /* ---------------------------------- COUNTRY CODES ---------------------------------- */
@@ -35,27 +36,27 @@ export const countryCodes = [
 
 /* ---------------------------------- ZOD SCHEMAS ---------------------------------- */
 export const personalSchema = z.object({
-  name: z.string().min(2, "Please enter your full name"),
-  email: z.string().email("Please enter a valid email"),
-  phoneCountryCode: z.string().min(1, "Country code is required"),
+  name: z.string().min(2, "errors.name"),
+  email: z.string().email("errors.email"),
+  phoneCountryCode: z.string().min(1, "errors.phoneCode"),
   phone: z
     .string()
-    .min(1, "Phone number is required")
+    .min(1, "errors.phoneRequired")
     .regex(
       /^[0-9\s\-().]+$/,
-      "Please enter a valid phone number (digits, spaces, dashes, and parentheses only)"
+      "errors.phoneInvalid"
     ),
   profile: z
     .string()
-    .url("Please enter a valid URL (including https://)")
+    .url("errors.url")
     .optional()
     .or(z.literal("")),
-  addressStreet: z.string().min(2, "Street is required"),
+  addressStreet: z.string().min(2, "errors.street"),
   addressLine2: z.string().optional().or(z.literal("")),
-  addressCity: z.string().min(1, "City is required"),
+  addressCity: z.string().min(1, "errors.city"),
   addressRegion: z.string().optional().or(z.literal("")),
-  addressPostal: z.string().min(1, "Postal code is required"),
-  addressCountry: z.string().min(1, "Country is required"),
+  addressPostal: z.string().min(1, "errors.postal"),
+  addressCountry: z.string().min(1, "errors.country"),
 });
 
 export const experienceSchema = z.object({
@@ -93,14 +94,14 @@ export const skillsSchema = z.object({
 
 export const documentsSchema = z.object({
   coverLetter: z.string().optional().or(z.literal("")),
-  cv: z.any().refine((fl) => fl && fl.length && fl[0], "CV is required"),
+  cv: z.any().refine((fl) => fl && fl.length && fl[0], "errors.cv"),
   files: z.any().optional(),
 });
 
 export const consentSchema = z.object({
-  consentContact: z.literal(true, { message: "Please agree to be contacted." }),
-  consentData: z.literal(true, { message: "Please agree to data processing." }),
-  signature: z.string().min(2, "Please type your full name"),
+  consentContact: z.literal(true, { message: "errors.consentContact" }),
+  consentData: z.literal(true, { message: "errors.consentData" }),
+  signature: z.string().min(2, "errors.signature"),
 });
 
 export const formSchema = personalSchema

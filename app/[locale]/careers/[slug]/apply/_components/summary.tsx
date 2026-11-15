@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { type FieldErrors } from "react-hook-form";
 import { type ApplyFormData } from "../schema";
 
@@ -12,6 +13,7 @@ export function SummarySection({
   onEdit?: () => void;
   children: React.ReactNode;
 }) {
+  const t = useTranslations("careers.apply");
   return (
     <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
       <div className="mb-3 flex items-center justify-between">
@@ -22,7 +24,7 @@ export function SummarySection({
             onClick={onEdit}
             className="text-xs font-medium text-blue-700 underline-offset-4 hover:underline"
           >
-            Edit
+            {t("edit")}
           </button>
         )}
       </div>

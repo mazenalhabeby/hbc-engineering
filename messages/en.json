@@ -1144,6 +1144,39 @@
           "Electrical",
           "Field Service",
           "PLC"
+        ],
+        "responsibilities": [
+          "Perform electrical diagnostics, repairs, and maintenance on industrial machinery",
+          "Install and commission electrical systems, wiring, and control panels",
+          "Troubleshoot sensors, motors, PLCs, and circuit protection",
+          "Read wiring diagrams/schematics and technical documents",
+          "Collaborate with mechanical teams for complete servicing",
+          "Ensure compliance with electrical codes, safety standards, and site protocols",
+          "Document work and materials using digital tools"
+        ],
+        "qualifications": [
+          "Apprenticeship/vocational training in electrical or industrial electrics (or equivalent experience)",
+          "3+ years with industrial electrical systems",
+          "Strong motor control, power distribution, and automation components knowledge",
+          "Familiarity with PLC programming & troubleshooting",
+          "Able to work independently and travel to sites",
+          "Basic computer/tablet skills for digital documentation"
+        ],
+        "preferred": [
+          "Experience with VFDs, sensors, and safety relays",
+          "Knowledge of NFPA 70E, NEC, or similar",
+          "Familiarity with automated/production machinery",
+          "Excellent troubleshooting and communication",
+          "Willingness to travel regionally/nationally",
+          "Conversational English & German is a plus"
+        ],
+        "benefits": [
+          "Competitive compensation",
+          "Service vehicle, tools, PPE, workwear",
+          "Paid travel time + per diem",
+          "Health insurance & paid time off",
+          "Training and development",
+          "Supportive team with growth path"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Mechanical",
           "Hydraulics",
           "Pneumatics"
+        ],
+        "responsibilities": [
+          "Service, maintenance, and repairs on heavy machinery & mechanical systems",
+          "Troubleshoot mechanical, hydraulic, and pneumatic failures",
+          "Conduct inspections, calibrations, and part replacements",
+          "Interpret schematics, manuals, and technical documentation",
+          "Use hand/power tools, diagnostic equipment, measuring instruments",
+          "Coordinate priorities with service schedulers",
+          "Document work performed, parts used, equipment condition",
+          "Follow safety guidelines and site/company standards"
+        ],
+        "qualifications": [
+          "Apprenticeship/vocational training in mechanical/industrial/plant maintenance (or equivalent experience)",
+          "3+ years hands-on with heavy-duty machinery",
+          "Strong mechanical, hydraulic, and pneumatic knowledge",
+          "Work independently and travel to job sites",
+          "Physically able to lift heavy parts in industrial settings",
+          "Basic computer/tablet skills for reporting"
+        ],
+        "preferred": [
+          "Welding and fabrication (MIG/TIG/Stick)",
+          "Familiarity with automated/production machinery",
+          "Excellent problem-solving & communication",
+          "Willingness to travel regionally/nationally",
+          "Conversational English & German is a plus"
+        ],
+        "benefits": [
+          "Competitive compensation",
+          "Service vehicle, tools, PPE, workwear",
+          "Paid travel time + per diem",
+          "Health insurance & paid time off",
+          "Training and development",
+          "Supportive team with growth path"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "PLC",
           "Commissioning",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "Program & configure PLC systems (e.g., Siemens, Beckhoff, Allen-Bradley)",
+          "Commission & optimize automation and machine controls",
+          "Diagnose software/communication issues",
+          "Customize HMI/SCADA visualizations",
+          "Create/read control diagrams, function descriptions, technical docs",
+          "Collaborate with mechanical/electrical teams for full integration",
+          "Follow safety regulations & site requirements",
+          "Document program changes and system status"
+        ],
+        "qualifications": [
+          "Technical training/degree in Automation, Electrical Engineering, Mechatronics, or related",
+          "3+ years in industrial programming & automation",
+          "Proficiency with TIA Portal, Codesys, TwinCAT, etc.",
+          "Familiarity with Profinet, EtherCAT, Modbus",
+          "Strong problem-solving; independent field work",
+          "Solid computer & network troubleshooting"
+        ],
+        "preferred": [
+          "Integrating sensors, actuators, drives, and safety systems",
+          "Software versioning & standardization practices",
+          "Basic Python/C# is a plus",
+          "Remote access/diagnostics",
+          "Conversational English & German is a plus"
+        ],
+        "benefits": [
+          "Competitive compensation",
+          "Company vehicle, tools, PPE, workwear",
+          "Paid travel time + per diem",
+          "Health insurance & paid time off",
+          "Training & professional development",
+          "Supportive team with growth path"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Now hiring",
+      "applyNow": "Apply now",
+      "backToJobs": "Back to all jobs",
+      "responsibilities": "Key responsibilities",
+      "qualifications": "Qualifications",
+      "preferred": "Preferred skills",
+      "benefits": "What we offer",
+      "readyTitle": "Ready to apply?",
+      "readyBody": "Submit your application on the next page. You can also email <mail>{email}</mail>.",
+      "goToApplication": "Go to application"
+    },
+    "thanks": {
+      "title": "Application Submitted Successfully!",
+      "thankYou": "Thank you,",
+      "positionLabel": "Position Applied For",
+      "nextTitle": "What Happens Next?",
+      "emailTitle": "Email Confirmation",
+      "emailText": "You'll receive a confirmation email shortly with your application details.",
+      "reviewTitle": "Application Review",
+      "reviewText": "Our HR team will review your application within 5-7 business days.",
+      "interviewTitle": "Interview Process",
+      "interviewText": "If selected, we'll contact you to schedule an interview.",
+      "important": "Important:",
+      "importantText": "Please check your spam/junk folder if you don't receive a confirmation email within 24 hours.",
+      "browse": "Browse Other Positions",
+      "home": "Back to Homepage",
+      "questions": "Have questions about your application?",
+      "contactHr": "Contact our HR team",
+      "appId": "Application ID: {id}",
+      "thankYouAnonymous": "Thank you!"
+    },
+    "apply": {
+      "heading": "Apply – {title}",
+      "intro": "Complete the steps below. You can go back and review before submitting.",
+      "stepPersonal": "Personal & Documents",
+      "stepReview": "Review",
+      "personalDetails": "Personal details",
+      "fullName": "Full name",
+      "email": "Email",
+      "profile": "LinkedIn / Portfolio (optional)",
+      "street": "Street address",
+      "streetPh": "Street and number",
+      "line2": "Address line 2 (optional)",
+      "line2Ph": "Apartment, suite, unit, etc.",
+      "city": "City",
+      "region": "State / Region",
+      "postal": "Postal code",
+      "country": "Country",
+      "countryPh": "e.g., Austria",
+      "documents": "Documents",
+      "cv": "CV / Résumé",
+      "cvDesc": "PDF or DOC/DOCX, max 10MB.",
+      "extra": "Additional documents (optional)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — up to 5 files, 10MB each.",
+      "reviewTitle": "Review & consent",
+      "reviewIntro": "Please confirm your details. By submitting, you agree to our recruitment privacy policy.",
+      "consentContact": "I agree to be contacted about my application.",
+      "consentData": "I consent to the processing of my personal data for recruitment in line with HBC Group’s privacy policy.",
+      "signature": "Signature (type your full name)",
+      "yourApplication": "Your application",
+      "sPersonal": "Personal",
+      "sAddress": "Address",
+      "sDocuments": "Documents",
+      "kvPhone": "Phone",
+      "kvProfile": "Profile",
+      "kvLine2": "Line 2",
+      "kvRegion": "Region",
+      "kvFiles": "Additional files",
+      "edit": "Edit",
+      "back": "Back",
+      "backToJob": "Back to job",
+      "next": "Continue",
+      "submit": "Submit application",
+      "submitting": "Submitting…",
+      "clearAll": "Clear all",
+      "clickUpload": "Click to upload",
+      "orDrag": "or drag & drop",
+      "allowed": "Allowed: {accept}",
+      "maxSize": "Max size: {size}",
+      "each": "(each)",
+      "notFoundTitle": "Job not found",
+      "notFoundBody": "The position you’re looking for doesn’t exist or may have been closed.",
+      "backToCareers": "Back to Careers",
+      "toastOk": "Application submitted successfully! Redirecting...",
+      "toastFail": "Application failed. Please try again.",
+      "cvTooBig": "CV must be 10MB or less",
+      "fileTooBig": "File “{name}” exceeds 10MB",
+      "tooMany": "Too many files (max {max}).",
+      "isRequired": "{label} is required",
+      "errors": {
+        "name": "Please enter your full name",
+        "email": "Please enter a valid email",
+        "phoneCode": "Country code is required",
+        "phoneRequired": "Phone number is required",
+        "phoneInvalid": "Please enter a valid phone number (digits, spaces, dashes, and parentheses only)",
+        "url": "Please enter a valid URL (including https://)",
+        "street": "Street is required",
+        "city": "City is required",
+        "postal": "Postal code is required",
+        "country": "Country is required",
+        "cv": "CV is required",
+        "consentContact": "Please agree to be contacted.",
+        "consentData": "Please agree to data processing.",
+        "signature": "Please type your full name"
+      },
+      "rejectType": "“{name}”: type not allowed",
+      "rejectSize": "“{name}”: exceeds {size}",
+      "phone": "Phone",
+      "addressTitle": "Address",
+      "coverLetter": "Cover letter (optional)"
     }
   },
   "translatorBn": {

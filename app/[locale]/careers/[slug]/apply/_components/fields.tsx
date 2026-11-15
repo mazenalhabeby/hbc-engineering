@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import * as React from "react";
 import { useFormContext, useController } from "react-hook-form";
 import { getErr } from "./summary";
@@ -99,6 +100,7 @@ export function Checkbox({
 }
 
 export function CountryPhoneField({ required }: { required?: boolean }) {
+  const t = useTranslations("careers.apply");
   const { register, formState } = useFormContext<ApplyFormData>();
   const codeErr = getErr(formState.errors, "phoneCountryCode");
   const phoneErr = getErr(formState.errors, "phone");
@@ -107,7 +109,7 @@ export function CountryPhoneField({ required }: { required?: boolean }) {
   return (
     <div className="min-w-0">
       <label className="block text-sm text-slate-700">
-        Phone {required && <span className="text-rose-600">*</span>}
+        {t("phone")} {required && <span className="text-rose-600">*</span>}
       </label>
       <div className="mt-1 flex gap-2 min-w-0">
         <select
@@ -181,6 +183,7 @@ export function FileDrop(props: {
     control,
   });
 
+  const t = useTranslations("careers.apply");
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const [isOver, setIsOver] = React.useState(false);
   const errMsg = getErr(errors, name as string);
@@ -210,11 +213,11 @@ export function FileDrop(props: {
 
     for (const f of incoming) {
       if (!fileAccepted(f, accept)) {
-        rejected.push(`"${f.name}": type not allowed`);
+        rejected.push(t("rejectType", { name: f.name }));
         continue;
       }
       if (maxBytes && f.size > maxBytes) {
-        rejected.push(`"${f.name}": exceeds ${humanBytes(maxBytes)}`);
+        rejected.push(t("rejectSize", { name: f.name, size: humanBytes(maxBytes) }));
         continue;
       }
       if (multiple) {
@@ -235,7 +238,7 @@ export function FileDrop(props: {
     }
 
     if (multiple && maxFiles && next.length > maxFiles) {
-      rejected.push(`Too many files (max ${maxFiles}).`);
+      rejected.push(t("tooMany", { max: maxFiles }));
       next = next.slice(0, maxFiles);
     }
 
@@ -255,7 +258,7 @@ export function FileDrop(props: {
     if (!next.length && required) {
       setError(name as keyof ApplyFormData, {
         type: "required",
-        message: `${label} is required`,
+        message: t("isRequired", { label }),
       });
     } else {
       clearErrors(name as keyof ApplyFormData);
@@ -279,7 +282,7 @@ export function FileDrop(props: {
             onClick={() => field.onChange(toFileList([]))}
             className="text-xs font-medium text-slate-700 underline underline-offset-2 hover:text-slate-900"
           >
-            Clear all
+            {t("clearAll")}
           </button>
         )}
       </div>
@@ -329,15 +332,15 @@ export function FileDrop(props: {
           />
         </svg>
         <p className="mt-2 text-sm">
-          <span className="font-medium text-slate-900">Click to upload</span> or
-          drag & drop
+          <span className="font-medium text-slate-900">{t("clickUpload")}</span>{" "}
+          {t("orDrag")}
         </p>
         {accept && (
-          <p className="mt-1 text-xs text-slate-500">Allowed: {accept}</p>
+          <p className="mt-1 text-xs text-slate-500">{t("allowed", { accept })}</p>
         )}
         {maxBytes && (
           <p className="text-xs text-slate-500">
-            Max size: {humanBytes(maxBytes)} {multiple && "(each)"}
+            {t("maxSize", { size: humanBytes(maxBytes) })} {multiple && t("each")}
           </p>
         )}
       </div>

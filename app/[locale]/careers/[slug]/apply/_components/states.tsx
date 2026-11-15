@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export function SkeletonPage() {
   return (
@@ -14,27 +14,23 @@ export function SkeletonPage() {
 }
 
 export function NotFoundCard() {
-  const params = useParams<{ locale: string }>();
-  const locale = Array.isArray(params.locale)
-    ? params.locale[0]
-    : params.locale;
+  const t = useTranslations("careers.apply");
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
         <div className="max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Job not found
+            {t("notFoundTitle")}
           </h1>
           <p className="mt-2 text-slate-600">
-            The position you&#39;re looking for doesn&#39;t exist or may have
-            been closed.
+            {t("notFoundBody")}
           </p>
           <Link
-            href={`/${locale}/careers`}
+            href="/careers"
             className="mt-6 inline-flex items-center rounded-xl bg-slate-900 px-5 py-3 text-white shadow-sm transition hover:bg-slate-700"
           >
-            Back to Careers
+            {t("backToCareers")}
           </Link>
         </div>
       </section>

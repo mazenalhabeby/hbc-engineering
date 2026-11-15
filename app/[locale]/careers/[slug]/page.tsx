@@ -1,9 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { social, toLocale } from "@/lib/seo";
-import { jobs } from "../jobsData";
+import { jobs, type Job } from "../jobsData";
+
+type Translator = {
+  (key: string): string;
+  has(key: string): boolean;
+  raw(key: string): unknown;
+  rich(key: string, values: Record<string, string | ((chunks: ReactNode) => ReactNode)>): ReactNode;
+};
+
+/** Job content from the translations, falling back to the English data in jobsData.ts. */
+function localizedJob(job: Job, t: Translator) {
+  const k = (f: string) => `jobs.${job.slug}.${f}`;
+  const str = (f: "title" | "location" | "type" | "hours" | "travel" | "summary") =>
+    t.has(k(f)) ? t(k(f)) : job[f];
+  const list = (f: "responsibilities" | "qualifications" | "preferred" | "benefits") =>
+    t.has(k(f)) ? (t.raw(k(f)) as string[]) : job[f];
+  return {
+    title: str("title") ?? job.title,
+    location: str("location") ?? job.location,
+    type: str("type") ?? job.type,
+    hours: str("hours"),
+    travel: str("travel"),
+    summary: str("summary") ?? job.summary,
+    responsibilities: list("responsibilities") ?? job.responsibilities,
+    qualifications: list("qualifications") ?? job.qualifications,
+    preferred: list("preferred"),
+    benefits: list("benefits"),
+  };
+}
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -15,11 +44,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const job = jobs.find((j) => j.slug === slug);
+  if (!job) return {};
+  const t = (await getTranslations({ locale: toLocale(locale), namespace: "careers" })) as unknown as Translator;
+  const j = localizedJob(job, t);
   return job
     ? {
-        title: job.title,
-        description: job.summary,
-        ...social(toLocale(locale), `/careers/${slug}`, `${job.title} | HBC Engineering`, job.summary),
+        title: j.title,
+        description: j.summary,
+        ...social(toLocale(locale), `/careers/${slug}`, `${j.title} | HBC Engineering`, j.summary),
       }
     : {};
 }
@@ -29,6 +61,9 @@ export default async function JobPage({ params }: Props) {
   setRequestLocale(locale);
   const job = jobs.find((j) => j.slug === slug);
   if (!job) notFound(); // real 404 instead of a 200 page saying "not found"
+  const t = (await getTranslations({ locale, namespace: "careers" })) as unknown as Translator;
+  const j = localizedJob(job, t);
+  const applyEmail = job.applyEmail ?? "info@hbc-group.eu";
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
@@ -42,29 +77,29 @@ export default async function JobPage({ params }: Props) {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="mb-3 inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 ring-1 ring-blue-200">
-              Careers
+              {t("hero.badge")}
             </p>
             <div>
               <span className="text-xl font-bold tracking-wider">
-                Now hiring
+                {t("detail.nowHiring")}
               </span>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                {job.title}
+                {j.title}
               </h1>
             </div>
-            <p className="mt-4 max-w-prose text-slate-600">{job.summary}</p>
+            <p className="mt-4 max-w-prose text-slate-600">{j.summary}</p>
 
             <div className="mt-4 flex flex-wrap gap-2 text-sm text-slate-700">
               <span className="rounded-full border border-slate-300 bg-white px-3 py-1">
-                {job.location}
+                {j.location}
               </span>
               <span className="rounded-full border border-slate-300 bg-white px-3 py-1">
-                {job.type}
-                {job.hours ? ` • ${job.hours}` : ""}
+                {j.type}
+                {j.hours ? ` • ${j.hours}` : ""}
               </span>
-              {job.travel && (
+              {j.travel && (
                 <span className="rounded-full border border-slate-300 bg-white px-3 py-1">
-                  Travel: {job.travel}
+                  {t("labels.travel")}: {j.travel}
                 </span>
               )}
             </div>
@@ -74,13 +109,13 @@ export default async function JobPage({ params }: Props) {
                 href={`/careers/${job.slug}/apply`}
                 className="inline-flex items-center rounded-xl bg-slate-900 px-5 py-3 text-white shadow-sm transition hover:bg-slate-700"
               >
-                Apply now
+                {t("detail.applyNow")}
               </Link>
               <Link
                 href="/careers"
                 className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-slate-900 shadow-sm transition hover:bg-slate-50"
               >
-                Back to all jobs
+                {t("detail.backToJobs")}
               </Link>
             </div>
           </div>
@@ -93,39 +128,39 @@ export default async function JobPage({ params }: Props) {
           <div className="grid gap-10 md:grid-cols-3">
             <div className="md:col-span-2 space-y-10">
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-semibold">Key responsibilities</h2>
+                <h2 className="text-lg font-semibold">{t("detail.responsibilities")}</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
-                  {job.responsibilities.map((r, i) => (
+                  {j.responsibilities.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
                 </ul>
               </article>
 
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-semibold">Qualifications</h2>
+                <h2 className="text-lg font-semibold">{t("detail.qualifications")}</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
-                  {job.qualifications.map((q, i) => (
+                  {j.qualifications.map((q, i) => (
                     <li key={i}>{q}</li>
                   ))}
                 </ul>
               </article>
 
-              {job.preferred && (
+              {j.preferred && (
                 <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h2 className="text-lg font-semibold">Preferred skills</h2>
+                  <h2 className="text-lg font-semibold">{t("detail.preferred")}</h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
-                    {job.preferred.map((p, i) => (
+                    {j.preferred.map((p, i) => (
                       <li key={i}>{p}</li>
                     ))}
                   </ul>
                 </article>
               )}
 
-              {job.benefits && (
+              {j.benefits && (
                 <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h2 className="text-lg font-semibold">What we offer</h2>
+                  <h2 className="text-lg font-semibold">{t("detail.benefits")}</h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
-                    {job.benefits.map((b, i) => (
+                    {j.benefits.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
                   </ul>
@@ -136,22 +171,22 @@ export default async function JobPage({ params }: Props) {
             {/* Apply info box */}
             <aside className="space-y-6">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h3 className="text-lg font-semibold">Ready to apply?</h3>
+                <h3 className="text-lg font-semibold">{t("detail.readyTitle")}</h3>
                 <p className="mt-2 text-sm text-slate-600">
-                  Submit your application on the next page. You can also email{" "}
-                  <a
-                    className="font-medium underline"
-                    href={`mailto:${job.applyEmail ?? "info@hbc-group.eu"}`}
-                  >
-                    {job.applyEmail ?? "info@hbc-group.eu"}
-                  </a>
-                  .
+                  {t.rich("detail.readyBody", {
+                    email: applyEmail,
+                    mail: (chunks) => (
+                      <a className="font-medium underline" href={`mailto:${applyEmail}`}>
+                        {chunks}
+                      </a>
+                    ),
+                  })}
                 </p>
                 <Link
                   href={`/careers/${job.slug}/apply`}
                   className="mt-4 inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-slate-700"
                 >
-                  Go to application
+                  {t("detail.goToApplication")}
                 </Link>
               </div>
             </aside>

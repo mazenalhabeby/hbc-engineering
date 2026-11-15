@@ -1144,6 +1144,39 @@
           "Elettrico",
           "Assistenza sul campo",
           "PLC"
+        ],
+        "responsibilities": [
+          "Eseguire diagnostica elettrica, riparazioni e manutenzione su macchinari industriali",
+          "Installare e mettere in servizio impianti elettrici, cablaggi e quadri di comando",
+          "Individuare guasti su sensori, motori, PLC e protezioni dei circuiti",
+          "Leggere schemi elettrici e documenti tecnici",
+          "Collaborare con i team meccanici per interventi completi",
+          "Garantire il rispetto delle norme elettriche, degli standard di sicurezza e dei protocolli di sito",
+          "Documentare lavori e materiali con strumenti digitali"
+        ],
+        "qualifications": [
+          "Formazione professionale in elettrotecnica o elettricità industriale (o esperienza equivalente)",
+          "3+ anni di esperienza con impianti elettrici industriali",
+          "Solide conoscenze di controllo motori, distribuzione di potenza e componenti di automazione",
+          "Familiarità con programmazione e risoluzione problemi dei PLC",
+          "Capacità di lavorare in autonomia e di viaggiare presso i siti",
+          "Competenze informatiche/tablet di base per la documentazione digitale"
+        ],
+        "preferred": [
+          "Esperienza con inverter (VFD), sensori e relè di sicurezza",
+          "Conoscenza di NFPA 70E, NEC o norme simili",
+          "Familiarità con macchine di produzione automatizzate",
+          "Ottime capacità di troubleshooting e comunicazione",
+          "Disponibilità a viaggiare a livello regionale/nazionale",
+          "Una buona conoscenza conversazionale di inglese e tedesco è un plus"
+        ],
+        "benefits": [
+          "Retribuzione competitiva",
+          "Veicolo di servizio, attrezzi, DPI, abbigliamento da lavoro",
+          "Tempo di viaggio retribuito + indennità giornaliera",
+          "Assicurazione sanitaria e ferie retribuite",
+          "Formazione e sviluppo",
+          "Team di supporto con percorso di crescita"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Meccanico",
           "Idraulico",
           "Pneumatico"
+        ],
+        "responsibilities": [
+          "Assistenza, manutenzione e riparazione di macchinari pesanti e sistemi meccanici",
+          "Individuare guasti meccanici, idraulici e pneumatici",
+          "Eseguire ispezioni, tarature e sostituzione di componenti",
+          "Interpretare schemi, manuali e documentazione tecnica",
+          "Utilizzare utensili manuali/elettrici, strumenti diagnostici e di misura",
+          "Coordinare le priorità con i pianificatori del servizio",
+          "Documentare lavori eseguiti, ricambi utilizzati e condizioni delle apparecchiature",
+          "Rispettare le linee guida di sicurezza e gli standard di sito/aziendali"
+        ],
+        "qualifications": [
+          "Formazione professionale in manutenzione meccanica/industriale/impianti (o esperienza equivalente)",
+          "3+ anni di esperienza pratica con macchinari pesanti",
+          "Solide conoscenze di meccanica, idraulica e pneumatica",
+          "Lavoro autonomo e trasferte presso i cantieri",
+          "Idoneità fisica a sollevare componenti pesanti in ambito industriale",
+          "Competenze informatiche/tablet di base per la reportistica"
+        ],
+        "preferred": [
+          "Saldatura e carpenteria (MIG/TIG/elettrodo)",
+          "Familiarità con macchine di produzione automatizzate",
+          "Ottime capacità di problem solving e comunicazione",
+          "Disponibilità a viaggiare a livello regionale/nazionale",
+          "Una buona conoscenza conversazionale di inglese e tedesco è un plus"
+        ],
+        "benefits": [
+          "Retribuzione competitiva",
+          "Veicolo di servizio, attrezzi, DPI, abbigliamento da lavoro",
+          "Tempo di viaggio retribuito + indennità giornaliera",
+          "Assicurazione sanitaria e ferie retribuite",
+          "Formazione e sviluppo",
+          "Team di supporto con percorso di crescita"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "PLC",
           "Messa in servizio",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "Programmare e configurare sistemi PLC (es. Siemens, Beckhoff, Allen-Bradley)",
+          "Mettere in servizio e ottimizzare automazione e controlli macchina",
+          "Diagnosticare problemi software e di comunicazione",
+          "Personalizzare visualizzazioni HMI/SCADA",
+          "Creare/leggere schemi di controllo, descrizioni funzionali e documenti tecnici",
+          "Collaborare con i team meccanici/elettrici per l'integrazione completa",
+          "Rispettare le normative di sicurezza e i requisiti del sito",
+          "Documentare le modifiche ai programmi e lo stato del sistema"
+        ],
+        "qualifications": [
+          "Formazione tecnica/laurea in automazione, ingegneria elettrica, meccatronica o affini",
+          "3+ anni di programmazione industriale e automazione",
+          "Padronanza di TIA Portal, Codesys, TwinCAT, ecc.",
+          "Familiarità con Profinet, EtherCAT, Modbus",
+          "Forte capacità di problem solving; lavoro autonomo sul campo",
+          "Solide competenze di troubleshooting su computer e reti"
+        ],
+        "preferred": [
+          "Integrazione di sensori, attuatori, azionamenti e sistemi di sicurezza",
+          "Versionamento del software e pratiche di standardizzazione",
+          "Python/C# di base è un plus",
+          "Accesso e diagnostica da remoto",
+          "Una buona conoscenza conversazionale di inglese e tedesco è un plus"
+        ],
+        "benefits": [
+          "Retribuzione competitiva",
+          "Veicolo aziendale, attrezzi, DPI, abbigliamento da lavoro",
+          "Tempo di viaggio retribuito + indennità giornaliera",
+          "Assicurazione sanitaria e ferie retribuite",
+          "Formazione e sviluppo professionale",
+          "Team di supporto con percorso di crescita"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Stiamo assumendo",
+      "applyNow": "Candidati ora",
+      "backToJobs": "Torna a tutte le posizioni",
+      "responsibilities": "Responsabilità principali",
+      "qualifications": "Requisiti",
+      "preferred": "Competenze apprezzate",
+      "benefits": "Cosa offriamo",
+      "readyTitle": "Pronto a candidarti?",
+      "readyBody": "Invia la tua candidatura nella pagina successiva. Puoi anche scrivere a <mail>{email}</mail>.",
+      "goToApplication": "Vai alla candidatura"
+    },
+    "thanks": {
+      "title": "Candidatura inviata con successo!",
+      "thankYou": "Grazie,",
+      "positionLabel": "Posizione per cui ti sei candidato",
+      "nextTitle": "Cosa succede ora?",
+      "emailTitle": "E-mail di conferma",
+      "emailText": "A breve riceverai un'e-mail di conferma con i dettagli della candidatura.",
+      "reviewTitle": "Valutazione della candidatura",
+      "reviewText": "Il nostro team HR valuterà la tua candidatura entro 5-7 giorni lavorativi.",
+      "interviewTitle": "Processo di selezione",
+      "interviewText": "Se il tuo profilo verrà selezionato, ti contatteremo per fissare un colloquio.",
+      "important": "Importante:",
+      "importantText": "Controlla la cartella spam/posta indesiderata se non ricevi l'e-mail di conferma entro 24 ore.",
+      "browse": "Vedi altre posizioni",
+      "home": "Torna alla home",
+      "questions": "Hai domande sulla tua candidatura?",
+      "contactHr": "Contatta il nostro team HR",
+      "appId": "ID candidatura: {id}",
+      "thankYouAnonymous": "Grazie!"
+    },
+    "apply": {
+      "heading": "Candidatura – {title}",
+      "intro": "Completa i passaggi seguenti. Prima dell'invio puoi tornare indietro e rivedere tutto.",
+      "stepPersonal": "Dati e documenti",
+      "stepReview": "Revisione",
+      "personalDetails": "Dati personali",
+      "fullName": "Nome e cognome",
+      "email": "E-mail",
+      "profile": "LinkedIn / Portfolio (facoltativo)",
+      "street": "Indirizzo",
+      "streetPh": "Via e numero civico",
+      "line2": "Indirizzo, seconda riga (facoltativo)",
+      "line2Ph": "Interno, scala, ecc.",
+      "city": "Città",
+      "region": "Provincia / Regione",
+      "postal": "CAP",
+      "country": "Paese",
+      "countryPh": "es. Austria",
+      "documents": "Documenti",
+      "cv": "CV",
+      "cvDesc": "PDF o DOC/DOCX, max 10 MB.",
+      "extra": "Documenti aggiuntivi (facoltativo)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — fino a 5 file da 10 MB ciascuno.",
+      "reviewTitle": "Revisione e consenso",
+      "reviewIntro": "Conferma i tuoi dati. Inviando la candidatura accetti la nostra informativa sulla privacy per la selezione del personale.",
+      "consentContact": "Acconsento a essere contattato in merito alla mia candidatura.",
+      "consentData": "Acconsento al trattamento dei miei dati personali per la selezione del personale, in conformità con l'informativa sulla privacy di HBC Group.",
+      "signature": "Firma (digita il tuo nome completo)",
+      "yourApplication": "La tua candidatura",
+      "sPersonal": "Dati personali",
+      "sAddress": "Indirizzo",
+      "sDocuments": "Documenti",
+      "kvPhone": "Telefono",
+      "kvProfile": "Profilo",
+      "kvLine2": "Seconda riga",
+      "kvRegion": "Regione",
+      "kvFiles": "File aggiuntivi",
+      "edit": "Modifica",
+      "back": "Indietro",
+      "backToJob": "Torna alla posizione",
+      "next": "Continua",
+      "submit": "Invia candidatura",
+      "submitting": "Invio in corso…",
+      "clearAll": "Rimuovi tutto",
+      "clickUpload": "Clicca per caricare",
+      "orDrag": "oppure trascina qui i file",
+      "allowed": "Consentiti: {accept}",
+      "maxSize": "Dimensione max: {size}",
+      "each": "(per file)",
+      "notFoundTitle": "Posizione non trovata",
+      "notFoundBody": "La posizione cercata non esiste o potrebbe essere stata chiusa.",
+      "backToCareers": "Torna alle carriere",
+      "toastOk": "Candidatura inviata con successo! Reindirizzamento…",
+      "toastFail": "Invio non riuscito. Riprova.",
+      "cvTooBig": "Il CV non può superare i 10 MB",
+      "fileTooBig": "Il file “{name}” supera i 10 MB",
+      "tooMany": "Troppi file (max {max}).",
+      "isRequired": "{label} è obbligatorio",
+      "errors": {
+        "name": "Inserisci il tuo nome completo",
+        "email": "Inserisci un indirizzo e-mail valido",
+        "phoneCode": "Il prefisso internazionale è obbligatorio",
+        "phoneRequired": "Il numero di telefono è obbligatorio",
+        "phoneInvalid": "Inserisci un numero di telefono valido (solo cifre, spazi, trattini e parentesi)",
+        "url": "Inserisci un URL valido (incluso https://)",
+        "street": "L'indirizzo è obbligatorio",
+        "city": "La città è obbligatoria",
+        "postal": "Il CAP è obbligatorio",
+        "country": "Il paese è obbligatorio",
+        "cv": "Il CV è obbligatorio",
+        "consentContact": "Acconsenti a essere contattato.",
+        "consentData": "Acconsenti al trattamento dei dati.",
+        "signature": "Digita il tuo nome completo"
+      },
+      "rejectType": "“{name}”: tipo di file non consentito",
+      "rejectSize": "“{name}”: supera {size}",
+      "phone": "Telefono",
+      "addressTitle": "Indirizzo",
+      "coverLetter": "Lettera di presentazione (facoltativo)"
     }
   },
   "translatorBn": {

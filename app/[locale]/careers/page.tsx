@@ -3,7 +3,7 @@ import { use } from "react";
 import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { jobs } from "./jobsData";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import CareersHero from "@/components/CareersHero";
 

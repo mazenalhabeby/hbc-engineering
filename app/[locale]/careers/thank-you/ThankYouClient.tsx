@@ -1,20 +1,17 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { useSearchParams, useParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle, ArrowLeft, Mail, Calendar } from "lucide-react";
 
 export default function ThankYouClient() {
   const searchParams = useSearchParams();
-  const params = useParams<{ locale: string }>();
+  const t = useTranslations("careers.thanks");
 
-  const locale = Array.isArray(params.locale)
-    ? params.locale[0]
-    : params.locale;
-
-  const name = searchParams.get("name") || "there";
-  const role = searchParams.get("role") || "the position";
+  const name = searchParams.get("name") || "";
+  const role = searchParams.get("role") || "";
 
   // The real application ID (also in the confirmation email), passed from the apply form
   const appId = searchParams.get("id") || "";
@@ -47,21 +44,29 @@ export default function ThankYouClient() {
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">
-              Application Submitted Successfully!
+              {t("title")}
             </h1>
             <p className="text-lg text-slate-600">
-              Thank you,{" "}
-              <span className="font-semibold text-slate-900">{name}</span>
+              {name ? (
+                <>
+                  {t("thankYou")}{" "}
+                  <span className="font-semibold text-slate-900">{name}</span>
+                </>
+              ) : (
+                t("thankYouAnonymous")
+              )}
             </p>
           </div>
 
           {/* Application Details */}
-          <div className="bg-gradient-to-br from-emerald-50 to-blue-50 rounded-xl p-6 mb-8 border border-emerald-100">
-            <p className="text-sm font-medium text-slate-600 mb-2">
-              Position Applied For
-            </p>
-            <p className="text-xl font-semibold text-slate-900">{role}</p>
-          </div>
+          {role && (
+            <div className="bg-gradient-to-br from-emerald-50 to-blue-50 rounded-xl p-6 mb-8 border border-emerald-100">
+              <p className="text-sm font-medium text-slate-600 mb-2">
+                {t("positionLabel")}
+              </p>
+              <p className="text-xl font-semibold text-slate-900">{role}</p>
+            </div>
+          )}
 
           {/* Next Steps */}
           <div className="space-y-6 mb-8">
@@ -69,7 +74,7 @@ export default function ThankYouClient() {
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-600 text-sm font-bold">
                 ?
               </span>
-              What Happens Next?
+              {t("nextTitle")}
             </h2>
 
             <div className="space-y-4">
@@ -81,11 +86,10 @@ export default function ThankYouClient() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-slate-900 mb-1">
-                    Email Confirmation
+                    {t("emailTitle")}
                   </h3>
                   <p className="text-sm text-slate-600">
-                    You&apos;ll receive a confirmation email shortly with your
-                    application details.
+                    {t("emailText")}
                   </p>
                 </div>
               </div>
@@ -98,11 +102,10 @@ export default function ThankYouClient() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-slate-900 mb-1">
-                    Application Review
+                    {t("reviewTitle")}
                   </h3>
                   <p className="text-sm text-slate-600">
-                    Our HR team will review your application within 5-7 business
-                    days.
+                    {t("reviewText")}
                   </p>
                 </div>
               </div>
@@ -115,11 +118,10 @@ export default function ThankYouClient() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-slate-900 mb-1">
-                    Interview Process
+                    {t("interviewTitle")}
                   </h3>
                   <p className="text-sm text-slate-600">
-                    If selected, we&apos;ll contact you to schedule an
-                    interview.
+                    {t("interviewText")}
                   </p>
                 </div>
               </div>
@@ -129,38 +131,36 @@ export default function ThankYouClient() {
           {/* Important Note */}
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8">
             <p className="text-sm text-amber-900">
-              <strong className="font-semibold">Important:</strong> Please check
-              your spam/junk folder if you don&apos;t receive a confirmation
-              email within 24 hours.
+              <strong className="font-semibold">{t("important")}</strong> {t("importantText")}
             </p>
           </div>
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href={`/${locale}/careers`}
+              href="/careers"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-medium text-slate-900 shadow-sm hover:bg-slate-50 transition-colors"
             >
               <ArrowLeft className="h-5 w-5" />
-              Browse Other Positions
+              {t("browse")}
             </Link>
             <Link
-              href={`/${locale}`}
+              href="/"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-slate-700 transition-colors"
             >
-              Back to Homepage
+              {t("home")}
             </Link>
           </div>
 
           {/* Contact Info */}
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
             <p className="text-sm text-slate-600">
-              Have questions about your application?{" "}
+              {t("questions")}{" "}
               <a
                 href="mailto:careers@hbc-engineering.com"
                 className="font-medium text-blue-600 hover:text-blue-700 underline underline-offset-2"
               >
-                Contact our HR team
+                {t("contactHr")}
               </a>
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function ThankYouClient() {
         {/* Footer Note */}
         {appId && (
           <p className="mt-8 text-center text-sm text-slate-500">
-            Application ID: {appId}
+            {t("appId", { id: appId })}
           </p>
         )}
       </div>

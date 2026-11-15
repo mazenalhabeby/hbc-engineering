@@ -1,9 +1,11 @@
 "use client";
 import * as React from "react";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { useParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Resolver } from "react-hook-form";
 import { toast, Toaster } from "sonner";
 import { jobs } from "../../jobsData";
 import Turnstile, { resetTurnstile } from "@/components/Turnstile";
@@ -14,15 +16,28 @@ import { STEPS, countryCodes, formSchema, FIELDS_BY_STEP, type ApplyFormData, ty
 
 export default function ApplyPage() {
   // Hooks first
-  const params = useParams<{ slug: string; locale: string }>();
+  const params = useParams<{ slug: string }>();
   const slugStr = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-  const locale = Array.isArray(params.locale)
-    ? params.locale[0]
-    : params.locale;
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("careers.apply");
+  const tc = useTranslations("careers");
+
+  // Validation messages in the schema are translation keys: translate them as errors are produced
+  const baseResolver = zodResolver(formSchema) as unknown as Resolver<ApplyFormInput, unknown, ApplyFormData>;
+  const resolver: Resolver<ApplyFormInput, unknown, ApplyFormData> = async (values, context, options) => {
+    const result = await baseResolver(values, context, options);
+    const translate = (node: unknown): unknown => {
+      if (!node || typeof node !== "object") return node;
+      const obj = node as Record<string, unknown>;
+      if (typeof obj.message === "string") return { ...obj, message: t.has(obj.message) ? t(obj.message) : obj.message };
+      return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, translate(v)]));
+    };
+    return { ...result, errors: translate(result.errors) } as typeof result;
+  };
 
   const methods = useForm<ApplyFormInput, unknown, ApplyFormData>({
-    resolver: zodResolver(formSchema),
+    resolver,
     mode: "onBlur",
     defaultValues: {
       salaryCurrency: "EUR",
@@ -51,14 +66,21 @@ export default function ApplyPage() {
       : undefined;
     if (matchedCountry) {
       setValue("phoneCountryCode", matchedCountry.code);
-      setValue("addressCountry", matchedCountry.country);
+      setValue(
+        "addressCountry",
+        new Intl.DisplayNames([locale], { type: "region" }).of(matchedCountry.countryCode) ?? matchedCountry.country
+      );
     }
-  }, [setValue]);
+  }, [setValue, locale]);
 
   const job = React.useMemo(
     () => (slugStr ? jobs.find((j) => j.slug === slugStr) : undefined),
     [slugStr]
   );
+
+  // Job title for display (HR still receives the English title)
+  const jobTitle =
+    job && tc.has(`jobs.${job.slug}.title`) ? tc(`jobs.${job.slug}.title`) : (job?.title ?? "");
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -89,7 +111,7 @@ export default function ApplyPage() {
     const cvFL = values.cv as FileList;
     if (!cvFL?.[0]) throw new Error("CV is required");
     if (cvFL[0].size > MAX_BYTES) {
-      setError("cv", { message: "CV must be 10MB or less" });
+      setError("cv", { message: t("cvTooBig") });
       setStep(0);
       return;
     }
@@ -100,7 +122,7 @@ export default function ApplyPage() {
     if (extraFL?.length) {
       for (const f of Array.from(extraFL)) {
         if (f.size > MAX_BYTES) {
-          setError("files", { message: `File "${f.name}" exceeds 10MB` });
+          setError("files", { message: t("fileTooBig", { name: f.name }) });
           setStep(0);
           return;
         }
@@ -123,21 +145,21 @@ export default function ApplyPage() {
       resetTurnstile(); // tokens are single-use
       const errorData = await res
         .json()
-        .catch(() => ({ error: "Application failed." }));
-      toast.error(errorData.error || "Application failed. Please try again.");
+        .catch(() => ({ error: t("toastFail") }));
+      toast.error(errorData.error || t("toastFail"));
       return;
     }
 
     const { applicationId } = (await res.json().catch(() => ({}))) as { applicationId?: string };
 
     // Success!
-    toast.success("Application submitted successfully! Redirecting...");
+    toast.success(t("toastOk"));
 
     // Small delay to show success message
     setTimeout(() => {
       router.push(
-        `/${locale}/careers/thank-you?role=${encodeURIComponent(
-          job?.title ?? "Role"
+        `/careers/thank-you?role=${encodeURIComponent(
+          jobTitle
         )}&name=${encodeURIComponent(values.name)}${
           applicationId ? `&id=${encodeURIComponent(applicationId)}` : ""
         }`
@@ -163,14 +185,13 @@ export default function ApplyPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="mb-3 inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 ring-1 ring-blue-200">
-              Careers
+              {tc("hero.badge")}
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Apply – {job.title}
+              {t("heading", { title: jobTitle })}
             </h1>
             <p className="mt-2 text-slate-600">
-              Complete the steps below. You can go back and review before
-              submitting.
+              {t("intro")}
             </p>
           </div>
         </div>
@@ -194,7 +215,7 @@ export default function ApplyPage() {
                 {i + 1}
               </span>
               <span className={i <= step ? "font-medium" : "text-slate-500"}>
-                {label}
+                {t(label)}
               </span>
               {i < STEPS.length - 1 && (
                 <span className="mx-1 text-slate-300">—</span>
@@ -219,59 +240,59 @@ export default function ApplyPage() {
                 aria-hidden={step !== 0}
               >
                 <legend className="text-lg font-semibold">
-                  Personal details
+                  {t("personalDetails")}
                 </legend>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <TextField
                     name="name"
-                    label="Full name"
+                    label={t("fullName")}
                     required
                     autoComplete="name"
                   />
                   <TextField
                     name="email"
                     type="email"
-                    label="Email"
+                    label={t("email")}
                     required
                     autoComplete="email"
                   />
                   <CountryPhoneField required />
                   <TextField
                     name="profile"
-                    label="LinkedIn / Portfolio (optional)"
+                    label={t("profile")}
                     placeholder="https://…"
                   />
                 </div>
 
                 <div className="mt-6">
                   <h4 className="text-sm font-medium text-slate-900">
-                    Address
+                    {t("addressTitle")}
                   </h4>
                   <div className="mt-3 grid gap-4">
                     <TextField
                       name="addressStreet"
-                      label="Street address"
+                      label={t("street")}
                       required
-                      placeholder="Street and number"
+                      placeholder={t("streetPh")}
                     />
                     <TextField
                       name="addressLine2"
-                      label="Address line 2 (optional)"
-                      placeholder="Apartment, suite, unit, etc."
+                      label={t("line2")}
+                      placeholder={t("line2Ph")}
                     />
                     <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                      <TextField name="addressCity" label="City" required />
-                      <TextField name="addressRegion" label="State / Region" />
+                      <TextField name="addressCity" label={t("city")} required />
+                      <TextField name="addressRegion" label={t("region")} />
                       <TextField
                         name="addressPostal"
-                        label="Postal code"
+                        label={t("postal")}
                         required
                       />
                       <TextField
                         name="addressCountry"
-                        label="Country"
+                        label={t("country")}
                         required
-                        placeholder="e.g., Austria"
+                        placeholder={t("countryPh")}
                       />
                     </div>
                   </div>
@@ -279,12 +300,12 @@ export default function ApplyPage() {
 
                 <div className="mt-8">
                   <h4 className="text-sm font-medium text-slate-900">
-                    Documents
+                    {t("documents")}
                   </h4>
 
                   <div className="mt-4">
                     <label className="block text-sm text-slate-700">
-                      Cover letter (optional)
+                      {t("coverLetter")}
                     </label>
                     <Textarea name="coverLetter" rows={4} />
                     <FieldError name="coverLetter" />
@@ -293,8 +314,8 @@ export default function ApplyPage() {
                   <div className="mt-6">
                     <FileDrop
                       name="cv"
-                      label="CV / Résumé"
-                      description="PDF or DOC/DOCX, max 10MB."
+                      label={t("cv")}
+                      description={t("cvDesc")}
                       accept=".pdf,.doc,.docx"
                       required
                       maxBytes={10 * 1024 * 1024}
@@ -305,8 +326,8 @@ export default function ApplyPage() {
                   <div className="mt-6">
                     <FileDrop
                       name="files"
-                      label="Additional documents (optional)"
-                      description="PDF, DOC/DOCX, PNG/JPG, ZIP — up to 5 files, 10MB each."
+                      label={t("extra")}
+                      description={t("extraDesc")}
                       accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
                       multiple
                       maxFiles={5}
@@ -322,27 +343,26 @@ export default function ApplyPage() {
                 aria-hidden={step !== 1}
               >
                 <legend className="text-lg font-semibold">
-                  Review & consent
+                  {t("reviewTitle")}
                 </legend>
                 <p className="mt-2 text-sm text-slate-600">
-                  Please confirm your details. By submitting, you agree to our
-                  recruitment privacy policy.
+                  {t("reviewIntro")}
                 </p>
 
                 <div className="mt-4 space-y-3">
                   <Checkbox
                     name="consentContact"
-                    label="I agree to be contacted about my application."
+                    label={t("consentContact")}
                     required
                   />
                   <Checkbox
                     name="consentData"
-                    label="I consent to the processing of my personal data for recruitment in line with HBC Group’s privacy policy."
+                    label={t("consentData")}
                     required
                   />
                   <TextField
                     name="signature"
-                    label="Signature (type your full name)"
+                    label={t("signature")}
                     required
                   />
                 </div>
@@ -350,41 +370,39 @@ export default function ApplyPage() {
                 {/* REVIEW SUMMARY */}
                 <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50/60 p-5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-slate-900">
-                      Your application
-                    </h3>
+                    <h3 className="text-base font-semibold text-slate-900">{t("yourApplication")}</h3>
                   </div>
 
-                  <SummarySection title="Personal" onEdit={() => setStep(0)}>
-                    <KV label="Full name" value={v.name} />
-                    <KV label="Email" value={v.email} />
+                  <SummarySection title={t("sPersonal")} onEdit={() => setStep(0)}>
+                    <KV label={t("fullName")} value={v.name} />
+                    <KV label={t("email")} value={v.email} />
                     <KV
-                      label="Phone"
+                      label={t("kvPhone")}
                       value={
                         v.phone
                           ? `${v.phoneCountryCode || ""} ${v.phone}`
                           : undefined
                       }
                     />
-                    <KV label="Profile" value={v.profile} isLink />
+                    <KV label={t("kvProfile")} value={v.profile} isLink />
                   </SummarySection>
 
-                  <SummarySection title="Address" onEdit={() => setStep(0)}>
-                    <KV label="Street" value={v.addressStreet} />
-                    <KV label="Line 2" value={v.addressLine2} />
-                    <KV label="City" value={v.addressCity} />
-                    <KV label="Region" value={v.addressRegion} />
-                    <KV label="Postal code" value={v.addressPostal} />
-                    <KV label="Country" value={v.addressCountry} />
+                  <SummarySection title={t("sAddress")} onEdit={() => setStep(0)}>
+                    <KV label={t("street")} value={v.addressStreet} />
+                    <KV label={t("kvLine2")} value={v.addressLine2} />
+                    <KV label={t("city")} value={v.addressCity} />
+                    <KV label={t("kvRegion")} value={v.addressRegion} />
+                    <KV label={t("postal")} value={v.addressPostal} />
+                    <KV label={t("country")} value={v.addressCountry} />
                   </SummarySection>
 
-                  <SummarySection title="Documents" onEdit={() => setStep(0)}>
+                  <SummarySection title={t("sDocuments")} onEdit={() => setStep(0)}>
                     <KV
-                      label="CV / Résumé"
+                      label={t("cv")}
                       value={fileNameFromFileList(v.cv as unknown as FileList)}
                     />
                     <KV
-                      label="Additional files"
+                      label={t("kvFiles")}
                       value={fileNamesFromFileList(
                         v.files as unknown as FileList
                       )}
@@ -401,10 +419,10 @@ export default function ApplyPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex gap-2 sm:gap-3">
                   <Link
-                    href={`/${locale}/careers/${job.slug}`}
+                    href={`/careers/${job.slug}`}
                     className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base text-slate-900 shadow-sm hover:bg-slate-50"
                   >
-                    Back to job
+                    {t("backToJob")}
                   </Link>
                   {step > 0 && (
                     <button
@@ -412,7 +430,7 @@ export default function ApplyPage() {
                       onClick={back}
                       className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base text-slate-900 shadow-sm hover:bg-slate-50"
                     >
-                      Back
+                      {t("back")}
                     </button>
                   )}
                 </div>
@@ -423,7 +441,7 @@ export default function ApplyPage() {
                     onClick={next}
                     className="rounded-xl bg-slate-900 px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base font-medium text-white shadow-sm hover:bg-slate-700"
                   >
-                    Continue
+                    {t("next")}
                   </button>
                 ) : (
                   <button
@@ -431,7 +449,7 @@ export default function ApplyPage() {
                     disabled={isSubmitting}
                     className="rounded-xl bg-slate-900 px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base font-medium text-white shadow-sm hover:bg-slate-700 disabled:opacity-60"
                   >
-                    {isSubmitting ? "Submitting…" : "Submit application"}
+                    {isSubmitting ? t("submitting") : t("submit")}
                   </button>
                 )}
               </div>

@@ -19,7 +19,7 @@ import {
   Programming,
   Welding,
 } from "@/assets";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import PinnedShowcaseBase from "@/components/pinned-showcase/PinnedShowcase";
 

@@ -1144,6 +1144,39 @@
           "Électrique",
           "Service sur site",
           "PLC"
+        ],
+        "responsibilities": [
+          "Réaliser des diagnostics électriques, des réparations et la maintenance de machines industrielles",
+          "Installer et mettre en service des systèmes électriques, câblages et armoires de commande",
+          "Dépanner capteurs, moteurs, automates (PLC) et protections de circuits",
+          "Lire des schémas de câblage et des documents techniques",
+          "Collaborer avec les équipes mécaniques pour des interventions complètes",
+          "Garantir le respect des normes électriques, des standards de sécurité et des protocoles de site",
+          "Documenter les travaux et le matériel à l'aide d'outils numériques"
+        ],
+        "qualifications": [
+          "Formation professionnelle en électricité ou électricité industrielle (ou expérience équivalente)",
+          "3 ans et plus d'expérience sur des installations électriques industrielles",
+          "Solides connaissances en commande de moteurs, distribution d'énergie et composants d'automatisation",
+          "Maîtrise de la programmation et du dépannage d'automates (PLC)",
+          "Capacité à travailler de manière autonome et à se déplacer sur site",
+          "Compétences de base en informatique/tablette pour la documentation numérique"
+        ],
+        "preferred": [
+          "Expérience des variateurs de fréquence, capteurs et relais de sécurité",
+          "Connaissance de NFPA 70E, NEC ou normes similaires",
+          "Familiarité avec les machines de production automatisées",
+          "Excellent sens du dépannage et de la communication",
+          "Disponibilité pour des déplacements régionaux/nationaux",
+          "La pratique courante de l'anglais et de l'allemand est un plus"
+        ],
+        "benefits": [
+          "Rémunération compétitive",
+          "Véhicule de service, outils, EPI, vêtements de travail",
+          "Temps de trajet rémunéré + indemnités journalières",
+          "Assurance santé et congés payés",
+          "Formation et développement",
+          "Équipe solidaire avec perspectives d'évolution"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Mécanique",
           "Hydraulique",
           "Pneumatique"
+        ],
+        "responsibilities": [
+          "Entretien, maintenance et réparation de machines lourdes et de systèmes mécaniques",
+          "Diagnostiquer les pannes mécaniques, hydrauliques et pneumatiques",
+          "Effectuer des inspections, étalonnages et remplacements de pièces",
+          "Interpréter schémas, manuels et documentation technique",
+          "Utiliser outils manuels/électriques, équipements de diagnostic et instruments de mesure",
+          "Coordonner les priorités avec les planificateurs de service",
+          "Documenter les travaux réalisés, les pièces utilisées et l'état des équipements",
+          "Respecter les consignes de sécurité et les standards du site et de l'entreprise"
+        ],
+        "qualifications": [
+          "Formation professionnelle en maintenance mécanique/industrielle/d'installations (ou expérience équivalente)",
+          "3 ans et plus d'expérience pratique sur machines lourdes",
+          "Solides connaissances en mécanique, hydraulique et pneumatique",
+          "Travail autonome et déplacements sur les sites d'intervention",
+          "Capacité physique à soulever des pièces lourdes en milieu industriel",
+          "Compétences de base en informatique/tablette pour les comptes rendus"
+        ],
+        "preferred": [
+          "Soudage et fabrication (MIG/TIG/électrode enrobée)",
+          "Familiarité avec les machines de production automatisées",
+          "Excellente capacité de résolution de problèmes et de communication",
+          "Disponibilité pour des déplacements régionaux/nationaux",
+          "La pratique courante de l'anglais et de l'allemand est un plus"
+        ],
+        "benefits": [
+          "Rémunération compétitive",
+          "Véhicule de service, outils, EPI, vêtements de travail",
+          "Temps de trajet rémunéré + indemnités journalières",
+          "Assurance santé et congés payés",
+          "Formation et développement",
+          "Équipe solidaire avec perspectives d'évolution"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "PLC",
           "Mise en service",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "Programmer et configurer des automates (p. ex. Siemens, Beckhoff, Allen-Bradley)",
+          "Mettre en service et optimiser l'automatisation et les commandes machines",
+          "Diagnostiquer les problèmes logiciels et de communication",
+          "Personnaliser les visualisations HMI/SCADA",
+          "Créer/lire des schémas de commande, descriptifs fonctionnels et documents techniques",
+          "Collaborer avec les équipes mécaniques/électriques pour une intégration complète",
+          "Respecter les réglementations de sécurité et les exigences du site",
+          "Documenter les modifications de programme et l'état du système"
+        ],
+        "qualifications": [
+          "Formation technique/diplôme en automatisme, génie électrique, mécatronique ou domaine connexe",
+          "3 ans et plus en programmation industrielle et automatisation",
+          "Maîtrise de TIA Portal, Codesys, TwinCAT, etc.",
+          "Familiarité avec Profinet, EtherCAT, Modbus",
+          "Forte capacité de résolution de problèmes ; travail autonome sur le terrain",
+          "Solides compétences en dépannage informatique et réseau"
+        ],
+        "preferred": [
+          "Intégration de capteurs, actionneurs, variateurs et systèmes de sécurité",
+          "Gestion de versions logicielles et pratiques de standardisation",
+          "Notions de Python/C# appréciées",
+          "Accès et diagnostic à distance",
+          "La pratique courante de l'anglais et de l'allemand est un plus"
+        ],
+        "benefits": [
+          "Rémunération compétitive",
+          "Véhicule de société, outils, EPI, vêtements de travail",
+          "Temps de trajet rémunéré + indemnités journalières",
+          "Assurance santé et congés payés",
+          "Formation et développement professionnel",
+          "Équipe solidaire avec perspectives d'évolution"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Nous recrutons",
+      "applyNow": "Postuler maintenant",
+      "backToJobs": "Retour à toutes les offres",
+      "responsibilities": "Missions principales",
+      "qualifications": "Profil recherché",
+      "preferred": "Atouts appréciés",
+      "benefits": "Ce que nous offrons",
+      "readyTitle": "Prêt à postuler ?",
+      "readyBody": "Envoyez votre candidature sur la page suivante. Vous pouvez aussi écrire à <mail>{email}</mail>.",
+      "goToApplication": "Accéder à la candidature"
+    },
+    "thanks": {
+      "title": "Candidature envoyée avec succès !",
+      "thankYou": "Merci,",
+      "positionLabel": "Poste visé",
+      "nextTitle": "Et ensuite ?",
+      "emailTitle": "E-mail de confirmation",
+      "emailText": "Vous recevrez sous peu un e-mail de confirmation avec les détails de votre candidature.",
+      "reviewTitle": "Examen de la candidature",
+      "reviewText": "Notre équipe RH examinera votre candidature sous 5 à 7 jours ouvrés.",
+      "interviewTitle": "Processus d'entretien",
+      "interviewText": "Si votre profil est retenu, nous vous contacterons pour planifier un entretien.",
+      "important": "Important :",
+      "importantText": "Veuillez vérifier votre dossier de courrier indésirable si vous ne recevez pas d'e-mail de confirmation dans les 24 heures.",
+      "browse": "Voir les autres postes",
+      "home": "Retour à l'accueil",
+      "questions": "Des questions sur votre candidature ?",
+      "contactHr": "Contactez notre équipe RH",
+      "appId": "N° de candidature : {id}",
+      "thankYouAnonymous": "Merci !"
+    },
+    "apply": {
+      "heading": "Postuler – {title}",
+      "intro": "Complétez les étapes ci-dessous. Vous pouvez revenir en arrière et tout vérifier avant l'envoi.",
+      "stepPersonal": "Informations & documents",
+      "stepReview": "Vérification",
+      "personalDetails": "Informations personnelles",
+      "fullName": "Nom complet",
+      "email": "E-mail",
+      "profile": "LinkedIn / Portfolio (facultatif)",
+      "street": "Adresse",
+      "streetPh": "Rue et numéro",
+      "line2": "Complément d'adresse (facultatif)",
+      "line2Ph": "Appartement, bâtiment, etc.",
+      "city": "Ville",
+      "region": "Région / État",
+      "postal": "Code postal",
+      "country": "Pays",
+      "countryPh": "p. ex. Autriche",
+      "documents": "Documents",
+      "cv": "CV",
+      "cvDesc": "PDF ou DOC/DOCX, 10 Mo maximum.",
+      "extra": "Documents supplémentaires (facultatif)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — jusqu'à 5 fichiers de 10 Mo chacun.",
+      "reviewTitle": "Vérification & consentement",
+      "reviewIntro": "Veuillez confirmer vos informations. En envoyant ce formulaire, vous acceptez notre politique de confidentialité pour le recrutement.",
+      "consentContact": "J'accepte d'être contacté(e) au sujet de ma candidature.",
+      "consentData": "Je consens au traitement de mes données personnelles à des fins de recrutement, conformément à la politique de confidentialité de HBC Group.",
+      "signature": "Signature (saisissez votre nom complet)",
+      "yourApplication": "Votre candidature",
+      "sPersonal": "Personnel",
+      "sAddress": "Adresse",
+      "sDocuments": "Documents",
+      "kvPhone": "Téléphone",
+      "kvProfile": "Profil",
+      "kvLine2": "Complément",
+      "kvRegion": "Région",
+      "kvFiles": "Fichiers supplémentaires",
+      "edit": "Modifier",
+      "back": "Retour",
+      "backToJob": "Retour à l'offre",
+      "next": "Continuer",
+      "submit": "Envoyer la candidature",
+      "submitting": "Envoi en cours…",
+      "clearAll": "Tout supprimer",
+      "clickUpload": "Cliquez pour téléverser",
+      "orDrag": "ou glissez-déposez",
+      "allowed": "Formats acceptés : {accept}",
+      "maxSize": "Taille max. : {size}",
+      "each": "(par fichier)",
+      "notFoundTitle": "Offre introuvable",
+      "notFoundBody": "Le poste recherché n'existe pas ou a peut-être été pourvu.",
+      "backToCareers": "Retour aux carrières",
+      "toastOk": "Candidature envoyée avec succès ! Redirection…",
+      "toastFail": "L'envoi a échoué. Veuillez réessayer.",
+      "cvTooBig": "Le CV ne doit pas dépasser 10 Mo",
+      "fileTooBig": "Le fichier « {name} » dépasse 10 Mo",
+      "tooMany": "Trop de fichiers (max. {max}).",
+      "isRequired": "{label} est obligatoire",
+      "errors": {
+        "name": "Veuillez saisir votre nom complet",
+        "email": "Veuillez saisir une adresse e-mail valide",
+        "phoneCode": "L'indicatif du pays est obligatoire",
+        "phoneRequired": "Le numéro de téléphone est obligatoire",
+        "phoneInvalid": "Veuillez saisir un numéro de téléphone valide (chiffres, espaces, tirets et parenthèses uniquement)",
+        "url": "Veuillez saisir une URL valide (avec https://)",
+        "street": "L'adresse est obligatoire",
+        "city": "La ville est obligatoire",
+        "postal": "Le code postal est obligatoire",
+        "country": "Le pays est obligatoire",
+        "cv": "Le CV est obligatoire",
+        "consentContact": "Veuillez accepter d'être contacté(e).",
+        "consentData": "Veuillez accepter le traitement des données.",
+        "signature": "Veuillez saisir votre nom complet"
+      },
+      "rejectType": "« {name} » : type de fichier non autorisé",
+      "rejectSize": "« {name} » : dépasse {size}",
+      "phone": "Téléphone",
+      "addressTitle": "Adresse",
+      "coverLetter": "Lettre de motivation (facultatif)"
     }
   },
   "translatorBn": {

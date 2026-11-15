@@ -1144,6 +1144,39 @@
           "Elektrisk",
           "Felttjeneste",
           "PLC"
+        ],
+        "responsibilities": [
+          "Utføre elektrisk feilsøking, reparasjoner og vedlikehold på industrimaskiner",
+          "Installere og idriftsette elektriske anlegg, kabling og kontrollskap",
+          "Feilsøke sensorer, motorer, PLS-er og kretsbeskyttelse",
+          "Lese koblingsskjemaer og tekniske dokumenter",
+          "Samarbeide med mekaniske team om komplett service",
+          "Sikre samsvar med elektriske forskrifter, sikkerhetsstandarder og anleggsprotokoller",
+          "Dokumentere arbeid og materiell med digitale verktøy"
+        ],
+        "qualifications": [
+          "Fagbrev innen elektro eller industriell elektronikk (eller tilsvarende erfaring)",
+          "3+ års erfaring med industrielle elektriske anlegg",
+          "God kunnskap om motorstyring, kraftfordeling og automasjonskomponenter",
+          "Kjennskap til PLS-programmering og feilsøking",
+          "Kan arbeide selvstendig og reise til anlegg",
+          "Grunnleggende PC-/nettbrettferdigheter for digital dokumentasjon"
+        ],
+        "preferred": [
+          "Erfaring med frekvensomformere, sensorer og sikkerhetsreléer",
+          "Kunnskap om NFPA 70E, NEC eller tilsvarende",
+          "Kjennskap til automatiserte produksjonsmaskiner",
+          "Utmerket feilsøking og kommunikasjon",
+          "Vilje til å reise regionalt/nasjonalt",
+          "Samtalesikker engelsk og tysk er et pluss"
+        ],
+        "benefits": [
+          "Konkurransedyktig lønn",
+          "Servicebil, verktøy, personlig verneutstyr, arbeidstøy",
+          "Betalt reisetid + diett",
+          "Helseforsikring og betalt ferie",
+          "Opplæring og utvikling",
+          "Støttende team med utviklingsmuligheter"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Mekanisk",
           "Hydraulikk",
           "Pneumatikk"
+        ],
+        "responsibilities": [
+          "Service, vedlikehold og reparasjon av tunge maskiner og mekaniske systemer",
+          "Feilsøke mekaniske, hydrauliske og pneumatiske feil",
+          "Utføre inspeksjoner, kalibreringer og utskifting av deler",
+          "Tolke tegninger, manualer og teknisk dokumentasjon",
+          "Bruke hånd-/elektroverktøy, diagnoseutstyr og måleinstrumenter",
+          "Koordinere prioriteringer med serviceplanleggere",
+          "Dokumentere utført arbeid, brukte deler og utstyrets tilstand",
+          "Følge sikkerhetsretningslinjer samt anleggs- og selskapsstandarder"
+        ],
+        "qualifications": [
+          "Fagbrev innen mekanisk/industriell/anleggsvedlikehold (eller tilsvarende erfaring)",
+          "3+ års praktisk erfaring med tunge maskiner",
+          "God kunnskap om mekanikk, hydraulikk og pneumatikk",
+          "Kan arbeide selvstendig og reise til arbeidssteder",
+          "Fysisk i stand til å løfte tunge deler i industrimiljø",
+          "Grunnleggende PC-/nettbrettferdigheter for rapportering"
+        ],
+        "preferred": [
+          "Sveising og fabrikasjon (MIG/TIG/elektrode)",
+          "Kjennskap til automatiserte produksjonsmaskiner",
+          "Utmerket problemløsning og kommunikasjon",
+          "Vilje til å reise regionalt/nasjonalt",
+          "Samtalesikker engelsk og tysk er et pluss"
+        ],
+        "benefits": [
+          "Konkurransedyktig lønn",
+          "Servicebil, verktøy, personlig verneutstyr, arbeidstøy",
+          "Betalt reisetid + diett",
+          "Helseforsikring og betalt ferie",
+          "Opplæring og utvikling",
+          "Støttende team med utviklingsmuligheter"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "PLC",
           "Igangkjøring",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "Programmere og konfigurere PLS-systemer (f.eks. Siemens, Beckhoff, Allen-Bradley)",
+          "Idriftsette og optimalisere automasjon og maskinstyringer",
+          "Diagnostisere programvare- og kommunikasjonsfeil",
+          "Tilpasse HMI/SCADA-visualiseringer",
+          "Lage/lese styringsskjemaer, funksjonsbeskrivelser og tekniske dokumenter",
+          "Samarbeide med mekaniske/elektriske team om full integrasjon",
+          "Følge sikkerhetsforskrifter og krav på arbeidsstedet",
+          "Dokumentere programendringer og systemstatus"
+        ],
+        "qualifications": [
+          "Teknisk utdanning/grad innen automasjon, elektroteknikk, mekatronikk eller beslektede fag",
+          "3+ års erfaring med industriell programmering og automasjon",
+          "Ferdigheter i TIA Portal, Codesys, TwinCAT m.fl.",
+          "Kjennskap til Profinet, EtherCAT, Modbus",
+          "Sterk problemløsning; selvstendig feltarbeid",
+          "God feilsøking på datamaskiner og nettverk"
+        ],
+        "preferred": [
+          "Integrasjon av sensorer, aktuatorer, drivverk og sikkerhetssystemer",
+          "Programvareversjonering og standardiseringspraksis",
+          "Grunnleggende Python/C# er et pluss",
+          "Fjerntilgang/fjerndiagnostikk",
+          "Samtalesikker engelsk og tysk er et pluss"
+        ],
+        "benefits": [
+          "Konkurransedyktig lønn",
+          "Firmabil, verktøy, personlig verneutstyr, arbeidstøy",
+          "Betalt reisetid + diett",
+          "Helseforsikring og betalt ferie",
+          "Opplæring og faglig utvikling",
+          "Støttende team med utviklingsmuligheter"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Vi ansetter",
+      "applyNow": "Søk nå",
+      "backToJobs": "Tilbake til alle stillinger",
+      "responsibilities": "Hovedoppgaver",
+      "qualifications": "Kvalifikasjoner",
+      "preferred": "Ønskede ferdigheter",
+      "benefits": "Dette tilbyr vi",
+      "readyTitle": "Klar til å søke?",
+      "readyBody": "Send inn søknaden din på neste side. Du kan også skrive til <mail>{email}</mail>.",
+      "goToApplication": "Gå til søknad"
+    },
+    "thanks": {
+      "title": "Søknaden er sendt!",
+      "thankYou": "Takk,",
+      "positionLabel": "Stilling du har søkt på",
+      "nextTitle": "Hva skjer nå?",
+      "emailTitle": "Bekreftelse på e-post",
+      "emailText": "Du mottar snart en bekreftelses-e-post med søknadsdetaljene dine.",
+      "reviewTitle": "Gjennomgang av søknad",
+      "reviewText": "HR-teamet vårt gjennomgår søknaden din innen 5–7 virkedager.",
+      "interviewTitle": "Intervjuprosess",
+      "interviewText": "Hvis du blir valgt ut, kontakter vi deg for å avtale et intervju.",
+      "important": "Viktig:",
+      "importantText": "Sjekk søppelpostmappen hvis du ikke mottar en bekreftelses-e-post innen 24 timer.",
+      "browse": "Se andre stillinger",
+      "home": "Tilbake til forsiden",
+      "questions": "Spørsmål om søknaden din?",
+      "contactHr": "Kontakt HR-teamet vårt",
+      "appId": "Søknads-ID: {id}",
+      "thankYouAnonymous": "Takk!"
+    },
+    "apply": {
+      "heading": "Søk – {title}",
+      "intro": "Fullfør trinnene nedenfor. Du kan gå tilbake og gjennomgå før du sender.",
+      "stepPersonal": "Opplysninger og dokumenter",
+      "stepReview": "Gjennomgang",
+      "personalDetails": "Personlige opplysninger",
+      "fullName": "Fullt navn",
+      "email": "E-post",
+      "profile": "LinkedIn / Portefølje (valgfritt)",
+      "street": "Adresse",
+      "streetPh": "Gate og nummer",
+      "line2": "Adresselinje 2 (valgfritt)",
+      "line2Ph": "Leilighet, oppgang osv.",
+      "city": "Sted",
+      "region": "Fylke / Region",
+      "postal": "Postnummer",
+      "country": "Land",
+      "countryPh": "f.eks. Østerrike",
+      "documents": "Dokumenter",
+      "cv": "CV",
+      "cvDesc": "PDF eller DOC/DOCX, maks. 10 MB.",
+      "extra": "Flere dokumenter (valgfritt)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — opptil 5 filer på 10 MB hver.",
+      "reviewTitle": "Gjennomgang og samtykke",
+      "reviewIntro": "Bekreft opplysningene dine. Ved å sende godtar du personvernerklæringen vår for rekruttering.",
+      "consentContact": "Jeg godtar å bli kontaktet om søknaden min.",
+      "consentData": "Jeg samtykker til behandling av personopplysningene mine i forbindelse med rekruttering i tråd med HBC Groups personvernerklæring.",
+      "signature": "Signatur (skriv fullt navn)",
+      "yourApplication": "Din søknad",
+      "sPersonal": "Personlig",
+      "sAddress": "Adresse",
+      "sDocuments": "Dokumenter",
+      "kvPhone": "Telefon",
+      "kvProfile": "Profil",
+      "kvLine2": "Linje 2",
+      "kvRegion": "Region",
+      "kvFiles": "Flere filer",
+      "edit": "Rediger",
+      "back": "Tilbake",
+      "backToJob": "Tilbake til stillingen",
+      "next": "Fortsett",
+      "submit": "Send søknad",
+      "submitting": "Sender…",
+      "clearAll": "Fjern alle",
+      "clickUpload": "Klikk for å laste opp",
+      "orDrag": "eller dra og slipp",
+      "allowed": "Tillatt: {accept}",
+      "maxSize": "Maks. størrelse: {size}",
+      "each": "(per fil)",
+      "notFoundTitle": "Stillingen ble ikke funnet",
+      "notFoundBody": "Stillingen finnes ikke eller kan være stengt.",
+      "backToCareers": "Tilbake til karriere",
+      "toastOk": "Søknaden er sendt! Videresender…",
+      "toastFail": "Søknaden mislyktes. Prøv igjen.",
+      "cvTooBig": "CV kan maks. være 10 MB",
+      "fileTooBig": "Filen «{name}» er større enn 10 MB",
+      "tooMany": "For mange filer (maks. {max}).",
+      "isRequired": "{label} er påkrevd",
+      "errors": {
+        "name": "Skriv inn fullt navn",
+        "email": "Skriv inn en gyldig e-postadresse",
+        "phoneCode": "Landskode er påkrevd",
+        "phoneRequired": "Telefonnummer er påkrevd",
+        "phoneInvalid": "Skriv inn et gyldig telefonnummer (kun sifre, mellomrom, bindestreker og parenteser)",
+        "url": "Skriv inn en gyldig URL (inkl. https://)",
+        "street": "Adresse er påkrevd",
+        "city": "Sted er påkrevd",
+        "postal": "Postnummer er påkrevd",
+        "country": "Land er påkrevd",
+        "cv": "CV er påkrevd",
+        "consentContact": "Godta at du kan bli kontaktet.",
+        "consentData": "Godta databehandlingen.",
+        "signature": "Skriv inn fullt navn"
+      },
+      "rejectType": "«{name}»: filtype ikke tillatt",
+      "rejectSize": "«{name}»: overstiger {size}",
+      "phone": "Telefon",
+      "addressTitle": "Adresse",
+      "coverLetter": "Søknadsbrev (valgfritt)"
     }
   },
   "translatorBn": {

@@ -1144,6 +1144,39 @@
           "Elektrisch",
           "Veldservice",
           "PLC"
+        ],
+        "responsibilities": [
+          "Elektrische diagnoses, reparaties en onderhoud uitvoeren aan industriële machines",
+          "Elektrische systemen, bekabeling en schakelkasten installeren en in bedrijf stellen",
+          "Storingen zoeken in sensoren, motoren, PLC's en circuitbeveiliging",
+          "Bedradingsschema's en technische documenten lezen",
+          "Samenwerken met mechanische teams voor volledig onderhoud",
+          "Naleving van elektrische voorschriften, veiligheidsnormen en locatieprotocollen waarborgen",
+          "Werkzaamheden en materialen met digitale tools documenteren"
+        ],
+        "qualifications": [
+          "Beroepsopleiding elektrotechniek of industriële elektrotechniek (of gelijkwaardige ervaring)",
+          "3+ jaar ervaring met industriële elektrische systemen",
+          "Sterke kennis van motorbesturing, krachtverdeling en automatiseringscomponenten",
+          "Vertrouwd met PLC-programmeren en storingzoeken",
+          "In staat zelfstandig te werken en naar locaties te reizen",
+          "Basisvaardigheden computer/tablet voor digitale documentatie"
+        ],
+        "preferred": [
+          "Ervaring met frequentieregelaars, sensoren en veiligheidsrelais",
+          "Kennis van NFPA 70E, NEC of vergelijkbaar",
+          "Vertrouwd met geautomatiseerde productiemachines",
+          "Uitstekend in storingzoeken en communicatie",
+          "Bereid om regionaal/nationaal te reizen",
+          "Gespreksvaardigheid in Engels en Duits is een pré"
+        ],
+        "benefits": [
+          "Concurrerende vergoeding",
+          "Servicewagen, gereedschap, PBM, werkkleding",
+          "Betaalde reistijd + dagvergoeding",
+          "Zorgverzekering en betaalde vakantie",
+          "Training en ontwikkeling",
+          "Ondersteunend team met groeipad"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Mechanisch",
           "Hydraulisch",
           "Pneumatisch"
+        ],
+        "responsibilities": [
+          "Service, onderhoud en reparatie van zware machines en mechanische systemen",
+          "Storingen zoeken bij mechanische, hydraulische en pneumatische defecten",
+          "Inspecties, kalibraties en onderdeelvervanging uitvoeren",
+          "Schema's, handleidingen en technische documentatie interpreteren",
+          "Hand-/elektrisch gereedschap, diagnoseapparatuur en meetinstrumenten gebruiken",
+          "Prioriteiten afstemmen met serviceplanners",
+          "Uitgevoerd werk, gebruikte onderdelen en machinestaat documenteren",
+          "Veiligheidsrichtlijnen en locatie-/bedrijfsnormen volgen"
+        ],
+        "qualifications": [
+          "Beroepsopleiding mechanisch/industrieel/installatieonderhoud (of gelijkwaardige ervaring)",
+          "3+ jaar praktijkervaring met zware machines",
+          "Sterke kennis van mechanica, hydrauliek en pneumatiek",
+          "Zelfstandig werken en reizen naar werklocaties",
+          "Fysiek in staat om zware onderdelen te tillen in industriële omgevingen",
+          "Basisvaardigheden computer/tablet voor rapportage"
+        ],
+        "preferred": [
+          "Lassen en constructiewerk (MIG/TIG/elektrode)",
+          "Vertrouwd met geautomatiseerde productiemachines",
+          "Uitstekend probleemoplossend vermogen en communicatie",
+          "Bereid om regionaal/nationaal te reizen",
+          "Gespreksvaardigheid in Engels en Duits is een pré"
+        ],
+        "benefits": [
+          "Concurrerende vergoeding",
+          "Servicewagen, gereedschap, PBM, werkkleding",
+          "Betaalde reistijd + dagvergoeding",
+          "Zorgverzekering en betaalde vakantie",
+          "Training en ontwikkeling",
+          "Ondersteunend team met groeipad"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "PLC",
           "Inbedrijfstelling",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "PLC-systemen programmeren en configureren (bijv. Siemens, Beckhoff, Allen-Bradley)",
+          "Automatisering en machinebesturingen in bedrijf stellen en optimaliseren",
+          "Software- en communicatieproblemen diagnosticeren",
+          "HMI/SCADA-visualisaties aanpassen",
+          "Besturingsschema's, functiebeschrijvingen en technische documenten maken/lezen",
+          "Samenwerken met mechanische/elektrische teams voor volledige integratie",
+          "Veiligheidsvoorschriften en locatie-eisen volgen",
+          "Programmawijzigingen en systeemstatus documenteren"
+        ],
+        "qualifications": [
+          "Technische opleiding/diploma in automatisering, elektrotechniek, mechatronica of verwant",
+          "3+ jaar in industriële programmering en automatisering",
+          "Vaardig met TIA Portal, Codesys, TwinCAT enz.",
+          "Vertrouwd met Profinet, EtherCAT, Modbus",
+          "Sterk probleemoplossend vermogen; zelfstandig veldwerk",
+          "Solide storingzoeken bij computers en netwerken"
+        ],
+        "preferred": [
+          "Integratie van sensoren, actuatoren, aandrijvingen en veiligheidssystemen",
+          "Softwareversiebeheer en standaardisatiepraktijken",
+          "Basiskennis Python/C# is een pré",
+          "Toegang/diagnose op afstand",
+          "Gespreksvaardigheid in Engels en Duits is een pré"
+        ],
+        "benefits": [
+          "Concurrerende vergoeding",
+          "Bedrijfswagen, gereedschap, PBM, werkkleding",
+          "Betaalde reistijd + dagvergoeding",
+          "Zorgverzekering en betaalde vakantie",
+          "Training en professionele ontwikkeling",
+          "Ondersteunend team met groeipad"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Wij zoeken",
+      "applyNow": "Nu solliciteren",
+      "backToJobs": "Terug naar alle vacatures",
+      "responsibilities": "Belangrijkste taken",
+      "qualifications": "Kwalificaties",
+      "preferred": "Gewenste vaardigheden",
+      "benefits": "Wat wij bieden",
+      "readyTitle": "Klaar om te solliciteren?",
+      "readyBody": "Dien je sollicitatie in op de volgende pagina. Je kunt ook mailen naar <mail>{email}</mail>.",
+      "goToApplication": "Naar de sollicitatie"
+    },
+    "thanks": {
+      "title": "Sollicitatie succesvol verzonden!",
+      "thankYou": "Bedankt,",
+      "positionLabel": "Functie waarop je solliciteerde",
+      "nextTitle": "Wat gebeurt er nu?",
+      "emailTitle": "Bevestiging per e-mail",
+      "emailText": "Je ontvangt binnenkort een bevestigingsmail met de details van je sollicitatie.",
+      "reviewTitle": "Beoordeling van de sollicitatie",
+      "reviewText": "Ons HR-team beoordeelt je sollicitatie binnen 5-7 werkdagen.",
+      "interviewTitle": "Sollicitatiegesprek",
+      "interviewText": "Als je wordt geselecteerd, nemen we contact op om een gesprek te plannen.",
+      "important": "Belangrijk:",
+      "importantText": "Controleer je spammap als je binnen 24 uur geen bevestigingsmail ontvangt.",
+      "browse": "Bekijk andere vacatures",
+      "home": "Terug naar de homepage",
+      "questions": "Vragen over je sollicitatie?",
+      "contactHr": "Neem contact op met ons HR-team",
+      "appId": "Sollicitatie-ID: {id}",
+      "thankYouAnonymous": "Bedankt!"
+    },
+    "apply": {
+      "heading": "Solliciteren – {title}",
+      "intro": "Doorloop de onderstaande stappen. Je kunt terug en alles controleren voordat je verzendt.",
+      "stepPersonal": "Gegevens & documenten",
+      "stepReview": "Controleren",
+      "personalDetails": "Persoonlijke gegevens",
+      "fullName": "Volledige naam",
+      "email": "E-mail",
+      "profile": "LinkedIn / Portfolio (optioneel)",
+      "street": "Adres",
+      "streetPh": "Straat en huisnummer",
+      "line2": "Adresregel 2 (optioneel)",
+      "line2Ph": "Appartement, bus, etc.",
+      "city": "Plaats",
+      "region": "Provincie / Regio",
+      "postal": "Postcode",
+      "country": "Land",
+      "countryPh": "bijv. Oostenrijk",
+      "documents": "Documenten",
+      "cv": "CV",
+      "cvDesc": "PDF of DOC/DOCX, max. 10 MB.",
+      "extra": "Extra documenten (optioneel)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — tot 5 bestanden van elk 10 MB.",
+      "reviewTitle": "Controleren & toestemming",
+      "reviewIntro": "Bevestig je gegevens. Door te verzenden ga je akkoord met ons privacybeleid voor werving.",
+      "consentContact": "Ik ga ermee akkoord dat er contact met mij wordt opgenomen over mijn sollicitatie.",
+      "consentData": "Ik geef toestemming voor de verwerking van mijn persoonsgegevens voor werving, in overeenstemming met het privacybeleid van HBC Group.",
+      "signature": "Handtekening (typ je volledige naam)",
+      "yourApplication": "Je sollicitatie",
+      "sPersonal": "Persoonlijk",
+      "sAddress": "Adres",
+      "sDocuments": "Documenten",
+      "kvPhone": "Telefoon",
+      "kvProfile": "Profiel",
+      "kvLine2": "Regel 2",
+      "kvRegion": "Regio",
+      "kvFiles": "Extra bestanden",
+      "edit": "Bewerken",
+      "back": "Terug",
+      "backToJob": "Terug naar de vacature",
+      "next": "Doorgaan",
+      "submit": "Sollicitatie verzenden",
+      "submitting": "Verzenden…",
+      "clearAll": "Alles wissen",
+      "clickUpload": "Klik om te uploaden",
+      "orDrag": "of sleep bestanden hierheen",
+      "allowed": "Toegestaan: {accept}",
+      "maxSize": "Max. grootte: {size}",
+      "each": "(per bestand)",
+      "notFoundTitle": "Vacature niet gevonden",
+      "notFoundBody": "De functie die je zoekt bestaat niet of is mogelijk gesloten.",
+      "backToCareers": "Terug naar carrières",
+      "toastOk": "Sollicitatie succesvol verzonden! Je wordt doorgestuurd…",
+      "toastFail": "Verzenden mislukt. Probeer het opnieuw.",
+      "cvTooBig": "Het cv mag maximaal 10 MB zijn",
+      "fileTooBig": "Bestand “{name}” is groter dan 10 MB",
+      "tooMany": "Te veel bestanden (max. {max}).",
+      "isRequired": "{label} is verplicht",
+      "errors": {
+        "name": "Voer je volledige naam in",
+        "email": "Voer een geldig e-mailadres in",
+        "phoneCode": "Landcode is verplicht",
+        "phoneRequired": "Telefoonnummer is verplicht",
+        "phoneInvalid": "Voer een geldig telefoonnummer in (alleen cijfers, spaties, streepjes en haakjes)",
+        "url": "Voer een geldige URL in (inclusief https://)",
+        "street": "Adres is verplicht",
+        "city": "Plaats is verplicht",
+        "postal": "Postcode is verplicht",
+        "country": "Land is verplicht",
+        "cv": "Cv is verplicht",
+        "consentContact": "Ga ermee akkoord dat er contact met je wordt opgenomen.",
+        "consentData": "Ga akkoord met de gegevensverwerking.",
+        "signature": "Typ je volledige naam"
+      },
+      "rejectType": "“{name}”: bestandstype niet toegestaan",
+      "rejectSize": "“{name}”: groter dan {size}",
+      "phone": "Telefoon",
+      "addressTitle": "Adres",
+      "coverLetter": "Motivatiebrief (optioneel)"
     }
   },
   "translatorBn": {

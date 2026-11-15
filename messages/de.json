@@ -1144,6 +1144,39 @@
           "Elektrik",
           "Kundendienst",
           "SPS"
+        ],
+        "responsibilities": [
+          "Elektrische Diagnosen, Reparaturen und Wartung an Industriemaschinen durchführen",
+          "Elektrische Anlagen, Verkabelung und Schaltschränke installieren und in Betrieb nehmen",
+          "Fehlersuche an Sensoren, Motoren, SPS und Schutzeinrichtungen",
+          "Schaltpläne und technische Dokumente lesen",
+          "Mit den mechanischen Teams für vollständige Wartungen zusammenarbeiten",
+          "Einhaltung elektrischer Vorschriften, Sicherheitsstandards und Standortrichtlinien sicherstellen",
+          "Arbeiten und Materialien mit digitalen Tools dokumentieren"
+        ],
+        "qualifications": [
+          "Berufsausbildung in Elektrotechnik oder Industrieelektrik (oder gleichwertige Erfahrung)",
+          "3+ Jahre Erfahrung mit industriellen Elektroanlagen",
+          "Fundierte Kenntnisse in Motorsteuerung, Energieverteilung und Automatisierungskomponenten",
+          "Vertrautheit mit SPS-Programmierung und Fehlersuche",
+          "Fähigkeit, selbstständig zu arbeiten und zu Einsatzorten zu reisen",
+          "Grundlegende Computer-/Tablet-Kenntnisse für die digitale Dokumentation"
+        ],
+        "preferred": [
+          "Erfahrung mit Frequenzumrichtern, Sensoren und Sicherheitsrelais",
+          "Kenntnisse von NFPA 70E, NEC oder vergleichbaren Normen",
+          "Vertrautheit mit automatisierten Produktionsmaschinen",
+          "Ausgeprägte Fehlersuche und Kommunikationsfähigkeit",
+          "Bereitschaft zu regionalen/überregionalen Reisen",
+          "Gesprächssichere Englisch- und Deutschkenntnisse sind von Vorteil"
+        ],
+        "benefits": [
+          "Attraktive Vergütung",
+          "Servicefahrzeug, Werkzeuge, PSA, Arbeitskleidung",
+          "Bezahlte Reisezeit + Tagegeld",
+          "Krankenversicherung und bezahlter Urlaub",
+          "Schulung und Weiterentwicklung",
+          "Unterstützendes Team mit Entwicklungsperspektive"
         ]
       },
       "industrial-mechanic": {
@@ -1157,6 +1190,39 @@
           "Mechanik",
           "Hydraulik",
           "Pneumatik"
+        ],
+        "responsibilities": [
+          "Service, Wartung und Reparatur von schweren Maschinen und mechanischen Systemen",
+          "Fehlersuche bei mechanischen, hydraulischen und pneumatischen Störungen",
+          "Inspektionen, Kalibrierungen und Teiletausch durchführen",
+          "Schaltpläne, Handbücher und technische Dokumentation interpretieren",
+          "Hand-/Elektrowerkzeuge, Diagnosegeräte und Messinstrumente einsetzen",
+          "Prioritäten mit der Serviceplanung abstimmen",
+          "Durchgeführte Arbeiten, verwendete Teile und Anlagenzustand dokumentieren",
+          "Sicherheitsrichtlinien sowie Standort- und Unternehmensstandards befolgen"
+        ],
+        "qualifications": [
+          "Berufsausbildung in Mechanik/Industrie-/Anlagenwartung (oder gleichwertige Erfahrung)",
+          "3+ Jahre praktische Erfahrung mit schweren Maschinen",
+          "Fundierte Kenntnisse in Mechanik, Hydraulik und Pneumatik",
+          "Selbstständiges Arbeiten und Reisen zu Einsatzorten",
+          "Körperlich in der Lage, schwere Teile im industriellen Umfeld zu heben",
+          "Grundlegende Computer-/Tablet-Kenntnisse für die Berichterstattung"
+        ],
+        "preferred": [
+          "Schweißen und Metallbau (MIG/WIG/Elektrode)",
+          "Vertrautheit mit automatisierten Produktionsmaschinen",
+          "Ausgeprägte Problemlösungs- und Kommunikationsfähigkeit",
+          "Bereitschaft zu regionalen/überregionalen Reisen",
+          "Gesprächssichere Englisch- und Deutschkenntnisse sind von Vorteil"
+        ],
+        "benefits": [
+          "Attraktive Vergütung",
+          "Servicefahrzeug, Werkzeuge, PSA, Arbeitskleidung",
+          "Bezahlte Reisezeit + Tagegeld",
+          "Krankenversicherung und bezahlter Urlaub",
+          "Schulung und Weiterentwicklung",
+          "Unterstützendes Team mit Entwicklungsperspektive"
         ]
       },
       "industrial-programmer": {
@@ -1170,8 +1236,153 @@
           "SPS",
           "Inbetriebnahme",
           "HMI/SCADA"
+        ],
+        "responsibilities": [
+          "SPS-Systeme programmieren und konfigurieren (z. B. Siemens, Beckhoff, Allen-Bradley)",
+          "Automatisierung und Maschinensteuerungen in Betrieb nehmen und optimieren",
+          "Software- und Kommunikationsprobleme diagnostizieren",
+          "HMI/SCADA-Visualisierungen anpassen",
+          "Steuerungspläne, Funktionsbeschreibungen und technische Dokumente erstellen/lesen",
+          "Mit den mechanischen/elektrischen Teams für die vollständige Integration zusammenarbeiten",
+          "Sicherheitsvorschriften und Standortanforderungen befolgen",
+          "Programmänderungen und Systemzustand dokumentieren"
+        ],
+        "qualifications": [
+          "Technische Ausbildung/Studium in Automatisierung, Elektrotechnik, Mechatronik oder verwandten Bereichen",
+          "3+ Jahre in industrieller Programmierung und Automatisierung",
+          "Sicherer Umgang mit TIA Portal, Codesys, TwinCAT usw.",
+          "Vertrautheit mit Profinet, EtherCAT, Modbus",
+          "Ausgeprägte Problemlösungsfähigkeit; selbstständige Arbeit im Außendienst",
+          "Fundierte Fehlersuche bei Computern und Netzwerken"
+        ],
+        "preferred": [
+          "Integration von Sensoren, Aktoren, Antrieben und Sicherheitssystemen",
+          "Softwareversionierung und Standardisierungspraktiken",
+          "Grundkenntnisse in Python/C# sind von Vorteil",
+          "Fernzugriff/Ferndiagnose",
+          "Gesprächssichere Englisch- und Deutschkenntnisse sind von Vorteil"
+        ],
+        "benefits": [
+          "Attraktive Vergütung",
+          "Firmenfahrzeug, Werkzeuge, PSA, Arbeitskleidung",
+          "Bezahlte Reisezeit + Tagegeld",
+          "Krankenversicherung und bezahlter Urlaub",
+          "Schulung und berufliche Weiterentwicklung",
+          "Unterstützendes Team mit Entwicklungsperspektive"
         ]
       }
+    },
+    "detail": {
+      "nowHiring": "Wir stellen ein",
+      "applyNow": "Jetzt bewerben",
+      "backToJobs": "Zurück zu allen Stellen",
+      "responsibilities": "Ihre Aufgaben",
+      "qualifications": "Ihr Profil",
+      "preferred": "Von Vorteil",
+      "benefits": "Das bieten wir",
+      "readyTitle": "Bereit für die Bewerbung?",
+      "readyBody": "Senden Sie Ihre Bewerbung auf der nächsten Seite ab. Sie können uns auch per E-Mail schreiben: <mail>{email}</mail>.",
+      "goToApplication": "Zur Bewerbung"
+    },
+    "thanks": {
+      "title": "Bewerbung erfolgreich gesendet!",
+      "thankYou": "Vielen Dank,",
+      "positionLabel": "Ihre Bewerbung für",
+      "nextTitle": "Wie geht es weiter?",
+      "emailTitle": "E-Mail-Bestätigung",
+      "emailText": "In Kürze erhalten Sie eine Bestätigungs-E-Mail mit Ihren Bewerbungsdaten.",
+      "reviewTitle": "Prüfung der Bewerbung",
+      "reviewText": "Unser HR-Team prüft Ihre Bewerbung innerhalb von 5–7 Werktagen.",
+      "interviewTitle": "Vorstellungsgespräch",
+      "interviewText": "Bei Interesse melden wir uns, um ein Gespräch zu vereinbaren.",
+      "important": "Wichtig:",
+      "importantText": "Bitte prüfen Sie Ihren Spam-Ordner, falls Sie innerhalb von 24 Stunden keine Bestätigungs-E-Mail erhalten.",
+      "browse": "Weitere Stellen ansehen",
+      "home": "Zur Startseite",
+      "questions": "Fragen zu Ihrer Bewerbung?",
+      "contactHr": "Kontaktieren Sie unser HR-Team",
+      "appId": "Bewerbungs-ID: {id}",
+      "thankYouAnonymous": "Vielen Dank!"
+    },
+    "apply": {
+      "heading": "Bewerbung – {title}",
+      "intro": "Füllen Sie die folgenden Schritte aus. Vor dem Absenden können Sie zurückgehen und alles prüfen.",
+      "stepPersonal": "Angaben & Unterlagen",
+      "stepReview": "Prüfen",
+      "personalDetails": "Persönliche Angaben",
+      "fullName": "Vollständiger Name",
+      "email": "E-Mail",
+      "profile": "LinkedIn / Portfolio (optional)",
+      "street": "Straße und Hausnummer",
+      "streetPh": "Straße und Nummer",
+      "line2": "Adresszusatz (optional)",
+      "line2Ph": "Wohnung, Stiege, Tür usw.",
+      "city": "Ort",
+      "region": "Bundesland / Region",
+      "postal": "Postleitzahl",
+      "country": "Land",
+      "countryPh": "z. B. Österreich",
+      "documents": "Unterlagen",
+      "cv": "Lebenslauf",
+      "cvDesc": "PDF oder DOC/DOCX, max. 10 MB.",
+      "extra": "Weitere Unterlagen (optional)",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — bis zu 5 Dateien, je 10 MB.",
+      "reviewTitle": "Prüfen & Einwilligung",
+      "reviewIntro": "Bitte bestätigen Sie Ihre Angaben. Mit dem Absenden stimmen Sie unserer Datenschutzerklärung für Bewerbungen zu.",
+      "consentContact": "Ich bin damit einverstanden, dass man mich zu meiner Bewerbung kontaktiert.",
+      "consentData": "Ich willige in die Verarbeitung meiner personenbezogenen Daten für das Bewerbungsverfahren gemäß der Datenschutzerklärung der HBC Group ein.",
+      "signature": "Unterschrift (vollständigen Namen eingeben)",
+      "yourApplication": "Ihre Bewerbung",
+      "sPersonal": "Persönliches",
+      "sAddress": "Adresse",
+      "sDocuments": "Unterlagen",
+      "kvPhone": "Telefon",
+      "kvProfile": "Profil",
+      "kvLine2": "Adresszusatz",
+      "kvRegion": "Region",
+      "kvFiles": "Weitere Dateien",
+      "edit": "Bearbeiten",
+      "back": "Zurück",
+      "backToJob": "Zurück zur Stelle",
+      "next": "Weiter",
+      "submit": "Bewerbung absenden",
+      "submitting": "Wird gesendet…",
+      "clearAll": "Alle entfernen",
+      "clickUpload": "Zum Hochladen klicken",
+      "orDrag": "oder Dateien hierher ziehen",
+      "allowed": "Erlaubt: {accept}",
+      "maxSize": "Max. Größe: {size}",
+      "each": "(je Datei)",
+      "notFoundTitle": "Stelle nicht gefunden",
+      "notFoundBody": "Die gesuchte Stelle existiert nicht oder wurde bereits besetzt.",
+      "backToCareers": "Zurück zur Karriereseite",
+      "toastOk": "Bewerbung erfolgreich gesendet! Weiterleitung …",
+      "toastFail": "Die Bewerbung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "cvTooBig": "Der Lebenslauf darf höchstens 10 MB groß sein",
+      "fileTooBig": "Die Datei „{name}“ ist größer als 10 MB",
+      "tooMany": "Zu viele Dateien (max. {max}).",
+      "isRequired": "{label} ist erforderlich",
+      "errors": {
+        "name": "Bitte geben Sie Ihren vollständigen Namen ein",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "phoneCode": "Landesvorwahl ist erforderlich",
+        "phoneRequired": "Telefonnummer ist erforderlich",
+        "phoneInvalid": "Bitte geben Sie eine gültige Telefonnummer ein (nur Ziffern, Leerzeichen, Bindestriche und Klammern)",
+        "url": "Bitte geben Sie eine gültige URL ein (inkl. https://)",
+        "street": "Straße ist erforderlich",
+        "city": "Ort ist erforderlich",
+        "postal": "Postleitzahl ist erforderlich",
+        "country": "Land ist erforderlich",
+        "cv": "Lebenslauf ist erforderlich",
+        "consentContact": "Bitte stimmen Sie der Kontaktaufnahme zu.",
+        "consentData": "Bitte stimmen Sie der Datenverarbeitung zu.",
+        "signature": "Bitte geben Sie Ihren vollständigen Namen ein"
+      },
+      "rejectType": "„{name}“: Dateityp nicht erlaubt",
+      "rejectSize": "„{name}“: überschreitet {size}",
+      "phone": "Telefon",
+      "addressTitle": "Adresse",
+      "coverLetter": "Anschreiben (optional)"
     }
   },
   "translatorBn": {
