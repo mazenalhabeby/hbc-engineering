@@ -114,12 +114,8 @@ const documentsSchema = z.object({
 });
 
 const consentSchema = z.object({
-  consentContact: z.literal(true, {
-    errorMap: () => ({ message: "Please agree to be contacted." }),
-  }),
-  consentData: z.literal(true, {
-    errorMap: () => ({ message: "Please agree to data processing." }),
-  }),
+  consentContact: z.literal(true, { message: "Please agree to be contacted." }),
+  consentData: z.literal(true, { message: "Please agree to data processing." }),
   signature: z.string().min(2, "Please type your full name"),
 });
 
@@ -128,7 +124,8 @@ const formSchema = personalSchema
   .and(skillsSchema)
   .and(documentsSchema)
   .and(consentSchema);
-export type ApplyFormData = z.infer<typeof formSchema>;
+export type ApplyFormData = z.output<typeof formSchema>;
+type ApplyFormInput = z.input<typeof formSchema>;
 
 /* ------------------------------ STEP → FIELD MAP ------------------------------ */
 const FIELDS_BY_STEP: Record<number, (keyof ApplyFormData | string)[]> = {
@@ -161,7 +158,7 @@ export default function ApplyPage() {
     : params.locale;
   const router = useRouter();
 
-  const methods = useForm<ApplyFormData>({
+  const methods = useForm<ApplyFormInput, unknown, ApplyFormData>({
     resolver: zodResolver(formSchema),
     mode: "onBlur",
     defaultValues: {

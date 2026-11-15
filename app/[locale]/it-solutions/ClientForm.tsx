@@ -78,7 +78,8 @@ const projectSchema = z.object({
     .refine((v) => v === true, { message: "You must agree to continue" }),
 });
 
-export type ProjectRequestForm = z.infer<typeof projectSchema>;
+export type ProjectRequestForm = z.output<typeof projectSchema>;
+type ProjectRequestInput = z.input<typeof projectSchema>;
 
 // ---------------- Steps (keys only; labels via t) ----------------
 const steps = [
@@ -346,8 +347,8 @@ export default function ClientForm() {
   const [current, setCurrent] = useState(0);
   const [canNext, setCanNext] = useState(false);
 
-  const methods: UseFormReturn<ProjectRequestForm> =
-    useForm<ProjectRequestForm>({
+  const methods: UseFormReturn<ProjectRequestInput, unknown, ProjectRequestForm> =
+    useForm<ProjectRequestInput, unknown, ProjectRequestForm>({
       resolver: zodResolver(projectSchema),
       mode: "onBlur",
       reValidateMode: "onBlur",
@@ -728,7 +729,7 @@ export default function ClientForm() {
                         <Label>{t("fields.integrations.label")}</Label>
                         <ChipSelector
                           options={integrationsLabels}
-                          value={watch("integrations")}
+                          value={watch("integrations") ?? []}
                           onChange={(v) => setValue("integrations", v)}
                         />
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -746,7 +747,7 @@ export default function ClientForm() {
                         <Label>{t("fields.compliance.label")}</Label>
                         <ChipSelector
                           options={complianceLabels}
-                          value={watch("compliance")}
+                          value={watch("compliance") ?? []}
                           onChange={(v) => setValue("compliance", v)}
                         />
                       </div>
@@ -756,7 +757,7 @@ export default function ClientForm() {
                   {/* STEP 6 */}
                   {current === 5 && (
                     <MotionStep stepKey="review">
-                      <Summary data={getValues()} />
+                      <Summary data={getValues() as ProjectRequestForm} />
                       <div className="flex items-center gap-2 pt-3">
                         <Checkbox
                           id="consent"
