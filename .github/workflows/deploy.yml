@@ -4,7 +4,12 @@ on:
     branches: [ main ]
 
 jobs:
+  # Deploy only if lint, type check, tests, build, smoke test and the Docker build all pass
+  verify:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

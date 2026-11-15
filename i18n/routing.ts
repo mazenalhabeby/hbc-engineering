@@ -1,5 +1,6 @@
 // i18n/routing.ts
-import {createNavigation} from 'next-intl/navigation';
+// Pure routing config: safe to import from browser, server and tests.
+// Navigation helpers (Link, useRouter, ...) live in ./navigation.ts
 
 export const locales = ['en', 'de', 'fr', 'it', 'da', 'no', 'nl'] as const;
 
@@ -23,7 +24,3 @@ export const routing = {
   // localeDetection: true,         // optional
   // alternateLinks: true           // optional
 } as const;
-
-// Create typed navigation helpers
-export const {Link, redirect, usePathname, useRouter, getPathname} =
-  createNavigation(routing);
