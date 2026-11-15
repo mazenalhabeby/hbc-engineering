@@ -1,4 +1,5 @@
 import { use } from "react";
+import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import React from "react";
 import Section from "@/components/Section";
@@ -10,6 +11,8 @@ import InfoGrid from "@/components/InfoGrid";
 import ButtonsRow from "@/components/ButtonsRow";
 import { siteConfig } from "@/config/site";
 import { useTranslations } from "next-intl";
+
+export const generateMetadata = routeMetadata("contact", "/contact");
 
 export default function Contact({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);

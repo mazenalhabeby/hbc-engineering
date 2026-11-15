@@ -8,7 +8,9 @@ import CinematicFooter from "@/components/Footer";
 import { notFound } from "next/navigation";
 import LenisProvider from "@/providers/LenisProvider";
 import { routing } from "@/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SITE_NAME, SITE_URL, toLocale } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
 import HBCGrandLoaderFull from "@/components/HBCGrandLoaderFull";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -30,62 +32,43 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-const description =
-  "HBC Engineering delivers industrial maintenance, fire protection, smart building systems, and modern IT—software, cloud/DevOps & AI—engineered for uptime and safety.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
-  title: {
-    default: "HBC Engineering",
-    template: "%s | HBC Engineering",
-  },
-  description,
-  keywords: [
-    "industrial maintenance",
-    "fire protection",
-    "smart building",
-    "IT solutions",
-    "cloud infrastructure",
-    "DevOps",
-    "AI automation",
-  ],
-  authors: [{ name: "HBC Engineering" }],
-  creator: "HBC Engineering",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "HBC Engineering",
-    title: "HBC Engineering",
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const description = t("site.description");
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
     description,
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "HBC Engineering - Industrial Maintenance & Smart Solutions",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "HBC Engineering",
-    description,
-    images: ["/images/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    applicationName: SITE_NAME,
+    authors: [{ name: SITE_NAME }],
+    creator: SITE_NAME,
+    manifest: "/site.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
     },
-  },
-};
+  };
+}
+
+// Structured data: tells search engines who the organization is
+const organizationJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/web-app-manifest-512x512.png`,
+  email: siteConfig.officeEmail,
+  sameAs: siteConfig.socials?.linkedin ? [siteConfig.socials.linkedin] : [],
+}).replace(/</g, "\\u003c");
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -114,6 +97,7 @@ export default async function RootLayout({ children, params }: Props) {
         className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${manrope.variable} antialiased`}
         suppressHydrationWarning
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationJsonLd }} />
         <NextIntlClientProvider>
           <HBCGrandLoaderFull
             minShowMs={500}

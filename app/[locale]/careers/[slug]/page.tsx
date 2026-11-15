@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { social, toLocale } from "@/lib/seo";
 import { jobs } from "../jobsData";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -12,9 +13,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const job = jobs.find((j) => j.slug === slug);
-  return job ? { title: job.title, description: job.summary } : {};
+  return job
+    ? {
+        title: job.title,
+        description: job.summary,
+        ...social(toLocale(locale), `/careers/${slug}`, `${job.title} | HBC Engineering`, job.summary),
+      }
+    : {};
 }
 
 export default async function JobPage({ params }: Props) {

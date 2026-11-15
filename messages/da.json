@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Forbereder din oplevelse…"
   },
-  "fireProtectionBadge": {
-    "visit": "Besøg"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering leverer industriel vedligeholdelse, brandbeskyttelse, intelligente bygningssystemer og moderne IT – software, cloud/DevOps og AI – udviklet til driftssikkerhed og sikkerhed."
+    },
+    "pages": {
+      "company": {
+        "title": "Om os",
+        "description": "Lær HBC Engineering at kende: vores værdier, vores team og den ingeniørfaglige ekspertise bag industriel vedligeholdelse, brandbeskyttelse, intelligente bygninger og IT."
+      },
+      "industrial": {
+        "title": "Industriel vedligeholdelse",
+        "description": "Mekanisk, hydraulisk, elektrisk og automatiseringsvedligeholdelse til tunge industrimaskiner – samt svejsning, sikkerhedssystemer og anlægsopgraderinger."
+      },
+      "fire": {
+        "title": "Brandbeskyttelse",
+        "description": "Brandbeskyttelsessystemer, tekstil- og køretøjsbrandbeskyttelse samt inspektion og vedligeholdelse til beskyttelse af mennesker, bygninger og værdier."
+      },
+      "smart": {
+        "title": "Intelligente bygninger",
+        "description": "Bygningsautomation, energistyring, adgangskontrol og sikkerhedsintegration til komfortable, effektive og sikre bygninger."
+      },
+      "it": {
+        "title": "IT-løsninger",
+        "description": "Skræddersyet softwareudvikling, cloud og DevOps, AI-automatisering, web3 og security engineering til krævende projekter."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "description": "Kontakt HBC Engineering om projekter inden for industriel vedligeholdelse, brandbeskyttelse, intelligente bygninger eller IT. Vi svarer inden for 24 arbejdstimer."
+      },
+      "careers": {
+        "title": "Karriere",
+        "description": "Bliv en del af HBC Engineering: ledige stillinger inden for industriel vedligeholdelse og teknik. Søg online."
+      },
+      "corporate": {
+        "title": "Planlæg et møde",
+        "description": "Book et møde med HBC Engineerings virksomhedsteam for at drøfte dit projekt, et partnerskab eller dit servicebehov."
+      },
+      "legal": {
+        "title": "Juridisk meddelelse",
+        "description": "Juridisk meddelelse og virksomhedsoplysninger for HBC Engineering."
+      },
+      "privacy": {
+        "title": "Privatlivspolitik",
+        "description": "Sådan indsamler, bruger og beskytter HBC Engineering dine personoplysninger."
+      }
+    }
   }
 }

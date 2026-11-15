@@ -1,6 +1,7 @@
 import { use } from "react";
 import { setRequestLocale } from "next-intl/server";
 import dynamic from "next/dynamic";
+import { homeMetadata } from "@/lib/seo";
 import Hero from "./section/Hero";
 import ServicesSection from "./section/CoreServices";
 
@@ -16,6 +17,8 @@ const SolutionsShowcaseAnimated = dynamic(
     loading: () => <div className="min-h-[800px]" />,
   }
 );
+
+export const generateMetadata = homeMetadata;
 
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);

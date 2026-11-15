@@ -1,4 +1,5 @@
 import { use } from "react";
+import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import * as motion from "framer-motion/client";
@@ -50,6 +51,8 @@ const paths = {
 /* --------------------------------------------------------------- */
 /* Page                                                            */
 /* --------------------------------------------------------------- */
+export const generateMetadata = routeMetadata("smart", "/intelligent-building");
+
 export default function IntelligentBuildingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale); // lets this page be pre-rendered per locale

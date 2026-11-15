@@ -3,7 +3,7 @@
     "title": "Hello, world!"
   },
   "nav": {
-    "changeLanguage": "Change language"
+    "changeLanguage": "Sprache ändern"
   },
   "navbar": {
     "company": "Unternehmen",
@@ -193,7 +193,7 @@
           "desc": "Bereitschaftsteams aus Ingenieuren und Technikern mit Teilen, Werkzeugen und Checklisten."
         },
         {
-          "title": "Retrofits & Upgrades",
+          "title": "Nachrüstungen & Upgrades",
           "desc": "Alte Anlagen auf neues Niveau bringen – mechanisch, elektrisch, Steuerung."
         },
         {
@@ -248,7 +248,7 @@
         ]
       },
       "servers": {
-        "title": "Server & Storage",
+        "title": "Server & Speicher",
         "brief": "Gehärtete, skalierbare Infrastruktur für Sicherheits- und Industriedaten – ausgelegt für schreibintensive Workloads.",
         "bullets": [
           "RAID-Strategien",
@@ -1024,7 +1024,7 @@
         "Industrielle Instandhaltung",
         "Brand- / Sicherheitssysteme",
         "Smart Home / Gebäude",
-        "Green Products",
+        "Grüne Produkte",
         "Sonstiges"
       ],
       "size": "Unternehmensgröße",
@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Bereiten Sie Ihr Erlebnis vor…"
   },
-  "fireProtectionBadge": {
-    "visit": "Besuchen"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering liefert industrielle Instandhaltung, Brandschutz, Smart-Building-Systeme und moderne IT – Software, Cloud/DevOps und KI – entwickelt für Verfügbarkeit und Sicherheit."
+    },
+    "pages": {
+      "company": {
+        "title": "Über uns",
+        "description": "Erfahren Sie mehr über HBC Engineering: unsere Werte, unser Team und das Ingenieurwissen hinter industrieller Instandhaltung, Brandschutz, Smart Buildings und IT."
+      },
+      "industrial": {
+        "title": "Industrielle Instandhaltung",
+        "description": "Mechanische, hydraulische, elektrische und Automatisierungs-Instandhaltung für schwere Industrieanlagen – dazu Schweißen, Sicherheitssysteme und Anlagenmodernisierung."
+      },
+      "fire": {
+        "title": "Brandschutz",
+        "description": "Brandschutzsysteme, textiler und fahrzeugbezogener Brandschutz sowie Prüfung und Wartung – für den Schutz von Menschen, Gebäuden und Werten."
+      },
+      "smart": {
+        "title": "Intelligente Gebäude",
+        "description": "Gebäudeautomation, Energiemanagement, Zutrittskontrolle und Sicherheitsintegration für komfortable, effiziente und sichere Gebäude."
+      },
+      "it": {
+        "title": "IT-Lösungen",
+        "description": "Individuelle Softwareentwicklung, Cloud und DevOps, KI-Automatisierung, Web3 und Security Engineering für anspruchsvolle Projekte."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "description": "Kontaktieren Sie HBC Engineering für Projekte in industrieller Instandhaltung, Brandschutz, Smart Building oder IT. Wir antworten innerhalb von 24 Geschäftsstunden."
+      },
+      "careers": {
+        "title": "Karriere",
+        "description": "Werden Sie Teil von HBC Engineering: offene Stellen in Instandhaltung und Technik. Jetzt online bewerben."
+      },
+      "corporate": {
+        "title": "Termin vereinbaren",
+        "description": "Vereinbaren Sie einen Termin mit dem Unternehmensteam von HBC Engineering, um Ihr Projekt, eine Partnerschaft oder Ihren Servicebedarf zu besprechen."
+      },
+      "legal": {
+        "title": "Impressum",
+        "description": "Impressum und Unternehmensangaben von HBC Engineering."
+      },
+      "privacy": {
+        "title": "Datenschutzerklärung",
+        "description": "Wie HBC Engineering Ihre personenbezogenen Daten erhebt, verwendet und schützt."
+      }
+    }
   }
 }

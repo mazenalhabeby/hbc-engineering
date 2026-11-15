@@ -1,10 +1,13 @@
 // app/careers/page.tsx
 import { use } from "react";
+import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { jobs } from "./jobsData";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import CareersHero from "@/components/CareersHero";
+
+export const generateMetadata = routeMetadata("careers", "/careers");
 
 export default function Careers({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);

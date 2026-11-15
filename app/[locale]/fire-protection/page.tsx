@@ -1,4 +1,5 @@
 import { use } from "react";
+import { routeMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import * as motion from "framer-motion/client";
@@ -41,6 +42,8 @@ const ASSETS = {
 /* ---------------------------------------------------------------- */
 /* Page                                                             */
 /* ---------------------------------------------------------------- */
+export const generateMetadata = routeMetadata("fire", "/fire-protection");
+
 export default function FireProtectionPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale); // lets this page be pre-rendered per locale

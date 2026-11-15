@@ -1,11 +1,7 @@
 // app/privacy-policy/page.tsx
-import type { Metadata } from "next";
+import { routeMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy & Policy | HBC Engineering",
-  description:
-    "Official Privacy & Policy of HBC Engineering – Learn how we collect, use, and protect your personal information in compliance with GDPR and CCPA.",
-};
+export const generateMetadata = routeMetadata("privacy", "/privacy-policy");
 
 const LAST_UPDATED = "November 6, 2025";
 

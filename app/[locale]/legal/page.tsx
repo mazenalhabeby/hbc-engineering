@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
+import { routeMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Legal Notice / Impressum | HBC Engineering",
-  description:
-    "Legal notice and Impressum of HBC GmbH – Company registration, managing director, and contact information as required by Austrian law.",
-};
+export const generateMetadata = routeMetadata("legal", "/legal");
 
 export default function LegalPage() {
   return (

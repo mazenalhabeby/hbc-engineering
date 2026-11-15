@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Preparazione dell'esperienza in corso…"
   },
-  "fireProtectionBadge": {
-    "visit": "Visita"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering offre manutenzione industriale, protezione antincendio, sistemi per edifici intelligenti e IT moderna – software, cloud/DevOps e IA – progettati per continuità e sicurezza."
+    },
+    "pages": {
+      "company": {
+        "title": "Chi siamo",
+        "description": "Scopri HBC Engineering: i nostri valori, il nostro team e le competenze ingegneristiche dietro manutenzione industriale, protezione antincendio, edifici intelligenti e IT."
+      },
+      "industrial": {
+        "title": "Manutenzione industriale",
+        "description": "Manutenzione meccanica, idraulica, elettrica e di automazione per macchinari industriali pesanti – più saldatura, sistemi di sicurezza e ammodernamento degli impianti."
+      },
+      "fire": {
+        "title": "Protezione antincendio",
+        "description": "Sistemi antincendio, protezione antincendio per tessili e veicoli, ispezione e manutenzione per la sicurezza di persone, edifici e beni."
+      },
+      "smart": {
+        "title": "Edificio intelligente",
+        "description": "Automazione degli edifici, gestione dell'energia, controllo accessi e integrazione della sicurezza per edifici confortevoli, efficienti e sicuri."
+      },
+      "it": {
+        "title": "Soluzioni IT",
+        "description": "Sviluppo software su misura, cloud e DevOps, automazione con IA, web3 e security engineering per progetti complessi."
+      },
+      "contact": {
+        "title": "Contatti",
+        "description": "Contatta HBC Engineering per progetti di manutenzione industriale, protezione antincendio, edifici intelligenti o IT. Rispondiamo entro 24 ore lavorative."
+      },
+      "careers": {
+        "title": "Carriere",
+        "description": "Unisciti a HBC Engineering: posizioni aperte in manutenzione industriale e ingegneria. Candidati online."
+      },
+      "corporate": {
+        "title": "Pianifica un incontro",
+        "description": "Pianifica un incontro con il team corporate di HBC Engineering per discutere il tuo progetto, una partnership o le tue esigenze di servizio."
+      },
+      "legal": {
+        "title": "Note legali",
+        "description": "Note legali e informazioni aziendali di HBC Engineering."
+      },
+      "privacy": {
+        "title": "Informativa sulla privacy",
+        "description": "Come HBC Engineering raccoglie, utilizza e protegge i tuoi dati personali."
+      }
+    }
   }
 }

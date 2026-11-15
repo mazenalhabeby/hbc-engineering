@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Préparation de votre expérience…"
   },
-  "fireProtectionBadge": {
-    "visit": "Visiter"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering propose la maintenance industrielle, la protection incendie, les systèmes de bâtiment intelligent et l'informatique moderne – logiciel, cloud/DevOps et IA – conçus pour la disponibilité et la sécurité."
+    },
+    "pages": {
+      "company": {
+        "title": "À propos",
+        "description": "Découvrez HBC Engineering : nos valeurs, nos équipes et l'expertise d'ingénierie derrière la maintenance industrielle, la protection incendie, les bâtiments intelligents et l'informatique."
+      },
+      "industrial": {
+        "title": "Maintenance industrielle",
+        "description": "Maintenance mécanique, hydraulique, électrique et d'automatisation pour machines industrielles lourdes – ainsi que soudage, systèmes de sécurité et modernisation d'installations."
+      },
+      "fire": {
+        "title": "Protection incendie",
+        "description": "Systèmes de protection incendie, protection textile et véhicules, inspection et maintenance pour la sécurité des personnes, des bâtiments et des biens."
+      },
+      "smart": {
+        "title": "Bâtiment intelligent",
+        "description": "Automatisation du bâtiment, gestion de l'énergie, contrôle d'accès et intégration de la sécurité pour des bâtiments confortables, efficaces et sûrs."
+      },
+      "it": {
+        "title": "Solutions informatiques",
+        "description": "Développement logiciel sur mesure, cloud et DevOps, automatisation par IA, web3 et ingénierie de la sécurité pour les projets exigeants."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Contactez HBC Engineering pour vos projets de maintenance industrielle, de protection incendie, de bâtiment intelligent ou d'informatique. Réponse sous 24 heures ouvrées."
+      },
+      "careers": {
+        "title": "Carrières",
+        "description": "Rejoignez HBC Engineering : postes ouverts en maintenance industrielle et ingénierie. Postulez en ligne."
+      },
+      "corporate": {
+        "title": "Planifier une réunion",
+        "description": "Planifiez une réunion avec l'équipe entreprise de HBC Engineering pour discuter de votre projet, d'un partenariat ou de vos besoins de service."
+      },
+      "legal": {
+        "title": "Mentions légales",
+        "description": "Mentions légales et informations sur l'entreprise HBC Engineering."
+      },
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "description": "Comment HBC Engineering collecte, utilise et protège vos données personnelles."
+      }
+    }
   }
 }

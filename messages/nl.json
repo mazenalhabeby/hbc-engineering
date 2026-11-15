@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Je ervaring wordt voorbereid…"
   },
-  "fireProtectionBadge": {
-    "visit": "Bezoek"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering levert industrieel onderhoud, brandbeveiliging, slimme gebouwsystemen en moderne IT – software, cloud/DevOps en AI – ontworpen voor beschikbaarheid en veiligheid."
+    },
+    "pages": {
+      "company": {
+        "title": "Over ons",
+        "description": "Maak kennis met HBC Engineering: onze waarden, ons team en de engineeringexpertise achter industrieel onderhoud, brandbeveiliging, slimme gebouwen en IT."
+      },
+      "industrial": {
+        "title": "Industrieel onderhoud",
+        "description": "Mechanisch, hydraulisch, elektrisch en automatiseringsonderhoud voor zware industriële machines – plus lassen, beveiligingssystemen en installatie-upgrades."
+      },
+      "fire": {
+        "title": "Brandbeveiliging",
+        "description": "Brandbeveiligingssystemen, textiel- en voertuigbrandbeveiliging, inspectie en onderhoud ter bescherming van mensen, gebouwen en bezittingen."
+      },
+      "smart": {
+        "title": "Slimme gebouwen",
+        "description": "Gebouwautomatisering, energiebeheer, toegangscontrole en beveiligingsintegratie voor comfortabele, efficiënte en veilige gebouwen."
+      },
+      "it": {
+        "title": "IT-oplossingen",
+        "description": "Softwareontwikkeling op maat, cloud en DevOps, AI-automatisering, web3 en security engineering voor veeleisende projecten."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Neem contact op met HBC Engineering voor projecten in industrieel onderhoud, brandbeveiliging, slimme gebouwen of IT. We reageren binnen 24 werkuren."
+      },
+      "careers": {
+        "title": "Carrières",
+        "description": "Word onderdeel van HBC Engineering: openstaande functies in industrieel onderhoud en techniek. Solliciteer online."
+      },
+      "corporate": {
+        "title": "Plan een afspraak",
+        "description": "Plan een afspraak met het corporate team van HBC Engineering om uw project, een samenwerking of uw servicebehoefte te bespreken."
+      },
+      "legal": {
+        "title": "Juridische kennisgeving",
+        "description": "Juridische kennisgeving en bedrijfsgegevens van HBC Engineering."
+      },
+      "privacy": {
+        "title": "Privacybeleid",
+        "description": "Hoe HBC Engineering uw persoonsgegevens verzamelt, gebruikt en beschermt."
+      }
+    }
   }
 }

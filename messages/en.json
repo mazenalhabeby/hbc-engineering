@@ -1184,7 +1184,51 @@
   "preload": {
     "subtitle": "Preparing your experience…"
   },
-  "fireProtectionBadge": {
-    "visit": "Visit"
+  "meta": {
+    "site": {
+      "description": "HBC Engineering delivers industrial maintenance, fire protection, smart building systems, and modern IT—software, cloud/DevOps & AI—engineered for uptime and safety."
+    },
+    "pages": {
+      "company": {
+        "title": "About Us",
+        "description": "Learn about HBC Engineering: our values, our people and the engineering expertise behind industrial maintenance, fire protection, smart buildings and IT."
+      },
+      "industrial": {
+        "title": "Industrial Maintenance",
+        "description": "Mechanical, hydraulic, electrical and automation maintenance for heavy-duty industrial machinery—plus welding, security systems and plant upgrades."
+      },
+      "fire": {
+        "title": "Fire Protection",
+        "description": "Fire protection systems, textile and vehicle fire protection, inspection and maintenance to keep people, buildings and assets safe."
+      },
+      "smart": {
+        "title": "Intelligent Building",
+        "description": "Building automation, energy management, access control and security integration for comfortable, efficient and safe buildings."
+      },
+      "it": {
+        "title": "IT Solutions",
+        "description": "Custom software development, cloud and DevOps, AI automation, web3 and security engineering for demanding projects."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Get in touch with HBC Engineering for industrial maintenance, fire protection, smart building or IT projects. We reply within 24 business hours."
+      },
+      "careers": {
+        "title": "Careers",
+        "description": "Join HBC Engineering: open positions in industrial maintenance and engineering. Apply online."
+      },
+      "corporate": {
+        "title": "Schedule a Meeting",
+        "description": "Book a meeting with the HBC Engineering corporate team to discuss your project, a partnership or your service needs."
+      },
+      "legal": {
+        "title": "Legal Notice",
+        "description": "Legal notice and company information of HBC Engineering."
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "description": "How HBC Engineering collects, uses and protects your personal data."
+      }
+    }
   }
 }
