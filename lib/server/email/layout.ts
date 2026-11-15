@@ -2,7 +2,7 @@ import { esc } from "@/lib/sanitize";
 
 export const COMPANY = "HBC Group";
 /** Used in the footer tagline ("Engineering Excellence Since {year}"): change it here. */
-export const FOUNDED_YEAR = 1994;
+export const FOUNDED_YEAR = 2016;
 
 export const strong = (s: string) => `<strong>${esc(s)}</strong>`;
 

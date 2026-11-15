@@ -58,7 +58,7 @@ export const jobs: Job[] = [
       "Training and development",
       "Supportive team with growth path",
     ],
-    applyEmail: "info@hbc-group.eu",
+    applyEmail: "careers@hbc-engineering.com",
     tags: ["Electrical", "Field Service", "PLC", "Safety"],
   },
   {
@@ -103,7 +103,7 @@ export const jobs: Job[] = [
       "Training and development",
       "Supportive team with growth path",
     ],
-    applyEmail: "info@hbc-group.eu",
+    applyEmail: "careers@hbc-engineering.com",
     tags: ["Mechanical", "Hydraulics", "Pneumatics", "Field Service"],
   },
   {
@@ -148,7 +148,7 @@ export const jobs: Job[] = [
       "Training & professional development",
       "Supportive team with growth path",
     ],
-    applyEmail: "info@hbc-group.eu",
+    applyEmail: "careers@hbc-engineering.com",
     tags: ["PLC", "Commissioning", "HMI/SCADA", "Automation"],
   },
 ];

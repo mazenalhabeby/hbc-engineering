@@ -53,7 +53,7 @@ describe("message files", () => {
   it.each(locales)("%s: every message formats without throwing", (l) => {
     const messages = load(l);
     const t = createTranslatorLoose({ locale: l, messages, namespace: "email" });
-    const vals = { name: "N", email: "e@x.de", phone: "1", callSuffix: "", year: "1994", position: "P" };
+    const vals = { name: "N", email: "e@x.de", phone: "1", callSuffix: "", year: "2016", position: "P" };
     for (const k of Object.keys(flatten(messages.email))) expect(() => t(k, vals), `${l}:email.${k}`).not.toThrow();
   });
 

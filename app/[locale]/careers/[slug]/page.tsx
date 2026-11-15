@@ -63,7 +63,7 @@ export default async function JobPage({ params }: Props) {
   if (!job) notFound(); // real 404 instead of a 200 page saying "not found"
   const t = (await getTranslations({ locale, namespace: "careers" })) as unknown as Translator;
   const j = localizedJob(job, t);
-  const applyEmail = job.applyEmail ?? "info@hbc-group.eu";
+  const applyEmail = job.applyEmail ?? "careers@hbc-engineering.com";
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">

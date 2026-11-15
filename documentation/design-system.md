@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Company Name | HBC Engineering |
-| Tagline | Engineering Excellence Since 1994 |
+| Tagline | Engineering Excellence Since 2016 |
 | Logo (SVG) | `/public/hbc-logo.svg` |
 | Logo (3D) | `/public/hbc-logo.glb` (GLB format, rendered with Three.js) |
 | Domain | hbc-engineering.com |
