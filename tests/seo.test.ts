@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PUBLIC_PATHS, SITE_URL, absoluteUrl, alternates, localePath, toLocale } from "@/lib/seo";
+import { ENGLISH_ONLY_PATHS, PUBLIC_PATHS, SITE_URL, absoluteUrl, alternates, localePath, toLocale } from "@/lib/seo";
 import { locales } from "@/i18n/routing";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
@@ -38,11 +38,14 @@ describe("toLocale", () => {
 
 describe("sitemap", () => {
   const entries = sitemap();
-  it("lists every public page and job in every locale", () => {
-    expect(entries).toHaveLength((PUBLIC_PATHS.length + jobs.length) * locales.length);
+  const english = new Set<string>(ENGLISH_ONLY_PATHS.map((p) => SITE_URL + p));
+  it("lists the English-only pages once, and every other page and job in every locale", () => {
+    expect(entries).toHaveLength(ENGLISH_ONLY_PATHS.length + (PUBLIC_PATHS.length + jobs.length) * locales.length);
+    expect(entries.filter((e) => english.has(e.url))).toHaveLength(ENGLISH_ONLY_PATHS.length);
   });
-  it("gives every entry the full set of language alternates", () => {
-    for (const e of entries) expect(Object.keys(e.alternates?.languages ?? {})).toHaveLength(locales.length);
+  it("gives every translated entry the full set of language alternates", () => {
+    for (const e of entries.filter((e) => !english.has(e.url)))
+      expect(Object.keys(e.alternates?.languages ?? {})).toHaveLength(locales.length);
   });
   it("has unique URLs and never lists the apply or thank-you pages", () => {
     const urls = entries.map((e) => e.url);

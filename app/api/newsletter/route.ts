@@ -5,13 +5,13 @@ import { newsletterEmails } from "@/lib/server/email/newsletter";
 import { honeypotResponse, parseInput, serverError } from "@/lib/server/forms";
 import { fromContact, getTransporter, recipients } from "@/lib/server/mail";
 import { emailI18n } from "@/lib/server/i18n";
-import { guard, tooLarge } from "@/lib/server/security";
+import { checkRequest, guard } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
 export async function POST(request: NextRequest) {
   try {
-    const big = tooLarge(request, 20_000);
-    if (big) return big;
+    const checked = checkRequest(request, 20_000, ["form"]);
+    if ("response" in checked) return checked.response;
 
     const input = formDataToObject(await request.formData());
     if (input.website) return honeypotResponse();

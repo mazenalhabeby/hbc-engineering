@@ -5,13 +5,13 @@ import { corporateEmails } from "@/lib/server/email/corporate";
 import { parseInput, serverError } from "@/lib/server/forms";
 import { fromContact, getTransporter, recipients } from "@/lib/server/mail";
 import { emailI18n } from "@/lib/server/i18n";
-import { guard, tooLarge } from "@/lib/server/security";
+import { checkRequest, guard } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
 export async function POST(request: NextRequest) {
   try {
-    const big = tooLarge(request, 100_000);
-    if (big) return big;
+    const checked = checkRequest(request, 100_000, ["json"]);
+    if ("response" in checked) return checked.response;
 
     let input: Record<string, unknown>;
     try {

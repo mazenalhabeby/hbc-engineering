@@ -11,7 +11,9 @@ import path from "node:path";
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const SINK = process.env.SINK_DIR;
 const LOCALES = ["", "/de", "/fr", "/it", "/da", "/no", "/nl"];
-const PAGES = ["", "/company", "/industrial", "/fire-protection", "/intelligent-building", "/it-solutions", "/contact", "/corporate", "/careers", "/careers/industrial-electrician", "/careers/industrial-electrician/apply", "/legal", "/privacy-policy"];
+// "", "/privacy" and "/terms" are the 2026 site: English on every locale prefix, canonical = English URL.
+const EN_ONLY = new Set(["", "/privacy", "/terms"]);
+const PAGES = ["", "/privacy", "/terms", "/company", "/industrial", "/fire-protection", "/intelligent-building", "/it-solutions", "/contact", "/corporate", "/careers", "/careers/industrial-electrician", "/careers/industrial-electrician/apply", "/legal", "/privacy-policy"];
 
 let failures = 0;
 let checks = 0;
@@ -55,12 +57,13 @@ for (const l of LOCALES) {
     ok(res.status === 200, `${url} → 200`, `got ${res.status}`);
     if (res.status !== 200) continue;
     const html = await res.text();
-    const lang = l.slice(1) || "en";
+    const lang = EN_ONLY.has(p) ? "en" : l.slice(1) || "en";
     ok(html.includes(`<html lang="${lang}"`), `${url} has lang="${lang}"`);
     ok(/<title>[^<]{3,}<\/title>/.test(html), `${url} has a title`);
     if (!p.endsWith("/apply")) {
       ok(html.includes('rel="canonical"'), `${url} has a canonical link`);
-      ok(html.includes('hrefLang="x-default"'), `${url} has hreflang alternates`);
+      if (EN_ONLY.has(p)) ok(new RegExp(`rel="canonical" href="https?://[^/"]+${p || "/?"}"`).test(html), `${url} canonical → English page`);
+      else ok(html.includes('hrefLang="x-default"'), `${url} has hreflang alternates`);
       ok(html.includes('property="og:image"'), `${url} has og:image`);
     } else ok(/<meta name="robots" content="noindex/.test(html), `${url} is noindex`);
   }
@@ -76,6 +79,7 @@ ok((await (await get("/robots.txt")).text()).includes("Sitemap:"), "robots.txt p
 const og = await get("/og.png");
 ok(og.status === 200 && og.headers.get("content-type") === "image/png", "/og.png is a PNG");
 const h = (await get("/")).headers;
+ok((h.get("content-security-policy") ?? "").includes("frame-ancestors"), "header content-security-policy");
 for (const k of ["x-content-type-options", "x-frame-options", "referrer-policy", "strict-transport-security", "permissions-policy"]) ok(h.get(k), `header ${k}`);
 ok((await get("/_next/image?url=%2Fimages%2Fteam.jpeg&w=640&q=75")).status === 200, "image optimizer works");
 

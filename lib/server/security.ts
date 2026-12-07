@@ -2,10 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 
 export { esc, clean, isEmail, safeUrl } from "@/lib/sanitize";
 
-/** Client IP as seen by the reverse proxy. */
+/**
+ * Client IP for rate limiting. Production runs behind Cloudflare -> nginx -> app:
+ * - `cf-connecting-ip` is set by Cloudflare to the visitor's address (a visitor's own value is overwritten);
+ * - `x-real-ip` is nginx's $remote_addr (the peer that connected to nginx);
+ * - in `x-forwarded-for` only the right-most entry is added by our own proxy; entries to its left come
+ *   from the client and can be forged, so the left-most entry is never used.
+ * Residual risk: if the origin is reachable without Cloudflare, `cf-connecting-ip` can be forged too.
+ * Restricting nginx to Cloudflare's IP ranges (or using its real_ip module) closes that.
+ */
 export function clientIp(request: NextRequest): string {
-  const fwd = request.headers.get("x-forwarded-for");
-  return (fwd?.split(",")[0] || request.headers.get("x-real-ip") || "unknown").trim();
+  const h = request.headers;
+  const fwd = h.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean);
+  return (h.get("cf-connecting-ip") || h.get("x-real-ip") || fwd?.at(-1) || "unknown").trim();
 }
 
 // ---- In-memory sliding-window rate limiter (single-instance deployment). ----
@@ -43,10 +52,58 @@ export function guard(
   return null;
 }
 
-/** Reject oversized request bodies early (based on Content-Length). */
+/**
+ * Reject oversized request bodies before reading them. A body without Content-Length
+ * (chunked upload) is refused too, since its size can't be checked up front; browsers
+ * always send the header for fetch() and form posts.
+ */
 export function tooLarge(request: NextRequest, maxBytes: number): NextResponse | null {
-  const len = Number(request.headers.get("content-length") ?? 0);
-  return len > maxBytes
+  const raw = request.headers.get("content-length");
+  if (raw === null) return NextResponse.json({ error: "Content-Length required" }, { status: 411 });
+  const len = Number(raw);
+  return !Number.isFinite(len) || len > maxBytes
     ? NextResponse.json({ error: "Payload too large" }, { status: 413 })
     : null;
+}
+
+/**
+ * Block cross-site form posts: when a browser sends an Origin header it must be this site.
+ * Requests without Origin (server-to-server, old clients) are allowed; the rate limits still apply.
+ */
+export function crossOrigin(request: NextRequest): NextResponse | null {
+  const origin = request.headers.get("origin");
+  if (!origin) return null;
+  let host: string;
+  try {
+    host = new URL(origin).host;
+  } catch {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  const allowed = new Set([request.headers.get("host"), request.headers.get("x-forwarded-host"), request.nextUrl.host]);
+  return allowed.has(host) ? null : NextResponse.json({ error: "Forbidden" }, { status: 403 });
+}
+
+export type BodyKind = "form" | "json";
+const KIND_TYPES: Record<BodyKind, string[]> = {
+  form: ["multipart/form-data", "application/x-www-form-urlencoded"],
+  json: ["application/json"],
+};
+
+/** Which accepted body kind the request declares, or null (so text/plain "simple requests" are refused). */
+export function bodyKind(request: NextRequest, accepted: BodyKind[]): BodyKind | null {
+  const type = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  return accepted.find((k) => KIND_TYPES[k].includes(type)) ?? null;
+}
+
+/** Common checks for every form endpoint: same origin, size, content type. */
+export function checkRequest(
+  request: NextRequest,
+  maxBytes: number,
+  accepted: BodyKind[] = ["form"]
+): { response: NextResponse } | { kind: BodyKind } {
+  const blocked = crossOrigin(request) ?? tooLarge(request, maxBytes);
+  if (blocked) return { response: blocked };
+  const kind = bodyKind(request, accepted);
+  if (!kind) return { response: NextResponse.json({ error: "Unsupported content type" }, { status: 415 }) };
+  return { kind };
 }

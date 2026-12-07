@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { allow, clientIp, guard, tooLarge } from "@/lib/server/security";
+import { allow, bodyKind, clientIp, crossOrigin, guard, tooLarge } from "@/lib/server/security";
 
 const req = (headers: Record<string, string> = {}) =>
   new NextRequest("http://localhost/api/x", { method: "POST", headers });
@@ -43,7 +43,9 @@ describe("guard", () => {
 
 describe("clientIp", () => {
   it("prefers the first x-forwarded-for entry", () => {
-    expect(clientIp(req({ "x-forwarded-for": "1.2.3.4, 5.6.7.8" }))).toBe("1.2.3.4");
+    // left-most entries are client-controlled: only the proxy-added right-most one counts
+    expect(clientIp(req({ "x-forwarded-for": "1.2.3.4, 5.6.7.8" }))).toBe("5.6.7.8");
+    expect(clientIp(req({ "cf-connecting-ip": "8.8.4.4", "x-real-ip": "172.70.1.1", "x-forwarded-for": "6.6.6.6, 8.8.4.4" }))).toBe("8.8.4.4");
     expect(clientIp(req({ "x-real-ip": "9.9.9.9" }))).toBe("9.9.9.9");
     expect(clientIp(req())).toBe("unknown");
   });
@@ -53,6 +55,25 @@ describe("tooLarge", () => {
   it("rejects bodies above the limit based on Content-Length", () => {
     expect(tooLarge(req({ "content-length": "200000" }), 100_000)?.status).toBe(413);
     expect(tooLarge(req({ "content-length": "100" }), 100_000)).toBeNull();
-    expect(tooLarge(req(), 100_000)).toBeNull();
+    expect(tooLarge(req(), 100_000)?.status).toBe(411); // no Content-Length: size unknown
+    expect(tooLarge(req({ "content-length": "abc" }), 100_000)?.status).toBe(413);
+  });
+});
+
+describe("crossOrigin", () => {
+  it("allows same-site and missing Origin, blocks other sites and garbage", () => {
+    expect(crossOrigin(req({ host: "localhost", origin: "http://localhost" }))).toBeNull();
+    expect(crossOrigin(req())).toBeNull();
+    expect(crossOrigin(req({ host: "localhost", origin: "https://evil.example" }))?.status).toBe(403);
+    expect(crossOrigin(req({ host: "localhost", origin: "null" }))?.status).toBe(403);
+  });
+});
+
+describe("bodyKind", () => {
+  it("maps content types to the accepted kinds and refuses the rest", () => {
+    expect(bodyKind(req({ "content-type": "application/json; charset=utf-8" }), ["form", "json"])).toBe("json");
+    expect(bodyKind(req({ "content-type": "multipart/form-data; boundary=x" }), ["form"])).toBe("form");
+    expect(bodyKind(req({ "content-type": "application/json" }), ["form"])).toBeNull();
+    expect(bodyKind(req({ "content-type": "text/plain" }), ["form", "json"])).toBeNull();
   });
 });

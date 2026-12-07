@@ -4,6 +4,30 @@ import createNextIntlPlugin from 'next-intl/plugin';
 // Initialize the next-intl plugin (it automatically looks for src/i18n/request.ts)
 const withNextIntl = createNextIntlPlugin();
 
+// Content-Security-Policy. Pages are prerendered static HTML, so per-request nonces are not
+// possible without making every page dynamic; this follows Next.js' "Without Nonces" setup
+// (node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md).
+// 'unsafe-inline' is needed for Next's inline bootstrap scripts, the intro boot script, JSON-LD
+// and the inline style attributes of the 2026 homepage. Everything else is locked to this site
+// plus the two third parties actually used: Cloudflare Turnstile and the Google Maps embed.
+const isDev = process.env.NODE_ENV === 'development';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "media-src 'self'",
+  `connect-src 'self' https://challenges.cloudflare.com${isDev ? ' ws:' : ''}`,
+  "frame-src https://challenges.cloudflare.com https://www.google.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  ...(isDev ? [] : ['upgrade-insecure-requests']),
+].join('; ');
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   images: {
@@ -33,6 +57,7 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+          { key: 'Content-Security-Policy', value: csp },
         ],
       },
       {

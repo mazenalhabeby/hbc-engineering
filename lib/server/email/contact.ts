@@ -4,12 +4,18 @@ import type { Mail } from "../mail";
 import type { EmailI18n } from "../i18n";
 import { COMPANY, FOUNDED_YEAR, confirmationFooter, field, kv, lines, messageBox, officeFooter, palettes, section, shell, stamp, strong } from "./layout";
 
-export function contactEmails(d: ContactInput, officeEmail: string, { t, locale }: EmailI18n): { office: Mail; confirmation: Mail } {
+/** Fields both forms share; the homepage quote form adds request type and number of sites. */
+export type ContactMailInput = Omit<ContactInput, "consent"> & { requestType?: string; sites?: string };
+
+export function contactEmails(d: ContactMailInput, officeEmail: string, { t, locale }: EmailI18n): { office: Mail; confirmation: Mail } {
+  const quote = !!d.requestType;
   const office: Mail = {
-    subject: `New Contact Form: ${d.service || "General Inquiry"} - ${d.name}`,
+    subject: quote
+      ? `New Quote Request: ${d.requestType} - ${d.company || d.name}`
+      : `New Contact Form: ${d.service || "General Inquiry"} - ${d.name}`,
     html: shell({
       palette: palettes.slate,
-      title: "New Contact Form Submission",
+      title: quote ? "New Quote Request" : "New Contact Form Submission",
       subtitle: "From HBC Group Website",
       body:
         section(
@@ -19,12 +25,13 @@ export function contactEmails(d: ContactInput, officeEmail: string, { t, locale 
             field("Email", d.email, { href: `mailto:${d.email}` }) +
             field("Phone", d.phone, { href: `tel:${d.phone}` })
         ) +
+        (quote ? section("Request", field("Request type", d.requestType ?? "") + field("Number of sites", d.sites ?? "")) : "") +
         section("Service Interest", d.service ? `<span class="badge">${esc(d.service)}</span>` : "") +
         section("Message", messageBox(d.message)),
       footer: officeFooter("This inquiry was submitted through the HBC Group contact form."),
     }),
     text: lines(
-      "New Contact Form Submission",
+      quote ? "New Quote Request" : "New Contact Form Submission",
       "",
       "CONTACT INFORMATION",
       kv("Name", d.name),
@@ -32,6 +39,8 @@ export function contactEmails(d: ContactInput, officeEmail: string, { t, locale 
       kv("Email", d.email),
       kv("Phone", d.phone),
       "",
+      quote && `REQUEST\n${kv("Request type", d.requestType ?? "")}\n${kv("Number of sites", d.sites ?? "")}`,
+      quote && "",
       d.service && `SERVICE INTEREST\n${d.service}`,
       "",
       d.message && `MESSAGE\n${d.message}`,

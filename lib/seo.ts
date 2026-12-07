@@ -30,10 +30,12 @@ export type PageKey =
 
 /** Public, indexable paths (locale-less). */
 export const PUBLIC_PATHS = [
-  "/", "/company", "/industrial", "/fire-protection", "/intelligent-building",
+  "/company", "/industrial", "/fire-protection", "/intelligent-building",
   "/it-solutions", "/contact", "/corporate", "/careers", "/legal", "/privacy-policy",
-  "/privacy", "/terms",
 ] as const;
+
+/** The 2026 site (homepage, privacy, terms) is English on every locale prefix: one sitemap URL each. */
+export const ENGLISH_ONLY_PATHS = ["/", "/privacy", "/terms"] as const;
 
 /** URL path for a locale (default locale has no prefix: localePrefix "as-needed"). */
 export function localePath(locale: Locale, path: string): string {

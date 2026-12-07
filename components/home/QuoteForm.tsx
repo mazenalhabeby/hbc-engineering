@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { REQUEST_TYPES, SERVICES, SITES } from "@/lib/quoteOptions";
 import { C, EMAIL } from "./tokens";
 
 const label = { display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600 } as const;
@@ -13,18 +14,6 @@ const control = {
   padding: "0 14px",
   background: C.white,
 } as const;
-
-const REQUEST_TYPES = ["Proposal / RFQ", "Executive briefing (30 min)", "Master service agreement", "Emergency service"];
-const SITES = ["1", "2–5", "6–20", "20+"];
-const SERVICES = [
-  "Engineering & New Build",
-  "Industrial Maintenance",
-  "Plant Relocation",
-  "Fire Protection",
-  "Smart Buildings & Energy",
-  "IT & Automation",
-  "Emergency Service",
-];
 
 type Status = "idle" | "sending" | "success" | "error";
 

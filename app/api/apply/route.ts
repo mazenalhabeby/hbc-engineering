@@ -5,15 +5,15 @@ import { applicationEmails } from "@/lib/server/email/apply";
 import { parseInput, serverError } from "@/lib/server/forms";
 import { fromCareers, getTransporter, recipients } from "@/lib/server/mail";
 import { emailI18n } from "@/lib/server/i18n";
-import { guard, tooLarge } from "@/lib/server/security";
+import { checkRequest, guard } from "@/lib/server/security";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
 const safeName = (n: string) => n.replace(/[^\w.\- ]/g, "_").slice(-100) || "file";
 
 export async function POST(request: NextRequest) {
   try {
-    const big = tooLarge(request, 62 * 1024 * 1024); // CV + 5 files at 10MB each
-    if (big) return big;
+    const checked = checkRequest(request, 62 * 1024 * 1024, ["form"]); // CV + 5 files at 10MB each
+    if ("response" in checked) return checked.response;
 
     const formData = await request.formData();
     const captcha = await verifyTurnstile(request, formData.get(TURNSTILE_FIELD));

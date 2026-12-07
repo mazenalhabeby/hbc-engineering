@@ -25,6 +25,8 @@ const fontVars = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Default social preview for pages without their own (privacy, terms); the homepage sets its own.
+  openGraph: { type: "website", siteName: "HBC Engineering", images: ["/assets/img/og-image.jpg"] },
   icons: {
     icon: [{ url: "/assets/img/favicon.png", type: "image/png" }],
     apple: "/assets/img/apple-touch-icon.png",
