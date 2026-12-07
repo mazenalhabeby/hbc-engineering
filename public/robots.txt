@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.hbc-engineering.com/sitemap.xml

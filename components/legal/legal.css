@@ -1,0 +1,13 @@
+/* Privacy / Terms styles, taken 1:1 from HBC-Website-2026/hbc-website/privacy.html and scoped to .hbc-legal */
+.hbc-legal{font-family:var(--font-inter),system-ui,sans-serif;color:#15223B}
+.hbc-legal a{color:#B3261E}
+.hbc-legal a:hover{color:#8C1D17}
+.hbc-legal .bar{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hbc-legal main{max-width:820px;margin:0 auto;padding:64px 20px 96px}
+.hbc-legal h1{font-family:var(--font-barlow),sans-serif;font-weight:700;font-size:clamp(40px,7vw,56px);line-height:1;text-transform:uppercase;margin:0 0 8px}
+.hbc-legal h2{font-family:var(--font-barlow),sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;margin:40px 0 10px}
+.hbc-legal p,.hbc-legal li{font-size:16px;line-height:1.7;color:#33445A}
+.hbc-legal .meta{color:#5B6B80;font-size:14px;margin-bottom:28px}
+.hbc-legal ul{padding-left:22px}
+.hbc-legal footer{background:#15223B;color:#C9D3E0;font-size:13px}
+.hbc-legal footer a{color:#C9D3E0}
