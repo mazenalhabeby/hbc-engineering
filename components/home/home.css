@@ -1,0 +1,34 @@
+/* Homepage styles, taken 1:1 from HBC-Website-2026/hbc-website/index.html and scoped to .hbc-home */
+.hbc-home a{color:#B3261E;text-decoration:none}
+.hbc-home li::marker{color:#B3261E}
+.hbc-home ul{list-style:square}
+.hbc-home a:hover{color:#8C1D17}
+.hbc-home .wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.hbc-home .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.hbc-home .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.hbc-home input,.hbc-home select,.hbc-home textarea{font:inherit}
+.hbc-home .mnav{display:none}
+.hbc-home .pill>*:not(.bgx){position:relative}
+.hbc-home .mnav summary::-webkit-details-marker{display:none}
+@media (max-width:700px){
+  .hbc-home .saf-img{width:100%!important}
+  .hbc-home .saf-ov{background:rgba(21,34,59,.86)!important}
+  .hbc-home .mainnav{display:none!important}
+  .hbc-home .mnav{display:block}
+  .hbc-home .hdr-cta{display:none!important}
+  .hbc-home .hero-sep{display:none}
+  .hbc-home .mnav[open]>div{position:absolute;left:0;right:0;top:100%;background:#ffffff;padding:0 20px 12px;box-shadow:0 16px 32px rgba(21,34,59,.18)}
+  .hbc-home .u-sub{display:none}
+  .hbc-home .u-links a:not(:first-child){display:none}
+  .hbc-home .hdr-logo{height:38px!important}
+  .hbc-home .hdr-cta{padding:10px 14px!important;font-size:14px!important}
+  .hbc-home .hero-logo{width:40%!important;top:20px!important;min-width:0!important}
+  .hbc-home .hero-logo div{font-size:8px!important;letter-spacing:.22em!important}
+  .hbc-home .fdev{padding-right:0!important;padding-bottom:0!important}
+  .hbc-home .fphone{position:static!important;margin:24px auto 0;width:56%!important;max-width:220px!important}
+  .hbc-home h1{font-size:36px!important}
+  .hbc-home h2{font-size:38px!important}
+  .hbc-home h3{font-size:32px!important}
+  .hbc-home .pill{padding:28px!important}
+  .hbc-home .wrap{padding-left:20px;padding-right:20px}
+}
