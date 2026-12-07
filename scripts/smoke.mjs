@@ -97,7 +97,10 @@ ok((await status("/api/apply", form({ name: "A", email: "a@b.co", phone: "1" }, 
 // 4. Real submissions, verified through the SMTP sink (optional)
 if (SINK) {
   console.log("• submissions via SMTP sink");
-  const before = fs.existsSync(SINK) ? fs.readdirSync(SINK).length : 0;
+  // Remember what is already there (with mtimes: the sink numbers its files from 1 again after a
+  // restart and overwrites old ones), so only mails from this run are checked.
+  const stamp = (f) => `${f}@${fs.statSync(path.join(SINK, f)).mtimeMs}`;
+  const before = new Set(fs.existsSync(SINK) ? fs.readdirSync(SINK).map(stamp) : []);
   const pdf = () => new File([new Uint8Array(32)], "cv.pdf", { type: "application/pdf" });
   const sends = [
     post("/api/contact", form({ name: "Max Mustermann", email: "smoke-contact@example.com", consent: "on", message: "hi", locale: "de" })),
@@ -107,7 +110,7 @@ if (SINK) {
   ];
   for (const r of await Promise.all(sends)) ok(r.status === 200, "submission accepted", `got ${r.status}`);
   await new Promise((r) => setTimeout(r, 1500));
-  const files = fs.readdirSync(SINK).filter((f) => f.endsWith(".eml")).slice(before);
+  const files = fs.readdirSync(SINK).filter((f) => f.endsWith(".eml") && !before.has(stamp(f)));
   ok(files.length === 8, "8 emails arrived (4 office + 4 confirmations)", `got ${files.length}`);
   const raw = files.map((f) => fs.readFileSync(path.join(SINK, f), "utf8"));
   const subjects = raw.map((r) => (r.match(/^Subject: (.*)$/m) ?? [])[1] ?? "");
