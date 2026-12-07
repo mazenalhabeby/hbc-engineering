@@ -102,13 +102,14 @@ describe("validateApplicationFiles", () => {
     const six = Array.from({ length: 6 }, (_, i) => pdf(`f${i}.pdf`));
     expect(validateApplicationFiles(pdf(), six)).toEqual({ error: "Up to 5 additional files are allowed" });
   });
-  it("caps all files together so the HR email stays under the mail host's 50MB limit", () => {
-    const four = Array.from({ length: 3 }, (_, i) => pdf(`f${i}.pdf`, MAX_FILE_BYTES));
-    expect(validateApplicationFiles(pdf("cv.pdf", MAX_FILE_BYTES), four)).toEqual({ error: "All files together must be 35MB or less" });
-    const fits = [pdf("a.pdf", MAX_FILE_BYTES), pdf("b.pdf", MAX_FILE_BYTES)];
+  it("caps all files together so the HR email stays under Amazon SES's 40MB limit", () => {
+    const three = Array.from({ length: 2 }, (_, i) => pdf(`f${i}.pdf`, MAX_FILE_BYTES));
+    expect(validateApplicationFiles(pdf("cv.pdf", MAX_FILE_BYTES), three)).toEqual({ error: "All files together must be 25MB or less" });
+    const fits = [pdf("a.pdf", MAX_FILE_BYTES), pdf("b.pdf", 5 * 1024 * 1024)];
     expect("error" in validateApplicationFiles(pdf("cv.pdf", MAX_FILE_BYTES), fits)).toBe(false);
-    // base64 (4/3) plus line breaks (~2.6%) of the largest allowed files, plus 1MB of mail body, must fit in 50MB
-    expect(MAX_TOTAL_FILE_BYTES * (4 / 3) * 1.027 + 1024 * 1024).toBeLessThan(50 * 1024 * 1024);
+    // base64 (4/3) plus line breaks (~2.6%) of the largest allowed files, plus 1MB of mail body, must fit in
+    // SES's 40MB (taken as 40,000,000 bytes to be safe)
+    expect(MAX_TOTAL_FILE_BYTES * (4 / 3) * 1.027 + 1024 * 1024).toBeLessThan(40_000_000);
     expect(MAX_APPLY_REQUEST_BYTES).toBeGreaterThan(MAX_TOTAL_FILE_BYTES);
   });
   it("ignores empty and non-file extras", () => {

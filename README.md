@@ -41,7 +41,7 @@ Next.js 16 (App Router)
    └─ lib/schemas, lib/server ... shared validation, mail, security
    │
    ▼  SMTP (nodemailer)
-MXroute mailbox → office inbox + a confirmation email to the visitor (in their language)
+Amazon SES (mail.hbc-engineering.com) → office inbox + a confirmation email to the visitor (in their language)
 ```
 
 There is no database: every form submission becomes an email. See [documentation/architecture.md](documentation/architecture.md).
@@ -55,7 +55,7 @@ There is no database: every form submission becomes an email. See [documentation
 | 3D | three **0.187** + @react-three/fiber **9.8** |
 | Forms & validation | react-hook-form **7.9**, Zod **4.6** (schemas shared by browser and server) |
 | i18n | next-intl **4.15**, 7 languages |
-| Email | Nodemailer **10** (MXroute SMTP) |
+| Email | Nodemailer **10** (Amazon SES SMTP, eu-central-1) |
 | Spam protection | honeypot + rate limiting + optional Cloudflare Turnstile |
 | Tests | Vitest **3**, smoke script, SMTP sink |
 | CI/CD | GitHub Actions → SSH deploy of a Docker image |

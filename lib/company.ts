@@ -9,6 +9,9 @@ export const PHONE_INTL = "+1-469-475-4604";
 export const EMAIL = "office@hbc-engineering.com";
 export const EMAIL_HREF = `mailto:${EMAIL}`;
 
+/** Sender of the site's automatic mail: the domain verified in Amazon SES (eu-central-1). No inbox; replies go to EMAIL. */
+export const MAIL_SENDER = "noreply@mail.hbc-engineering.com";
+
 type Entity = {
   name: string;
   street: string;

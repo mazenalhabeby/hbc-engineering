@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     const { office, confirmation } = corporateEmails(data, recipients.office(), i18n);
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromContact(), to: recipients.corporate(), replyTo: data.email, ...office });
-    await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });
+    await transporter.sendMail({ from: fromContact(), to: data.email, replyTo: recipients.office(), ...confirmation });
 
     return NextResponse.json({ success: true, message: "Meeting request sent successfully" });
   } catch (error) {

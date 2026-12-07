@@ -1326,7 +1326,7 @@
       "cv": "CV",
       "cvDesc": "PDF o DOC/DOCX, max 10 MB.",
       "extra": "Documenti aggiuntivi (facoltativo)",
-      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — fino a 5 file da 10 MB ciascuno, 35 MB in totale compreso il CV.",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — fino a 5 file da 10 MB ciascuno, 25 MB in totale compreso il CV.",
       "reviewTitle": "Revisione e consenso",
       "reviewIntro": "Conferma i tuoi dati. Inviando la candidatura accetti la nostra informativa sulla privacy per la selezione del personale.",
       "consentContact": "Acconsento a essere contattato in merito alla mia candidatura.",
@@ -1360,7 +1360,7 @@
       "toastFail": "Invio non riuscito. Riprova.",
       "cvTooBig": "Il CV non può superare i 10 MB",
       "fileTooBig": "Il file “{name}” supera i 10 MB",
-      "filesTooBigTotal": "L’insieme dei file non può superare i 35 MB",
+      "filesTooBigTotal": "L’insieme dei file non può superare i 25 MB",
       "tooMany": "Troppi file (max {max}).",
       "isRequired": "{label} è obbligatorio",
       "errors": {

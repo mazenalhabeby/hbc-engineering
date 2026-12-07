@@ -27,9 +27,9 @@ export const MAX_FILE_BYTES = 10 * MB;
 export const MAX_EXTRA_FILES = 5;
 /**
  * All files together. The files go out as one email to HR, base64 grows them by about 37%, and our
- * mail host (MXroute) refuses messages over 50MB: 35MB of files is about 48MB of email.
+ * mail service (Amazon SES) refuses messages over 40MB after encoding: 25MB of files is about 36MB.
  */
-export const MAX_TOTAL_FILE_BYTES = 35 * MB;
+export const MAX_TOTAL_FILE_BYTES = 25 * MB;
 /** Largest request /api/apply reads: the files plus room for the text fields and multipart framing. */
 export const MAX_APPLY_REQUEST_BYTES = MAX_TOTAL_FILE_BYTES + 1 * MB;
 export const CV_EXTENSIONS = ["pdf", "doc", "docx"];
@@ -58,6 +58,6 @@ export function validateApplicationFiles(
   const problem =
     fileProblem(cv, CV_EXTENSIONS) ?? files.map((f) => fileProblem(f, EXTRA_EXTENSIONS)).find(Boolean);
   if (problem) return { error: problem };
-  if (totalBytes([cv, ...files]) > MAX_TOTAL_FILE_BYTES) return { error: "All files together must be 35MB or less" };
+  if (totalBytes([cv, ...files]) > MAX_TOTAL_FILE_BYTES) return { error: "All files together must be 25MB or less" };
   return { cv, extras: files };
 }

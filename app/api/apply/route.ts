@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
 
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromCareers(), to: recipients.applications(), replyTo: data.email, attachments, ...hr });
-    await transporter.sendMail({ from: fromCareers(), to: data.email, ...confirmation });
+    await transporter.sendMail({ from: fromCareers(), to: data.email, replyTo: recipients.careers(), ...confirmation });
 
     return NextResponse.json({ success: true, message: "Application submitted successfully", applicationId });
   } catch (error) {

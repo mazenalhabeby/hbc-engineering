@@ -62,6 +62,7 @@ describe("POST /api/contact", () => {
     expect(office.subject).toMatch(/^New Contact Form:/);
     expect(visitor.to).toBe("ann@example.com");
     expect(visitor.subject).toBe("Wir haben Ihre Nachricht erhalten - HBC Group");
+    expect(visitor.replyTo).toBe("office@hbc-engineering.com"); // the sending address has no inbox
   });
 
   it.each([
@@ -252,6 +253,7 @@ describe("POST /api/apply", () => {
     expect(hr.attachments.map((a: { filename: string }) => a.filename)).toEqual(["cv.pdf", "extra.pdf"]);
     expect(applicant.subject).toBe("Sollicitatie ontvangen - Industriële monteur – Zware machines bij HBC Group");
     expect(applicant.attachments).toBeUndefined();
+    expect(applicant.replyTo).toBe("careers@hbc-engineering.com");
     expect(hr.html).toContain(body.applicationId);
     expect(applicant.html).toContain(body.applicationId); // same ID in both emails
   });

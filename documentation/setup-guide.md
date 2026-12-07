@@ -52,23 +52,23 @@ cp .env.local.example .env.local
 
 Edit `.env.local` with your actual credentials:
 
-### SMTP Configuration (MXroute)
+### SMTP Configuration (Amazon SES)
 
 | Variable | Description | Example Value |
 |----------|-------------|---------------|
-| `SMTP_HOST` | MXroute SMTP server | `heracles.mxrouting.net` |
-| `SMTP_PORT` | SMTP port (587 for TLS, 465 for SSL) | `587` |
+| `SMTP_HOST` | SES SMTP endpoint (Frankfurt) | `email-smtp.eu-central-1.amazonaws.com` |
+| `SMTP_PORT` | 587 (STARTTLS, required by the app) | `587` |
 | `SMTP_SECURE` | SSL mode (`false` for 587, `true` for 465) | `false` |
-| `SMTP_USER` | Email account | `your-smtp-user@example.com` |
-| `SMTP_PASSWORD` | Email password | *(get from team lead)* |
+| `SMTP_USER` | SES SMTP username (SES console → SMTP settings → Create SMTP credentials) | `AKIA…` |
+| `SMTP_PASSWORD` | SES SMTP password (single-quote it in `.env.local`) | *(get from team lead)* |
 | `MAIL_DRY_RUN` | `1` builds form mails without sending them (logs recipient and subject only) | `0` |
 
 ### Email "From" Addresses
 
 | Variable | Description | Example Value |
 |----------|-------------|---------------|
-| `SMTP_FROM` | From address for careers emails | `"HBC Careers" <careers@yourdomain.com>` |
-| `SMTP_FROM_CONTACT` | From address for contact/corporate emails | `"HBC Group" <office@hbc-engineering.com>` |
+| `SMTP_FROM` | From address for careers emails (must be on `mail.hbc-engineering.com`) | `"HBC Careers" <careers@mail.hbc-engineering.com>` |
+| `SMTP_FROM_CONTACT` | From address for contact/corporate emails (must be on `mail.hbc-engineering.com`; replies go to `OFFICE_EMAIL`) | `"HBC Group" <noreply@mail.hbc-engineering.com>` |
 
 ### Email Recipients
 

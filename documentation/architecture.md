@@ -28,7 +28,7 @@ Company contact data (phone, email, addresses) of the 2026 site lives in `lib/co
                          lib/server  (validate → limit → email)
                                       │ SMTP
                                       ▼
-                          MXroute → office inbox + visitor
+                          Amazon SES → office inbox + visitor
 ```
 
 ## Routing and rendering
@@ -61,7 +61,7 @@ Browser form ──▶ shared Zod schema (lib/schemas/*)  friendly errors before
       ▼
 POST /api/<form>
   1. checkRequest()     same-origin check (403), Content-Length required and capped
-                        (411/413; 100 KB, 36 MB for applications), content type (415)
+                        (411/413; 100 KB, 26 MB for applications), content type (415)
   2. parse body         FormData or JSON (contact accepts both: legacy form / quote form)
   3. honeypot           hidden `website` field → 400
   4. verifyTurnstile()  skipped until TURNSTILE_SECRET_KEY is set; then fails closed
@@ -94,7 +94,7 @@ Root layout (`app/(legacy)/[locale]/layout.tsx`): fonts (`next/font`), `HBCGrand
 
 | Service | Use |
 |---|---|
-| MXroute (SMTP) | All outgoing email |
+| Amazon SES SMTP (eu-central-1, sender domain `mail.hbc-engineering.com`) | All outgoing email. The office inboxes themselves stay at MXroute |
 | Cloudflare Turnstile | Optional CAPTCHA (script loads lazily; the footer newsletter loads it only after the visitor focuses the form) |
 | `shop.hbc-engineering.com` | External shop (link in the navbar) |
 | LinkedIn | Company profile link / structured data |

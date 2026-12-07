@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     const { office, confirmation } = newsletterEmails(data, recipients.office(), i18n);
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromContact(), to: recipients.newsletter(), replyTo: data.email, ...office });
-    await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });
+    await transporter.sendMail({ from: fromContact(), to: data.email, replyTo: recipients.office(), ...confirmation });
 
     return NextResponse.json({ success: true, message: "Thank you for subscribing to our newsletter!" });
   } catch (error) {

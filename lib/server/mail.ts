@@ -1,5 +1,5 @@
 import nodemailer, { type Transporter } from "nodemailer";
-import { EMAIL } from "@/lib/company";
+import { EMAIL, MAIL_SENDER } from "@/lib/company";
 
 let transporter: Transporter | null = null;
 
@@ -61,10 +61,10 @@ export function getTransporter(): Transporter {
 
 export type Mail = { subject: string; text: string; html: string };
 
-export const fromContact = () =>
-  process.env.SMTP_FROM_CONTACT || `"HBC Group" <${process.env.SMTP_USER}>`;
-export const fromCareers = () =>
-  process.env.SMTP_FROM || `"HBC Careers" <${process.env.SMTP_USER}>`;
+// Senders. The SMTP login is not an address (with Amazon SES it is an access key ID), so the
+// defaults use the verified sending domain instead of SMTP_USER.
+export const fromContact = () => process.env.SMTP_FROM_CONTACT || `"HBC Group" <${MAIL_SENDER}>`;
+export const fromCareers = () => process.env.SMTP_FROM || `"HBC Careers" <${MAIL_SENDER}>`;
 
 /** Recipient addresses (all overridable by env). */
 export const recipients = {
