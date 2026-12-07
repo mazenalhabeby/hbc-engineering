@@ -9,6 +9,36 @@
 .hbc-home input,.hbc-home select,.hbc-home textarea{font:inherit}
 .hbc-home .mnav{display:none}
 .hbc-home .pill>*:not(.bgx){position:relative}
+
+/* Orbiting comet of the HBC mark (components/home/HbcMark.tsx) */
+@keyframes hbcOrbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-2476}}
+.hbc-comet,.hbc-comet-glow{animation:hbcOrbit 4s linear infinite}
+@media (prefers-reduced-motion: reduce){.hbc-comet,.hbc-comet-glow{animation:none;opacity:0}}
+
+/* First-visit intro (components/home/Intro.tsx). Shown only while <html> has .hbc-show-intro */
+.hbc-intro{position:fixed;inset:0;z-index:200;pointer-events:auto;cursor:pointer;animation:hbcIntroEnd 5.2s linear forwards}
+.hbc-intro-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#1b2c47 0%,#0E1626 70%);animation:hbcIntroBg 5.2s ease forwards}
+.hbc-intro-dot{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;left:14vw;top:78vh;opacity:0;animation:hbcDot 5.2s forwards}
+.hbc-intro-flash{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#9fd6ff 35%,rgba(30,162,246,.35) 60%,rgba(30,162,246,0) 72%);opacity:0;animation:hbcFlash 5.2s forwards}
+.hbc-intro-ring{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:3px solid #7CCBFF;opacity:0;animation:hbcShock 5.2s forwards}
+.hbc-intro-p{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8f5ff,#5aaef0 45%,#1f4d80 100%);opacity:0;animation:hbcPart 5.2s forwards}
+.hbc-intro-p:nth-child(1){--px:230px;--py:0px}.hbc-intro-p:nth-child(2){--px:199px;--py:115px}.hbc-intro-p:nth-child(3){--px:115px;--py:199px}.hbc-intro-p:nth-child(4){--px:0px;--py:230px}.hbc-intro-p:nth-child(5){--px:-115px;--py:199px}.hbc-intro-p:nth-child(6){--px:-199px;--py:115px}.hbc-intro-p:nth-child(7){--px:-230px;--py:0px}.hbc-intro-p:nth-child(8){--px:-199px;--py:-115px}.hbc-intro-p:nth-child(9){--px:-115px;--py:-199px}.hbc-intro-p:nth-child(10){--px:0px;--py:-230px}.hbc-intro-p:nth-child(11){--px:115px;--py:-199px}.hbc-intro-p:nth-child(12){--px:199px;--py:-115px}
+.hbc-intro-logo{position:absolute;left:50%;top:50%;width:min(560px,78vw);--tx:110px;--ty:75px;--ts:.16;opacity:0;transform:translate(-50%,-50%) scale(.4);animation:hbcLogo 5.2s forwards}
+.hbc-intro-logo img{position:relative;width:100%;height:auto;display:block}
+.hbc-intro-word{position:absolute;left:0;right:0;top:100%;text-align:center;font-family:var(--font-inter),system-ui,sans-serif;font-weight:500;font-size:clamp(11px,2.6vw,20px);letter-spacing:.34em;padding-left:.34em;color:#E6EAF2;margin-top:14px;white-space:nowrap;animation:hbcWord 5.2s forwards}
+.hbc-intro-skip{position:absolute;right:20px;bottom:18px;font:600 12px var(--font-inter),system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(230,234,242,.6);animation:hbcBg2 5.2s forwards}
+@keyframes hbcDot{0%{left:14vw;top:78vh;opacity:0;transform:scale(.6)}5%{opacity:1;transform:scale(1)}14%{left:80vw;top:24vh;transform:scale(1)}15%{transform:scale(1.15,.85)}23%{left:26vw;top:18vh;transform:scale(1)}24%{transform:scale(.85,1.15)}32%{left:84vw;top:72vh;transform:scale(1)}33%{transform:scale(1.15,.85)}40%{left:36vw;top:84vh;transform:scale(1)}41%{transform:scale(.88,1.12)}46%{left:50vw;top:50vh;transform:scale(1.25);opacity:1}48%{left:50vw;top:50vh;transform:scale(1.5);opacity:1}49.5%{left:50vw;top:50vh;transform:scale(2.6);opacity:0}100%{left:50vw;top:50vh;opacity:0}}
+@keyframes hbcFlash{0%,47%{opacity:0;transform:scale(.3)}49%{opacity:1;transform:scale(2.5)}58%{opacity:0;transform:scale(9)}100%{opacity:0}}
+@keyframes hbcShock{0%,48%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.5)}62%{opacity:0;transform:scale(9)}100%{opacity:0}}
+@keyframes hbcPart{0%,48%{opacity:0;transform:translate(0,0) scale(1)}49%{opacity:1;transform:translate(0,0) scale(1.2)}64%{opacity:0;transform:translate(var(--px),var(--py)) scale(.3)}100%{opacity:0}}
+@keyframes hbcLogo{0%,49%{opacity:0;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4)}57%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.06)}61%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}76%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}80%{opacity:1;left:50%;top:44%;transform:translate(-50%,-50%) scale(.82)}93%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}97%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}100%{opacity:0;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}}
+@keyframes hbcWord{0%,76%{opacity:1}82%,100%{opacity:0}}
+@keyframes hbcIntroBg{0%,80%{opacity:1}94%,100%{opacity:0}}
+@keyframes hbcBg2{0%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes hbcIntroEnd{0%,99%{visibility:visible}100%{visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion: reduce){.hbc-intro{display:none}}
+.hbc-intro{display:none!important}
+html.hbc-show-intro .hbc-intro{display:block!important}
 .hbc-home .mnav summary::-webkit-details-marker{display:none}
 @media (max-width:700px){
   .hbc-home .saf-img{width:100%!important}

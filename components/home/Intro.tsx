@@ -1,0 +1,102 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import HbcMark from "./HbcMark";
+import { INTRO_CLASS, INTRO_END_EVENT, isIntroActive } from "./introState";
+
+const PARTICLES = Array.from({ length: 12 });
+
+/**
+ * First-visit intro (≈5 s): a bouncing sphere bursts into the HBC mark, which then flies
+ * into the header logo. Visible only while <html> has the class set by INTRO_BOOT_SCRIPT
+ * (see introState.ts); click anywhere to skip. Styles and keyframes live in home.css.
+ */
+export default function Intro() {
+  const ref = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const [gone, setGone] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let ended = false;
+    const end = () => {
+      if (ended) return;
+      ended = true;
+      document.documentElement.classList.remove(INTRO_CLASS);
+      setGone(true);
+      window.dispatchEvent(new Event(INTRO_END_EVENT));
+    };
+
+    if (!isIntroActive()) {
+      setGone(true); // returning visitor in this session, or reduced motion
+      return;
+    }
+
+    // Fly target: the mark part of the header logo.
+    const hdr = document.getElementById("hdr-logo");
+    const il = logoRef.current;
+    if (hdr && il) {
+      const r = hdr.getBoundingClientRect();
+      const markW = ((r.height * 774) / 120) * 0.2933;
+      il.style.setProperty("--tx", `${r.left + markW / 2}px`);
+      il.style.setProperty("--ty", `${r.top + r.height / 2}px`);
+      il.style.setProperty("--ts", String(markW / (il.offsetWidth * 0.972)));
+    }
+
+    // If the animation already finished before hydration (slow connection), clean up now.
+    if (getComputedStyle(el).visibility === "hidden") {
+      end();
+      return;
+    }
+    const onEnd = (e: AnimationEvent) => {
+      if (e.animationName === "hbcIntroEnd") end();
+    };
+    el.addEventListener("click", end);
+    el.addEventListener("animationend", onEnd);
+    return () => {
+      el.removeEventListener("click", end);
+      el.removeEventListener("animationend", onEnd);
+    };
+  }, []);
+
+  if (gone) return null;
+
+  return (
+    <div className="hbc-intro" aria-hidden="true" id="hbc-intro" ref={ref}>
+      <div className="hbc-intro-bg" />
+      <div className="hbc-intro-flash" />
+      <div className="hbc-intro-ring" />
+      <div style={{ position: "absolute", inset: 0 }}>
+        {PARTICLES.map((_, i) => (
+          <span key={i} className="hbc-intro-p" />
+        ))}
+      </div>
+      <Image
+        src="/assets/img/sphere.webp"
+        alt=""
+        width={200}
+        height={200}
+        sizes="72px"
+        loading="eager"
+        className="hbc-intro-dot"
+      />
+      <div className="hbc-intro-logo" id="hbc-intro-logo" ref={logoRef}>
+        <HbcMark idSuffix="I">
+          <Image
+            src="/assets/img/hbc-letters.webp"
+            alt=""
+            width={700}
+            height={371}
+            sizes="(max-width: 718px) 78vw, 560px"
+            loading="eager"
+            style={{ position: "relative" }}
+          />
+        </HbcMark>
+        <div className="hbc-intro-word">HBC-ENGINEERING</div>
+      </div>
+      <div className="hbc-intro-skip">Click to skip</div>
+    </div>
+  );
+}

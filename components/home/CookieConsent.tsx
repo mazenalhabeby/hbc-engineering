@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
+import { INTRO_END_EVENT, isIntroActive } from "./introState";
 
 const KEY = "hbc-cookie-consent";
 const OPEN_EVENT = "hbc:cookie-settings";
@@ -54,11 +55,19 @@ export default function CookieBanner() {
 
   useEffect(() => {
     const consent = getConsent();
-    setOpen(!consent);
+    // While the intro plays the banner waits; it appears when the intro ends.
+    setOpen(!consent && !isIntroActive());
     if (consent === "accepted") loadAnalytics();
     const reopen = () => setOpen(true);
+    const afterIntro = () => {
+      if (!getConsent()) setOpen(true);
+    };
     window.addEventListener(OPEN_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_EVENT, reopen);
+    window.addEventListener(INTRO_END_EVENT, afterIntro);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, reopen);
+      window.removeEventListener(INTRO_END_EVENT, afterIntro);
+    };
   }, []);
 
   return (
