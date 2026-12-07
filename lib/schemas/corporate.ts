@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { text, requiredText, emailField, localeField } from "./common";
 
 const MISSING = "Missing required fields: name and email";

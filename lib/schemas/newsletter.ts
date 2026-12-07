@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { emailField, localeField } from "./common";
 
 export const newsletterSchema = z.object({

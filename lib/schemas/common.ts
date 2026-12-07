@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { clean, isEmail } from "@/lib/sanitize";
 import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 

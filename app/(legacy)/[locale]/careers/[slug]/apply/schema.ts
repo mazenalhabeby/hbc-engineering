@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 /* ---------------------------------- STEP CONFIG ---------------------------------- */
 // translation keys (careers.apply.*)

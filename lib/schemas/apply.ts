@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { safeUrl } from "@/lib/sanitize";
 import { text, requiredText, emailField, localeField } from "./common";
 
