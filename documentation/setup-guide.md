@@ -61,6 +61,7 @@ Edit `.env.local` with your actual credentials:
 | `SMTP_SECURE` | SSL mode (`false` for 587, `true` for 465) | `false` |
 | `SMTP_USER` | Email account | `your-smtp-user@example.com` |
 | `SMTP_PASSWORD` | Email password | *(get from team lead)* |
+| `MAIL_DRY_RUN` | `1` builds form mails without sending them (logs recipient and subject only) | `0` |
 
 ### Email "From" Addresses
 

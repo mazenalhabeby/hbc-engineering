@@ -12,7 +12,7 @@ import { verifyTurnstile } from "@/lib/server/turnstile";
 /**
  * POST /api/contact serves two forms:
  * - the homepage quote form (components/home/QuoteForm.tsx): JSON via fetch, or a plain form post
- *   when JavaScript is off. Recognised by its `requestType` field.
+ *   when JavaScript is off. Recognised by its `requestType` field. Office notification only.
  * - the legacy contact form (components/ContactForm.tsx): multipart FormData with `consent`.
  */
 export async function POST(request: NextRequest) {
@@ -48,7 +48,9 @@ export async function POST(request: NextRequest) {
     const { office, confirmation } = contactEmails(data, recipients.office(), i18n);
     const transporter = getTransporter();
     await transporter.sendMail({ from: fromContact(), to: recipients.contact(), replyTo: { name: data.name, address: data.email }, ...office });
-    await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });
+    // Only the CAPTCHA-protected contact form confirms to the visitor. The quote form has no CAPTCHA,
+    // so mailing the address it was given would let anyone use us to send mail to strangers.
+    if (!quote) await transporter.sendMail({ from: fromContact(), to: data.email, ...confirmation });
 
     return reply(NextResponse.json({ success: true, message: "Message sent successfully" }));
   } catch (error) {

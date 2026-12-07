@@ -5,12 +5,46 @@ let transporter: Transporter | null = null;
 
 const isLoopback = (host = "") => ["localhost", "127.0.0.1", "::1"].includes(host.trim().toLowerCase());
 
+/** Env names used by earlier versions of the site, and the name that replaced each. */
+const RENAMED: Record<string, string> = {
+  CONTACT_TO: "CONTACT_RECIPIENT_EMAIL",
+  CONTACT_FROM: "SMTP_FROM_CONTACT",
+  SMTP_PASS: "SMTP_PASSWORD",
+  CONTACT_DRY_RUN: "MAIL_DRY_RUN",
+};
+
+/** Say once, loudly, when an old env name is set: it is not read, so the setting would silently not apply. */
+function warnRenamedEnv() {
+  for (const [old, now] of Object.entries(RENAMED)) {
+    if (process.env[old] !== undefined) console.warn(`[mail] ${old} is no longer read; use ${now} instead.`);
+  }
+}
+
+/** MAIL_DRY_RUN=1: build every mail but send none (local testing). CONTACT_DRY_RUN=1 is honoured too, so the old name never sends real mail by mistake. */
+export const isDryRun = () => process.env.MAIL_DRY_RUN === "1" || process.env.CONTACT_DRY_RUN === "1";
+
+/** Dry-run transport: logs who would get what, never the body (it holds visitors' personal data). */
+function dryRunTransport(): Transporter {
+  const json = nodemailer.createTransport({ jsonTransport: true });
+  json.use("compile", (mail, done) => {
+    console.log(`[mail] dry run, not sent: to=${JSON.stringify(mail.data.to)} subject=${JSON.stringify(mail.data.subject)}`);
+    done();
+  });
+  return json;
+}
+
 /** One shared SMTP transport (credentials come from env only). */
 export function getTransporter(): Transporter {
+  if (transporter) return transporter;
+  warnRenamedEnv();
+  if (isDryRun()) {
+    if (process.env.NODE_ENV === "production") console.warn("[mail] DRY RUN IS ON IN PRODUCTION: no form mail is being sent.");
+    return (transporter = dryRunTransport());
+  }
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASSWORD) {
     throw new Error("SMTP is not configured (SMTP_HOST / SMTP_USER / SMTP_PASSWORD)");
   }
-  transporter ??= nodemailer.createTransport({
+  transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT || "587", 10),
     secure: process.env.SMTP_SECURE === "true",

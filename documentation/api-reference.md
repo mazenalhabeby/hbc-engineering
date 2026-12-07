@@ -16,7 +16,7 @@ Common behaviour for **every** endpoint:
 | `locale` | Optional. One of `en de fr it da no nl`; the visitor confirmation email is sent in that language. Unknown/missing → `en`. Emails to the HBC team are always English |
 | Errors | `{ "error": "<message>" }`. A **500** is always generic (`An unexpected error occurred. Please try again later.`); `details` is added only when `NODE_ENV=development` |
 
-Two emails are sent per successful request: a notification to the HBC team (reply-to = visitor's name and address) and a confirmation to the visitor.
+Two emails are sent per successful request: a notification to the HBC team (reply-to = visitor's name and address) and a confirmation to the visitor. Exception: homepage quote requests send only the team notification.
 
 ---
 
@@ -66,7 +66,7 @@ Serves two forms. A request with a `requestType` field is the **homepage quote f
 | `message` | | 5000 | newlines kept |
 | `locale`, `website`, `cf-turnstile-response` | | | see above |
 
-Recipient: `CONTACT_RECIPIENT_EMAIL` (default `office@hbc-engineering.com`). From: `SMTP_FROM_CONTACT`.
+Recipient: `CONTACT_RECIPIENT_EMAIL` (default `office@hbc-engineering.com`). From: `SMTP_FROM_CONTACT`. The legacy contact form also mails the visitor a confirmation; the quote form does not (it has no CAPTCHA, so it must not mail addresses it was given).
 
 ```json
 200 { "success": true, "message": "Message sent successfully" }

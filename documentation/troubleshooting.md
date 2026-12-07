@@ -20,6 +20,8 @@
 | "Authentication failed" | Wrong credentials | Verify `SMTP_USER` and `SMTP_PASSWORD` in `.env.local` |
 | "Connection refused" | Wrong host or port | Check `SMTP_HOST` / `SMTP_PORT` (and that nothing is blocking the connection) |
 | `SMTP is not configured` in the logs | `SMTP_HOST`, `SMTP_USER` or `SMTP_PASSWORD` missing | Set all three (forms return a generic 500 until you do) |
+| `X is no longer read; use Y instead` in the logs | An env name from an older version (`CONTACT_TO`, `CONTACT_FROM`, `SMTP_PASS`, `CONTACT_DRY_RUN`) | Rename it as the message says |
+| No form mail arrives, logs say `dry run, not sent` | `MAIL_DRY_RUN=1` (or the old `CONTACT_DRY_RUN=1`) is set | Remove it in production |
 | "ECONNRESET" | SSL/TLS mismatch | For port 587: `SMTP_SECURE=false`. For port 465: `SMTP_SECURE=true` |
 | Emails go to spam | Domain reputation | Add SPF/DKIM records, use verified from address |
 | No emails received | Wrong recipient | Check `*_RECIPIENT_EMAIL` vars in `.env.local` |

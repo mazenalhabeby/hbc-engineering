@@ -122,11 +122,20 @@ describe("POST /api/contact – homepage quote form", () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "set-in-production");
     const res = await contact(await jsonReq("/api/contact", { ...quote, email: `q${++n}@example.com` }));
     expect(res.status).toBe(200);
-    const [office, visitor] = sendMail.mock.calls.map((c) => c[0]);
+    expect(sendMail).toHaveBeenCalledTimes(1); // office only: no confirmation to an unverified address
+    const [office] = sendMail.mock.calls.map((c) => c[0]);
     expect(office.subject).toBe("New Quote Request: Proposal / RFQ - Acme Plant");
     expect(office.text).toContain("Number of sites: 2–5");
     expect(office.replyTo).toEqual({ name: "Ann", address: `q${n}@example.com` });
-    expect(visitor.to).toBe(`q${n}@example.com`);
+    expect(office.to).not.toBe(`q${n}@example.com`);
+  });
+
+  it("a contact-form payload with requestType added cannot get a confirmation mailed out", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "set-in-production");
+    const victim = `victim${++n}@example.com`;
+    const res = await contact(await jsonReq("/api/contact", { ...quote, email: victim, consent: true }));
+    expect(res.status).toBe(200);
+    expect(sendMail.mock.calls.map((c) => c[0].to)).not.toContain(victim);
   });
 
   it.each([
@@ -145,7 +154,7 @@ describe("POST /api/contact – homepage quote form", () => {
     const res = await contact(await urlencodedReq("/api/contact", { ...quote, email: `q${++n}@example.com` }, { accept: "text/html", referer: "http://localhost/de" }));
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe("http://localhost/de#quote");
-    expect(sendMail).toHaveBeenCalledTimes(2);
+    expect(sendMail).toHaveBeenCalledTimes(1);
   });
 
   it("without JavaScript: an invalid post also returns to the form, and a foreign referer is ignored", async () => {
