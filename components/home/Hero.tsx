@@ -9,7 +9,7 @@ const PROMISES = [
 
 export default function Hero() {
   return (
-    <section id="top" style={{ position: "relative", overflow: "hidden", color: C.white, background: C.navy }}>
+    <section style={{ position: "relative", overflow: "hidden", color: C.white, background: C.navy }}>
       <BackgroundVideo src="/assets/video/hero-loop.mp4" poster="/assets/img/hero-poster.webp" />
       <div
         style={{

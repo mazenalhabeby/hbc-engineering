@@ -26,7 +26,7 @@ import "./home.css";
 /** The 2026 homepage, assembled in the same order as HBC-Website-2026/hbc-website/index.html. */
 export default function HomePage() {
   return (
-    <div className="hbc-home" style={{ fontFamily: FONT_BODY, color: C.navy, width: "100%" }}>
+    <div className="hbc-home" id="top" style={{ fontFamily: FONT_BODY, color: C.navy, width: "100%" }}>
       <UtilityBar />
       <SiteHeader />
       <FlagHero />

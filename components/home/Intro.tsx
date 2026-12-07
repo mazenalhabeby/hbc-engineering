@@ -56,11 +56,17 @@ export default function Intro() {
     const onEnd = (e: AnimationEvent) => {
       if (e.animationName === "hbcIntroEnd") end();
     };
+    // Keyboard users can skip too (the overlay is aria-hidden and has no focusable control).
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") end();
+    };
     el.addEventListener("click", end);
     el.addEventListener("animationend", onEnd);
+    window.addEventListener("keydown", onKey);
     return () => {
       el.removeEventListener("click", end);
       el.removeEventListener("animationend", onEnd);
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
