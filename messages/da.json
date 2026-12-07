@@ -1326,7 +1326,7 @@
       "cv": "CV",
       "cvDesc": "PDF eller DOC/DOCX, maks. 10 MB.",
       "extra": "Yderligere dokumenter (valgfrit)",
-      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — op til 5 filer på hver 10 MB.",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — op til 5 filer på hver 10 MB, i alt højst 35 MB inklusive CV.",
       "reviewTitle": "Gennemse og samtykke",
       "reviewIntro": "Bekræft dine oplysninger. Ved at sende accepterer du vores privatlivspolitik for rekruttering.",
       "consentContact": "Jeg accepterer at blive kontaktet om min ansøgning.",

@@ -1326,7 +1326,7 @@
       "cv": "CV",
       "cvDesc": "PDF o DOC/DOCX, max 10 MB.",
       "extra": "Documenti aggiuntivi (facoltativo)",
-      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — fino a 5 file da 10 MB ciascuno.",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — fino a 5 file da 10 MB ciascuno, 35 MB in totale compreso il CV.",
       "reviewTitle": "Revisione e consenso",
       "reviewIntro": "Conferma i tuoi dati. Inviando la candidatura accetti la nostra informativa sulla privacy per la selezione del personale.",
       "consentContact": "Acconsento a essere contattato in merito alla mia candidatura.",

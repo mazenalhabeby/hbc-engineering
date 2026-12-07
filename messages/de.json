@@ -1326,7 +1326,7 @@
       "cv": "Lebenslauf",
       "cvDesc": "PDF oder DOC/DOCX, max. 10 MB.",
       "extra": "Weitere Unterlagen (optional)",
-      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — bis zu 5 Dateien, je 10 MB.",
+      "extraDesc": "PDF, DOC/DOCX, PNG/JPG, ZIP — bis zu 5 Dateien, je 10 MB, insgesamt höchstens 35 MB inklusive Lebenslauf.",
       "reviewTitle": "Prüfen & Einwilligung",
       "reviewIntro": "Bitte bestätigen Sie Ihre Angaben. Mit dem Absenden stimmen Sie unserer Datenschutzerklärung für Bewerbungen zu.",
       "consentContact": "Ich bin damit einverstanden, dass man mich zu meiner Bewerbung kontaktiert.",
