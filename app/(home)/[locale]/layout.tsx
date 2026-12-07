@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/seo";
 import "./base.css";
 
 // Root layout for the 2026 site (homepage, /privacy, /terms).
@@ -23,7 +24,7 @@ const fontVars = {
 } as CSSProperties;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.hbc-engineering.com"),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: [{ url: "/assets/img/favicon.png", type: "image/png" }],
     apple: "/assets/img/apple-touch-icon.png",

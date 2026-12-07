@@ -56,6 +56,9 @@ export default function CookieBanner() {
   useEffect(() => {
     const consent = getConsent();
     // While the intro plays the banner waits; it appears when the intro ends.
+    // Intentional: consent lives in localStorage, readable only after hydration; the banner renders
+    // hidden on the server and opens here, so server and client HTML stay identical.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(!consent && !isIntroActive());
     if (consent === "accepted") loadAnalytics();
     const reopen = () => setOpen(true);

@@ -32,6 +32,7 @@ export type PageKey =
 export const PUBLIC_PATHS = [
   "/", "/company", "/industrial", "/fire-protection", "/intelligent-building",
   "/it-solutions", "/contact", "/corporate", "/careers", "/legal", "/privacy-policy",
+  "/privacy", "/terms",
 ] as const;
 
 /** URL path for a locale (default locale has no prefix: localePrefix "as-needed"). */

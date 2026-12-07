@@ -3,7 +3,7 @@ import { PUBLIC_PATHS, SITE_URL, absoluteUrl, alternates, localePath, toLocale }
 import { locales } from "@/i18n/routing";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
-import { jobs } from "@/app/[locale]/careers/jobsData";
+import { jobs } from "@/app/(legacy)/[locale]/careers/jobsData";
 
 describe("localePath (default locale has no prefix)", () => {
   it("builds paths", () => {

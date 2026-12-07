@@ -30,6 +30,9 @@ export default function Intro() {
     };
 
     if (!isIntroActive()) {
+      // Intentional: whether the intro runs is only known in the browser (sessionStorage via the
+      // boot script, reduced motion). Unmounting after hydration keeps server and client HTML identical.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGone(true); // returning visitor in this session, or reduced motion
       return;
     }

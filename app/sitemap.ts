@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { jobs } from "@/app/[locale]/careers/jobsData";
+import { jobs } from "@/app/(legacy)/[locale]/careers/jobsData";
 import { routing } from "@/i18n/routing";
 import { PUBLIC_PATHS, absoluteUrl } from "@/lib/seo";
 
