@@ -1,7 +1,12 @@
 name: Deploy HBC Site
+# Manual on purpose: run it from the Actions tab ("Run workflow") when a release should go live.
+# To deploy every push to main instead, add:  push: { branches: [main] }
 on:
-  push:
-    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   # Deploy only if lint, type check, tests, build, smoke test and the Docker build all pass
@@ -35,10 +40,13 @@ jobs:
           ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6 \
             "$SSH_USER@$SSH_HOST" 'echo SSH_OK'
 
-      - name: Run deploy script on server
+      - name: Deploy the verified commit
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
+          SHA: ${{ github.sha }}
+        # Checks out exactly the commit CI verified, then builds, starts and health-checks it
+        # (scripts/deploy.sh rolls back to the previous image if the new one is not healthy).
         run: |
           ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6 \
-            "$SSH_USER@$SSH_HOST" 'bash -lc "/srv/hbc-site/deploy.sh"'
+            "$SSH_USER@$SSH_HOST" "set -e; cd /opt/hbc-engineering && git fetch --quiet origin && git checkout --quiet --detach $SHA && bash scripts/deploy.sh"

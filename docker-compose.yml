@@ -1,0 +1,35 @@
+# Production service on the server (/opt/hbc-engineering). Deployed by scripts/deploy.sh.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # NEXT_PUBLIC_* are baked into the browser bundle at build time, so they must be build args.
+      # scripts/deploy.sh exports them from .env.local before building.
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://hbc-engineering.com}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    image: hbc-engineering-app:latest
+    restart: unless-stopped
+    env_file:
+      - .env.local # runtime secrets; values containing $ must be single-quoted
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3500:3000" # only nginx on this host can reach it
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 512M

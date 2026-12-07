@@ -110,7 +110,7 @@ SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_SECURE=false SMTP_USER=u SMTP_PASSWORD=p
 
 ## Quality gates & deployment
 
-Every pull request runs `.github/workflows/ci.yml`: lint, typecheck, tests, `npm audit` (production, high+), build, a smoke test against the built server with a local SMTP sink, and a Docker build-and-run job. Pushing to `main` runs the same checks first and **deploys only if they pass** (`deploy.yml` → SSH → `/srv/hbc-site/deploy.sh`). Details: [documentation/deployment.md](documentation/deployment.md).
+Every pull request runs `.github/workflows/ci.yml`: lint, typecheck, tests, `npm audit` (production, high+), build, a smoke test against the built server with a local SMTP sink, and a Docker build-and-run job. The manual **Deploy** workflow runs the same checks first and **deploys only if they pass** (`deploy.yml` → SSH → `scripts/deploy.sh` on the server, with health check and automatic rollback). Details: [documentation/deployment.md](documentation/deployment.md).
 
 ## Documentation
 

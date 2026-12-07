@@ -78,7 +78,8 @@ nc -zv <SMTP_HOST> 587
 |---------|-------|----------|
 | GitHub Action fails at SSH | Wrong secrets | Verify `SSH_PRIVATE_KEY`, `SSH_USER`, `SSH_HOST` in repo settings |
 | SSH "host key verification" | Server not in known_hosts | The workflow handles this; check `ssh-keyscan` step |
-| Deploy script fails | Script not found or not executable | Ensure `/srv/hbc-site/deploy.sh` exists and is `chmod +x` |
+| Deploy fails at `git checkout` | Untracked `Dockerfile` / `docker-compose.yml` in `/opt/hbc-engineering` (first deploy only) | Move them aside, see deployment.md "The server" |
+| Deploy says "NOT healthy … rolling back" | The new build does not answer on port 3500 within 60 s | The old image is back online; read the printed container logs |
 | Site down after deploy | Build error on server | SSH in and check logs, run build manually |
 | Canonical/OG URLs say `localhost` | `NEXT_PUBLIC_SITE_URL` not set at build time | Pass it as a Docker **build arg** (see [deployment.md](./deployment.md)); runtime env vars don't affect `NEXT_PUBLIC_*` |
 | Image optimization 500 in Docker | sharp's musl binary missing | The Dockerfile installs it per architecture; rebuild without cache |
