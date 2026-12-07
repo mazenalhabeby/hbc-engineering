@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/home/HomePage";
+import { INTRO_BOOT_SCRIPT } from "@/components/home/introState";
 import { homeJsonLd, jsonLdString } from "@/components/home/jsonLd";
 
 export const metadata: Metadata = {
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      {/* Decides before first paint whether the intro plays (once per browser session). */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
       <HomePage />
     </>

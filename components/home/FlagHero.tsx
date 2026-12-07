@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Fragment } from "react";
+import HbcMark from "./HbcMark";
 import { C, FONT_BODY, btnOutline, btnPrimary } from "./tokens";
 
 const ENTITIES = ["HBC GmbH · Upper Austria", "HBC USA Inc. · Dallas, Texas", "hbc-engineering.com"];
@@ -37,15 +38,17 @@ export default function FlagHero() {
         className="hero-logo"
         style={{ position: "absolute", top: 44, right: "5%", width: "19%", maxWidth: 280, minWidth: 150, textAlign: "center" }}
       >
-        <Image
-          src="/assets/img/hbc-mark.webp"
-          alt="HBC Engineering"
-          width={640}
-          height={337}
-          sizes="(max-width: 700px) 40vw, 280px"
-          loading="eager"
-          style={{ width: "100%", height: "auto", display: "block" }}
-        />
+        <HbcMark>
+          <Image
+            src="/assets/img/hbc-letters.webp"
+            alt="HBC Engineering"
+            width={700}
+            height={371}
+            sizes="(max-width: 700px) 40vw, 280px"
+            loading="eager"
+            style={{ position: "relative", width: "100%", height: "auto", display: "block" }}
+          />
+        </HbcMark>
         <div
           style={{
             fontFamily: FONT_BODY,

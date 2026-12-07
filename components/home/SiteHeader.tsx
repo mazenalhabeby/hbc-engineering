@@ -33,6 +33,7 @@ export default function SiteHeader() {
             height={140}
             sizes="300px"
             loading="eager"
+            id="hdr-logo"
             className="hdr-logo"
             style={{ height: 46, width: "auto", maxWidth: "70vw", display: "block" }}
           />

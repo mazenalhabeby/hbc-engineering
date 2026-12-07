@@ -51,8 +51,9 @@ export default async function SiteLayout({
   if (!(routing.locales as readonly string[]).includes(locale)) notFound();
 
   // The 2026 site is English-only, so lang stays "en" for every locale prefix.
+  // suppressHydrationWarning: the intro boot script adds a class to <html> before React hydrates.
   return (
-    <html lang="en" data-scroll-behavior="smooth" style={fontVars}>
+    <html lang="en" data-scroll-behavior="smooth" style={fontVars} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

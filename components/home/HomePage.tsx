@@ -8,6 +8,7 @@ import FlagHero from "./FlagHero";
 import HbcField from "./HbcField";
 import Hero from "./Hero";
 import Industries from "./Industries";
+import Intro from "./Intro";
 import OpenPositions from "./OpenPositions";
 import Process from "./Process";
 import QuoteSection from "./QuoteSection";
@@ -45,6 +46,7 @@ export default function HomePage() {
       <OpenPositions />
       <QuoteSection />
       <SiteFooter />
+      <Intro />
       <CookieBanner />
       <BackgroundVideoController />
     </div>
