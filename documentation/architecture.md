@@ -61,7 +61,7 @@ Browser form ──▶ shared Zod schema (lib/schemas/*)  friendly errors before
       ▼
 POST /api/<form>
   1. checkRequest()     same-origin check (403), Content-Length required and capped
-                        (411/413; 100 KB, 62 MB for applications), content type (415)
+                        (411/413; 100 KB, 36 MB for applications), content type (415)
   2. parse body         FormData or JSON (contact accepts both: legacy form / quote form)
   3. honeypot           hidden `website` field → 400
   4. verifyTurnstile()  skipped until TURNSTILE_SECRET_KEY is set; then fails closed

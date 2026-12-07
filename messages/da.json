@@ -1360,6 +1360,7 @@
       "toastFail": "Ansøgningen mislykkedes. Prøv igen.",
       "cvTooBig": "CV må højst være 10 MB",
       "fileTooBig": "Filen “{name}” overstiger 10 MB",
+      "filesTooBigTotal": "Alle filer må tilsammen højst være 35 MB",
       "tooMany": "For mange filer (maks. {max}).",
       "isRequired": "{label} er påkrævet",
       "errors": {

@@ -1360,6 +1360,7 @@
       "toastFail": "Verzenden mislukt. Probeer het opnieuw.",
       "cvTooBig": "Het cv mag maximaal 10 MB zijn",
       "fileTooBig": "Bestand “{name}” is groter dan 10 MB",
+      "filesTooBigTotal": "Alle bestanden samen mogen maximaal 35 MB zijn",
       "tooMany": "Te veel bestanden (max. {max}).",
       "isRequired": "{label} is verplicht",
       "errors": {

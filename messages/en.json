@@ -1360,6 +1360,7 @@
       "toastFail": "Application failed. Please try again.",
       "cvTooBig": "CV must be 10MB or less",
       "fileTooBig": "File “{name}” exceeds 10MB",
+      "filesTooBigTotal": "All files together must be 35MB or less",
       "tooMany": "Too many files (max {max}).",
       "isRequired": "{label} is required",
       "errors": {

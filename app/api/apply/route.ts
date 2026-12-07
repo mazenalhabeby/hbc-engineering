@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { applySchema, validateApplicationFiles } from "@/lib/schemas/apply";
+import { MAX_APPLY_REQUEST_BYTES, applySchema, validateApplicationFiles } from "@/lib/schemas/apply";
 import { TURNSTILE_FIELD, formDataToObject } from "@/lib/schemas/common";
 import { applicationEmails } from "@/lib/server/email/apply";
 import { parseInput, serverError } from "@/lib/server/forms";
@@ -12,7 +12,7 @@ const safeName = (n: string) => n.replace(/[^\w.\- ]/g, "_").slice(-100) || "fil
 
 export async function POST(request: NextRequest) {
   try {
-    const checked = checkRequest(request, 62 * 1024 * 1024, ["form"]); // CV + 5 files at 10MB each
+    const checked = checkRequest(request, MAX_APPLY_REQUEST_BYTES, ["form"]);
     if ("response" in checked) return checked.response;
 
     const formData = await request.formData();

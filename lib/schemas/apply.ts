@@ -22,8 +22,16 @@ export const applySchema = z.object({
 });
 export type ApplyInput = z.output<typeof applySchema>;
 
-export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MB = 1024 * 1024;
+export const MAX_FILE_BYTES = 10 * MB;
 export const MAX_EXTRA_FILES = 5;
+/**
+ * All files together. The files go out as one email to HR, base64 grows them by about 37%, and our
+ * mail host (MXroute) refuses messages over 50MB: 35MB of files is about 48MB of email.
+ */
+export const MAX_TOTAL_FILE_BYTES = 35 * MB;
+/** Largest request /api/apply reads: the files plus room for the text fields and multipart framing. */
+export const MAX_APPLY_REQUEST_BYTES = MAX_TOTAL_FILE_BYTES + 1 * MB;
 export const CV_EXTENSIONS = ["pdf", "doc", "docx"];
 export const EXTRA_EXTENSIONS = ["pdf", "doc", "docx", "png", "jpg", "jpeg", "zip"];
 
@@ -34,6 +42,8 @@ const fileProblem = (f: File, allowed: string[]) =>
     : f.size > MAX_FILE_BYTES
       ? "Each file must be 10MB or less"
       : null;
+
+export const totalBytes = (files: File[]) => files.reduce((n, f) => n + f.size, 0);
 
 /** Validate the uploaded CV and extra files. Usable in the browser and on the server. */
 export function validateApplicationFiles(
@@ -47,5 +57,7 @@ export function validateApplicationFiles(
   }
   const problem =
     fileProblem(cv, CV_EXTENSIONS) ?? files.map((f) => fileProblem(f, EXTRA_EXTENSIONS)).find(Boolean);
-  return problem ? { error: problem } : { cv, extras: files };
+  if (problem) return { error: problem };
+  if (totalBytes([cv, ...files]) > MAX_TOTAL_FILE_BYTES) return { error: "All files together must be 35MB or less" };
+  return { cv, extras: files };
 }

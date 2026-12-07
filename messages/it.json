@@ -1360,6 +1360,7 @@
       "toastFail": "Invio non riuscito. Riprova.",
       "cvTooBig": "Il CV non può superare i 10 MB",
       "fileTooBig": "Il file “{name}” supera i 10 MB",
+      "filesTooBigTotal": "L’insieme dei file non può superare i 35 MB",
       "tooMany": "Troppi file (max {max}).",
       "isRequired": "{label} è obbligatorio",
       "errors": {

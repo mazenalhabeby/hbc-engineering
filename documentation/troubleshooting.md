@@ -44,7 +44,7 @@ nc -zv <SMTP_HOST> 587
 | 400 on contact form | Honeypot triggered or missing fields | Ensure `website` field is empty, `name`/`email` filled, consent ticked |
 | 429 "Too many requests" | Rate limit: 5/hour/IP, 3/hour per recipient address | Wait an hour, or restart the server in development (the limiter is in memory) |
 | 400 "Please complete the CAPTCHA" / "CAPTCHA verification failed" | `TURNSTILE_SECRET_KEY` is set but the token is missing/expired | Make sure `NEXT_PUBLIC_TURNSTILE_SITE_KEY` was set **at build time**; tokens are single-use and expire after a few minutes |
-| 413 "Payload too large" | Body above the limit (100 KB; 62 MB for applications) | Reduce the attachment sizes |
+| 413 "Payload too large" | Body above the limit (100 KB; 36 MB for applications) | Reduce the attachment sizes (max 10 MB per file, 35 MB together) |
 | 403 "Forbidden" on a form | The browser sent an `Origin` of another host (form embedded elsewhere, or a proxy rewriting `Host`) | Post from the site itself; make the proxy pass the original `Host` |
 | 415 "Unsupported content type" | Body sent as e.g. `text/plain` | Send FormData, URL-encoded or (corporate, quote form) JSON |
 | 411 "Content-Length required" | Chunked upload without a length | Send a normal request body (browsers always do) |

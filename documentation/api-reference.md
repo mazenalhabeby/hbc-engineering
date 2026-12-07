@@ -8,7 +8,7 @@ Common behaviour for **every** endpoint:
 |---|---|
 | Origin | A browser `Origin` header from another site → **403** (blocks cross-site form posts). No `Origin` → allowed |
 | Content type | Only the types the endpoint reads (`multipart/form-data` / `application/x-www-form-urlencoded`, or `application/json` for corporate and the quote form); anything else, e.g. `text/plain`, → **415** |
-| Body size | No `Content-Length` → **411**; above the limit → **413** (100 KB; 20 KB newsletter; 62 MB apply). Checked before the body is read |
+| Body size | No `Content-Length` → **411**; above the limit → **413** (100 KB; 20 KB newsletter; 36 MB apply: files are capped at 35 MB together because MXroute refuses emails over 50 MB). Checked before the body is read |
 | Honeypot | A filled hidden `website` field → **400** `Invalid submission` (contact, newsletter) |
 | CAPTCHA | If `TURNSTILE_SECRET_KEY` is set, the form must include `cf-turnstile-response`; missing/invalid/unverifiable → **400**. Unset → skipped |
 | Rate limit | **5 requests / hour / IP** and **3 / hour per recipient email**, else **429** `Too many requests. Please try again later.` (in-memory, resets on restart). The IP is `cf-connecting-ip`, else `x-real-ip`, else the right-most `X-Forwarded-For` entry (the one our proxy added; entries left of it are client-controlled) |

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { contactSchema } from "@/lib/schemas/contact";
 import { newsletterSchema } from "@/lib/schemas/newsletter";
 import { corporateSchema } from "@/lib/schemas/corporate";
-import { applySchema, validateApplicationFiles, MAX_FILE_BYTES } from "@/lib/schemas/apply";
+import { applySchema, validateApplicationFiles, MAX_FILE_BYTES, MAX_TOTAL_FILE_BYTES, MAX_APPLY_REQUEST_BYTES } from "@/lib/schemas/apply";
 import { formDataToObject } from "@/lib/schemas/common";
 
 const firstError = (r: { success: boolean; error?: { issues: { message: string }[] } }) =>
@@ -101,6 +101,15 @@ describe("validateApplicationFiles", () => {
     });
     const six = Array.from({ length: 6 }, (_, i) => pdf(`f${i}.pdf`));
     expect(validateApplicationFiles(pdf(), six)).toEqual({ error: "Up to 5 additional files are allowed" });
+  });
+  it("caps all files together so the HR email stays under the mail host's 50MB limit", () => {
+    const four = Array.from({ length: 3 }, (_, i) => pdf(`f${i}.pdf`, MAX_FILE_BYTES));
+    expect(validateApplicationFiles(pdf("cv.pdf", MAX_FILE_BYTES), four)).toEqual({ error: "All files together must be 35MB or less" });
+    const fits = [pdf("a.pdf", MAX_FILE_BYTES), pdf("b.pdf", MAX_FILE_BYTES)];
+    expect("error" in validateApplicationFiles(pdf("cv.pdf", MAX_FILE_BYTES), fits)).toBe(false);
+    // base64 (4/3) plus line breaks (~2.6%) of the largest allowed files, plus 1MB of mail body, must fit in 50MB
+    expect(MAX_TOTAL_FILE_BYTES * (4 / 3) * 1.027 + 1024 * 1024).toBeLessThan(50 * 1024 * 1024);
+    expect(MAX_APPLY_REQUEST_BYTES).toBeGreaterThan(MAX_TOTAL_FILE_BYTES);
   });
   it("ignores empty and non-file extras", () => {
     const r = validateApplicationFiles(pdf(), [new File([], "empty.pdf"), "text", null]);

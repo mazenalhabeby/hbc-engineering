@@ -12,6 +12,7 @@ import Turnstile, { resetTurnstile } from "@/components/Turnstile";
 import { SkeletonPage, NotFoundCard } from "./_components/states";
 import { TextField, FieldError, Textarea, Checkbox, CountryPhoneField, FileDrop } from "./_components/fields";
 import { SummarySection, KV, fileNameFromFileList, fileNamesFromFileList } from "./_components/summary";
+import { MAX_FILE_BYTES, MAX_TOTAL_FILE_BYTES, totalBytes } from "@/lib/schemas/apply";
 import { STEPS, countryCodes, formSchema, FIELDS_BY_STEP, type ApplyFormData, type ApplyFormInput } from "./schema";
 
 export default function ApplyPage() {
@@ -105,12 +106,10 @@ export default function ApplyPage() {
     }
     values.skills?.forEach((s) => fd.append("skills", s));
 
-    const MAX_BYTES = 10 * 1024 * 1024;
-
     // CV (required)
     const cvFL = values.cv as FileList;
     if (!cvFL?.[0]) throw new Error("CV is required");
-    if (cvFL[0].size > MAX_BYTES) {
+    if (cvFL[0].size > MAX_FILE_BYTES) {
       setError("cv", { message: t("cvTooBig") });
       setStep(0);
       return;
@@ -121,13 +120,18 @@ export default function ApplyPage() {
     const extraFL = values.files as FileList | undefined;
     if (extraFL?.length) {
       for (const f of Array.from(extraFL)) {
-        if (f.size > MAX_BYTES) {
+        if (f.size > MAX_FILE_BYTES) {
           setError("files", { message: t("fileTooBig", { name: f.name }) });
           setStep(0);
           return;
         }
         fd.append("files", f);
       }
+    }
+    if (totalBytes([cvFL[0], ...Array.from(extraFL ?? [])]) > MAX_TOTAL_FILE_BYTES) {
+      setError("files", { message: t("filesTooBigTotal") });
+      setStep(0);
+      return;
     }
 
     // Meta
@@ -319,7 +323,7 @@ export default function ApplyPage() {
                       description={t("cvDesc")}
                       accept=".pdf,.doc,.docx"
                       required
-                      maxBytes={10 * 1024 * 1024}
+                      maxBytes={MAX_FILE_BYTES}
                       multiple={false}
                     />
                   </div>
@@ -332,7 +336,7 @@ export default function ApplyPage() {
                       accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
                       multiple
                       maxFiles={5}
-                      maxBytes={10 * 1024 * 1024}
+                      maxBytes={MAX_FILE_BYTES}
                     />
                   </div>
                 </div>

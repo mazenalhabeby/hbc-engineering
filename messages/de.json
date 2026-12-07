@@ -1360,6 +1360,7 @@
       "toastFail": "Die Bewerbung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
       "cvTooBig": "Der Lebenslauf darf höchstens 10 MB groß sein",
       "fileTooBig": "Die Datei „{name}“ ist größer als 10 MB",
+      "filesTooBigTotal": "Alle Dateien zusammen dürfen höchstens 35 MB groß sein",
       "tooMany": "Zu viele Dateien (max. {max}).",
       "isRequired": "{label} ist erforderlich",
       "errors": {
