@@ -41,7 +41,7 @@ The live site runs on the shared production server in `/opt/hbc-engineering` (a 
 3. recreates the container and polls `http://127.0.0.1:3500/` for up to 60 s;
 4. healthy: tags the image `hbc-engineering-app:stable`. Not healthy: puts `:stable` (the last image that passed) back and restarts it.
 
-**First deploy only:** the server checkout has untracked copies of `Dockerfile` and `docker-compose.yml` from before they were committed. Move them aside once (`mv Dockerfile Dockerfile.pre-ci; mv docker-compose.yml docker-compose.yml.pre-ci`), otherwise `git checkout` refuses to overwrite them.
+The server checkout used to have untracked copies of `Dockerfile` and `docker-compose.yml`; they were moved to `/root/backups/hbc-engineering-predeploy-20261207-200329` before the first deploy of this pipeline (2026-12-07). If `git checkout` ever refuses to overwrite an untracked file, move that file aside the same way.
 
 ## Docker image
 
@@ -79,6 +79,16 @@ See the table in the [README](../README.md#configuration). For production:
 | `/_next/static/*` | set by Next.js: `public, max-age=31536000, immutable` |
 | `/_next/image` | set by Next.js from `minimumCacheTTL`: `public, max-age=31536000, must-revalidate` (nginx caches these itself) |
 | everything | security headers (see [security.md](./security.md)) |
+
+On the server, nginx (`/etc/nginx/sites-available/hbc-engineering`) adds to that:
+
+| Path | nginx |
+|---|---|
+| `/_next/image`, `/images/*`, `/_next/static/*` | cached by nginx itself (`hbc_img` cache); browsers get `public, max-age=31536000, immutable` |
+| `/<file>.svg/png/ico/webp/jpg…` (files in the root of `public/`) | `public, max-age=86400, stale-while-revalidate=604800` |
+| pages, API, everything else | `no-cache` (revalidate every time, so never stale; not `no-store`, which would disable the browser's back/forward cache) |
+
+nginx sets no security headers itself: the app sends them on every response, so they appear once.
 
 Images use AVIF/WebP at device sizes 640–1920 with a 1-year minimum cache TTL; only local images are allowed (no remote image hosts are configured).
 
