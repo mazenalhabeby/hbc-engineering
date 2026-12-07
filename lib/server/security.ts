@@ -8,8 +8,9 @@ export { esc, clean, isEmail, safeUrl } from "@/lib/sanitize";
  * - `x-real-ip` is nginx's $remote_addr (the peer that connected to nginx);
  * - in `x-forwarded-for` only the right-most entry is added by our own proxy; entries to its left come
  *   from the client and can be forged, so the left-most entry is never used.
- * Residual risk: if the origin is reachable without Cloudflare, `cf-connecting-ip` can be forged too.
- * Restricting nginx to Cloudflare's IP ranges (or using its real_ip module) closes that.
+ * `cf-connecting-ip` can be trusted because nginx only accepts connections from Cloudflare's IP ranges
+ * (`if ($from_cloudflare = 0) { return 444; }` in the server's hbc-engineering site config, since
+ * 2026-12-07). If that gate is ever removed, a direct visitor could forge this header.
  */
 export function clientIp(request: NextRequest): string {
   const h = request.headers;
