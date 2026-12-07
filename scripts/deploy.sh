@@ -24,6 +24,8 @@ if ! docker image inspect "$IMAGE:stable" >/dev/null 2>&1 && docker image inspec
   docker tag "$IMAGE:latest" "$IMAGE:stable"
 fi
 
+old_id=$(docker image inspect -f '{{.Id}}' "$IMAGE:stable" 2>/dev/null || true)
+
 log "building $(git rev-parse --short HEAD)"
 docker compose build app
 
@@ -42,7 +44,9 @@ healthy() {
 if healthy; then
   log "healthy: $URL answers 200"
   docker tag "$IMAGE:latest" "$IMAGE:stable"
-  docker image prune -f >/dev/null
+  # Delete only the image this deploy replaced (the server is shared: never prune other images).
+  new_id=$(docker image inspect -f '{{.Id}}' "$IMAGE:latest")
+  if [ -n "$old_id" ] && [ "$old_id" != "$new_id" ]; then docker rmi "$old_id" >/dev/null 2>&1 || true; fi
   exit 0
 fi
 

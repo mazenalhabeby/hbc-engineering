@@ -37,6 +37,15 @@ describe("mail transport", () => {
     expect(said).toContain("SMTP_PASS is no longer read; use SMTP_PASSWORD");
   });
 
+  it("calls CONTACT_DRY_RUN an old name that still works, not an ignored one", async () => {
+    vi.stubEnv("CONTACT_DRY_RUN", "1");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const { getTransporter } = await load();
+    getTransporter();
+    expect(warn.mock.calls.flat().join("\n")).toContain("CONTACT_DRY_RUN is an old name (still honoured); use MAIL_DRY_RUN");
+  });
+
   it("without dry run it still refuses to start unconfigured", async () => {
     vi.stubEnv("MAIL_DRY_RUN", "");
     vi.stubEnv("CONTACT_DRY_RUN", "");

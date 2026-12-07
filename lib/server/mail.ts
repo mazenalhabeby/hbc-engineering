@@ -16,7 +16,10 @@ const RENAMED: Record<string, string> = {
 /** Say once, loudly, when an old env name is set: it is not read, so the setting would silently not apply. */
 function warnRenamedEnv() {
   for (const [old, now] of Object.entries(RENAMED)) {
-    if (process.env[old] !== undefined) console.warn(`[mail] ${old} is no longer read; use ${now} instead.`);
+    if (process.env[old] === undefined) continue;
+    // CONTACT_DRY_RUN is still honoured (see isDryRun) so it can never send real mail by mistake.
+    const status = old === "CONTACT_DRY_RUN" ? "is an old name (still honoured)" : "is no longer read";
+    console.warn(`[mail] ${old} ${status}; use ${now} instead.`);
   }
 }
 
