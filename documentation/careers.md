@@ -6,11 +6,11 @@ How job listings and applications work. (This replaces the old `CAREERS_SETUP.md
 
 | Piece | Where |
 |---|---|
-| Listing page | `app/[locale]/careers/page.tsx`: reads titles/summaries from `messages → careers.jobs.<slug>` |
-| Job detail page | `app/[locale]/careers/[slug]/page.tsx`: pre-rendered per language; unknown slug → 404; per-job SEO title/description |
-| Job content | English data + fallback: `app/[locale]/careers/jobsData.ts`. Translations: `messages/*.json → careers.jobs.<slug>` |
-| Apply form | `app/[locale]/careers/[slug]/apply/` (`page.tsx`, `schema.ts`, `_components/`) |
-| Thank-you page | `app/[locale]/careers/thank-you/` |
+| Listing page | `app/(legacy)/[locale]/careers/page.tsx`: reads titles/summaries from `messages → careers.jobs.<slug>` |
+| Job detail page | `app/(legacy)/[locale]/careers/[slug]/page.tsx`: pre-rendered per language; unknown slug → 404; per-job SEO title/description |
+| Job content | English data + fallback: `app/(legacy)/[locale]/careers/jobsData.ts`. Translations: `messages/*.json → careers.jobs.<slug>` |
+| Apply form | `app/(legacy)/[locale]/careers/[slug]/apply/` (`page.tsx`, `schema.ts`, `_components/`) |
+| Thank-you page | `app/(legacy)/[locale]/careers/thank-you/` |
 | Endpoint | `POST /api/apply` (see [api-reference.md](./api-reference.md)) |
 | Emails | `lib/server/email/apply.ts` |
 

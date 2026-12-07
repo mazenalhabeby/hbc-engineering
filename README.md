@@ -35,7 +35,7 @@ Browser ── React 19, Framer Motion, Three.js, Tailwind 4
    ▼
 Next.js 16 (App Router)
    ├─ proxy.ts ........... next-intl locale detection / prefixing
-   ├─ app/[locale]/* ..... pages, pre-rendered per language (SSG)
+   ├─ app/(legacy)/[locale]/* ..... pages, pre-rendered per language (SSG)
    ├─ app/api/* .......... form endpoints (contact, newsletter, corporate, apply)
    ├─ app/sitemap.ts, robots.ts, og.png/ ... SEO
    └─ lib/schemas, lib/server ... shared validation, mail, security

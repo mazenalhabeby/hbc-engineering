@@ -14,7 +14,7 @@
 
 ## Fonts
 
-Loaded via `next/font/google` in `app/[locale]/layout.tsx`:
+Loaded via `next/font/google` in `app/(legacy)/[locale]/layout.tsx`:
 
 | Font | CSS Variable | Usage | Weights |
 |------|-------------|-------|---------|

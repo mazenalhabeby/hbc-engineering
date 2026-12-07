@@ -42,7 +42,8 @@ docker run -d -p 3000:3000 --env-file /srv/hbc-site/.env hbc
 * **`NEXT_PUBLIC_*` values are compiled into the bundle at build time.** They must be build arguments, not runtime env vars. Without `NEXT_PUBLIC_SITE_URL` the canonical URLs, sitemap and social-preview URLs would default to `https://hbc-engineering.com` in production builds (and `http://localhost:3000` in development).
 * Runtime secrets (SMTP, recipients, `TURNSTILE_SECRET_KEY`) are normal environment variables.
 * Base image: `node:22-alpine`. The runtime stage installs the **musl build of sharp** for the machine's architecture, which makes Next.js image optimization work on Alpine.
-* The container runs `next start` on port 3000 behind the server's reverse proxy. Pass the real client IP in `X-Forwarded-For` (rate limiting uses it).
+* The container runs `next start` on port 3000 behind the server's reverse proxy. Rate limiting reads `cf-connecting-ip` (Cloudflare), then `x-real-ip`, then the right-most `X-Forwarded-For` entry, so the proxy must set `X-Real-IP` / append to `X-Forwarded-For`.
+* SMTP on port 587 requires STARTTLS (`requireTLS`); a loopback host such as the test sink is exempt.
 
 ## Environment variables
 
@@ -74,7 +75,7 @@ Redeploy the previous image/commit through `deploy.sh`, or revert the commit on 
 - [ ] SMTP credentials set and working (send a test through the contact form)
 - [ ] Recipient variables point at real inboxes
 - [ ] Turnstile keys configured (site key at build, secret at runtime)
-- [ ] TLS terminated at the reverse proxy; `X-Forwarded-For` forwarded
+- [ ] TLS terminated at the reverse proxy; `X-Real-IP` and `X-Forwarded-For` forwarded; origin reachable only through Cloudflare
 - [ ] GitHub secrets set; `/srv/hbc-site/deploy.sh` exists and is executable
 - [ ] Branch protection requires the CI checks on `main`
 - [ ] Outbound port 587 open; DNS points at the server

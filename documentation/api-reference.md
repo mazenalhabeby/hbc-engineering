@@ -1,24 +1,57 @@
 # API Reference
 
-Four `POST` endpoints under `/api/*`. They are called by the site's own forms; there is no public API and no authentication. All responses are JSON.
+Four `POST` endpoints under `/api/*`. They are called by the site's own forms; there is no public API and no authentication. Responses are JSON (one exception: the homepage quote form posted without JavaScript gets a redirect, see `/api/contact`).
 
 Common behaviour for **every** endpoint:
 
 | Concern | Behaviour |
 |---|---|
-| Body size | Rejected with **413** above the limit (100 KB; 20 KB newsletter; 62 MB apply) |
+| Origin | A browser `Origin` header from another site → **403** (blocks cross-site form posts). No `Origin` → allowed |
+| Content type | Only the types the endpoint reads (`multipart/form-data` / `application/x-www-form-urlencoded`, or `application/json` for corporate and the quote form); anything else, e.g. `text/plain`, → **415** |
+| Body size | No `Content-Length` → **411**; above the limit → **413** (100 KB; 20 KB newsletter; 62 MB apply). Checked before the body is read |
 | Honeypot | A filled hidden `website` field → **400** `Invalid submission` (contact, newsletter) |
 | CAPTCHA | If `TURNSTILE_SECRET_KEY` is set, the form must include `cf-turnstile-response`; missing/invalid/unverifiable → **400**. Unset → skipped |
-| Rate limit | **5 requests / hour / IP** and **3 / hour per recipient email**, else **429** `Too many requests. Please try again later.` (in-memory, resets on restart) |
+| Rate limit | **5 requests / hour / IP** and **3 / hour per recipient email**, else **429** `Too many requests. Please try again later.` (in-memory, resets on restart). The IP is `cf-connecting-ip`, else `x-real-ip`, else the right-most `X-Forwarded-For` entry (the one our proxy added; entries left of it are client-controlled) |
 | Text fields | Trimmed, control characters removed (CR/LF never allowed in single-line fields), length-capped |
 | `locale` | Optional. One of `en de fr it da no nl`; the visitor confirmation email is sent in that language. Unknown/missing → `en`. Emails to the HBC team are always English |
 | Errors | `{ "error": "<message>" }`. A **500** is always generic (`An unexpected error occurred. Please try again later.`); `details` is added only when `NODE_ENV=development` |
 
-Two emails are sent per successful request: a notification to the HBC team (reply-to = visitor) and a confirmation to the visitor.
+Two emails are sent per successful request: a notification to the HBC team (reply-to = visitor's name and address) and a confirmation to the visitor.
 
 ---
 
 ## `POST /api/contact`
+
+Serves two forms. A request with a `requestType` field is the **homepage quote form**; anything else is the **legacy contact form**.
+
+### Homepage quote form (`components/home/QuoteForm.tsx`)
+
+`application/json` (sent by `fetch`), or `application/x-www-form-urlencoded` when JavaScript is off.
+
+| Field | Required | Max | Notes |
+|---|---|---|---|
+| `name` | ✅ | 120 | |
+| `company` | ✅ | 160 | |
+| `email` | ✅ | 254 | validated, lowercased |
+| `phone` | ✅ | 40 | |
+| `requestType` | | | one of `REQUEST_TYPES` in `lib/quoteOptions.ts`; missing → first option |
+| `sites` | | | one of `SITES`; missing → first option |
+| `service` | | | one of `SERVICES`; missing → first option |
+| `message` | | 5000 | newlines kept |
+| `locale`, `website` | | | see above |
+
+* The form and the schema (`lib/schemas/quote.ts`) read the same option lists, so the server only accepts values the form offers.
+* No CAPTCHA: the form has no Turnstile widget; honeypot, origin check and rate limits apply.
+* Without JavaScript (plain form post with `Accept: text/html`) the response is a **303** back to `#quote` on the page the form was posted from (same site only), on success and on error alike.
+* Office email subject: `New Quote Request: <requestType> - <company>`; it lists request type and number of sites.
+
+```json
+200 { "success": true, "message": "Message sent successfully" }
+400 { "error": "Company is required" }
+400 { "error": "Please choose a valid request type" }
+```
+
+### Legacy contact form (`components/ContactForm.tsx`)
 
 `multipart/form-data`
 

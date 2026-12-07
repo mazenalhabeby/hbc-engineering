@@ -28,8 +28,8 @@ Open http://localhost:3000
 
 | Type | Convention | Example |
 |------|-----------|---------|
-| Pages | `page.tsx` in route directory | `app/[locale]/contact/page.tsx` |
-| Layouts | `layout.tsx` in route directory | `app/[locale]/layout.tsx` |
+| Pages | `page.tsx` in route directory | `app/(legacy)/[locale]/contact/page.tsx` |
+| Layouts | `layout.tsx` in route directory | `app/(legacy)/[locale]/layout.tsx` |
 | API Routes | `route.ts` in api directory | `app/api/contact/route.ts` |
 | Components | PascalCase | `ContactForm.tsx`, `GlassCard.tsx` |
 | UI Components | lowercase (shadcn convention) | `components/ui/button.tsx` |
@@ -151,7 +151,7 @@ update: rate limit for the newsletter endpoint
 
 ### Add a New Page
 
-1. Create `app/[locale]/my-page/page.tsx`. Server component by default; call `setRequestLocale` so the page is pre-rendered per language:
+1. Create `app/(legacy)/[locale]/my-page/page.tsx`. Server component by default; call `setRequestLocale` so the page is pre-rendered per language:
    ```typescript
    import { use } from 'react';
    import { useTranslations } from 'next-intl';
@@ -167,7 +167,7 @@ update: rate limit for the newsletter endpoint
      return <main>{t('title')}</main>;
    }
    ```
-   (For a **client** page, put the `generateMetadata` export in a sibling `layout.tsx`: see `app/[locale]/company/layout.tsx`.)
+   (For a **client** page, put the `generateMetadata` export in a sibling `layout.tsx`: see `app/(legacy)/[locale]/company/layout.tsx`.)
 2. Add the page text to **all 7** `messages/*.json` (`myPage.*`) **and** an entry `meta.pages.myPage` with `title` and `description` (about 150 characters).
 3. Add `'myPage'` to `PageKey` and `'/my-page'` to `PUBLIC_PATHS` in `lib/seo.ts` (this puts it in the sitemap with all language alternates).
 4. Add the route to `lib/urls.ts`; optionally add it to `components/navbar/Navbar.tsx`.
@@ -191,7 +191,7 @@ Follow the existing four routes. Each one has the same shape:
 
 ### Add a New Job Listing
 
-1. Add the English data to `app/[locale]/careers/jobsData.ts` (slug, title, responsibilities, qualifications, preferred, benefits, …). It is also the fallback.
+1. Add the English data to `app/(legacy)/[locale]/careers/jobsData.ts` (slug, title, responsibilities, qualifications, preferred, benefits, …). It is also the fallback.
 2. Add the same job under `careers.jobs.<slug>` in **all 7** `messages/*.json` (title, location, type, hours, travel, summary, tags, responsibilities, qualifications, preferred, benefits). `tests/messages.test.ts` fails if a locale is missing the content.
 3. The listing, detail page, apply page, sitemap entry and SEO metadata are generated from the slug.
 

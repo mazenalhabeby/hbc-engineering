@@ -4,6 +4,19 @@ Implementation history ordered newest to oldest.
 
 ---
 
+## 2026-12 - 2026 homepage integrated
+
+**New site (by Patrick Fletzberger)**
+- 2026 homepage, `/privacy` and `/terms` (`app/(home)`, `components/home`, `components/legal`): intro animation, cookie consent, quote form, JobPosting/Organization JSON-LD
+- Existing pages moved to the `app/(legacy)` route group; URLs unchanged
+
+**Integration onto the Next 16 stack**
+- Quote form runs on the hardened `/api/contact` (JSON and no-JS posts; shared option lists in `lib/quoteOptions.ts`)
+- Every form endpoint: same-origin check (403), content-type check (415), Content-Length required and capped (411/413), rate limit keyed on the proxy-seen IP instead of the forgeable left-most `X-Forwarded-For`
+- Content-Security-Policy; SMTP requires STARTTLS on port 587; reply-to set as `{ name, address }`
+- Intro respects reduced motion before hydration and can be skipped with Escape; header logo returns to the top of the page
+- `lib/company.ts` as the single source of contact data; English-only pages listed once in the sitemap; `/assets` media cached
+
 ## 2026-11 - Security, platform and internationalization overhaul
 
 **Security hotfix**

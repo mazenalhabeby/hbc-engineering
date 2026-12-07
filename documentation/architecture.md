@@ -2,7 +2,16 @@
 
 ## Overview
 
-A statically pre-rendered, seven-language marketing site on **Next.js 16 (App Router)** with four server endpoints that turn form submissions into emails. There is no database and no user accounts.
+A statically pre-rendered marketing site on **Next.js 16 (App Router)** with four server endpoints that turn form submissions into emails. There is no database and no user accounts.
+
+It has two parts, each with its own root layout (route groups):
+
+| Route group | Pages | Look | Languages |
+|---|---|---|---|
+| `app/(home)/[locale]` | `/` (2026 homepage), `/privacy`, `/terms` | 2026 design: components in `components/home/` and `components/legal/`, inline styles + `tokens.ts`, self-hosted Inter / Barlow Condensed, no Tailwind | English on every locale prefix (`lang="en"`, canonical = English URL); only `/en` is prebuilt |
+| `app/(legacy)/[locale]` | company, divisions, contact, careers, corporate, legal, privacy-policy | previous design (Tailwind, old navbar/footer) | all 7 languages |
+
+Company contact data (phone, email, addresses) of the 2026 site lives in `lib/company.ts`.
 
 ```
                       ┌────────────────────────────────────────────┐
@@ -11,7 +20,7 @@ A statically pre-rendered, seven-language marketing site on **Next.js 16 (App Ro
                                       │
               ┌───────────────────────┼───────────────────────────┐
               ▼                       ▼                           ▼
-   app/[locale]/*  (SSG)      app/api/*  (dynamic)     sitemap · robots · og.png
+   app/(legacy)/[locale]/*  (SSG)      app/api/*  (dynamic)     sitemap · robots · og.png
    pages per language         contact · newsletter     SEO endpoints (static)
                               corporate · apply
                                       │
@@ -25,7 +34,7 @@ A statically pre-rendered, seven-language marketing site on **Next.js 16 (App Ro
 ## Routing and rendering
 
 * **`proxy.ts`** (was `middleware.ts` before Next 16) runs next-intl's middleware. `localePrefix: "as-needed"`: English has no prefix, every other language does (`/de/contact`).
-* **Pre-rendering.** Every page under `app/[locale]` is generated at build time for all 7 languages (`generateStaticParams` in the layout). Server pages call `setRequestLocale(locale)`; without it next-intl falls back to per-request rendering. The apply form (`/careers/[slug]/apply`) is the one dynamic page. Job detail pages are pre-rendered via `generateStaticParams` over `jobsData.ts`.
+* **Pre-rendering.** The 2026 pages under `app/(home)/[locale]` are prebuilt for English only; other prefixes render the same English page on first request and are cached. Every page under `app/(legacy)/[locale]` is generated at build time for all 7 languages (`generateStaticParams` in the layout). Server pages call `setRequestLocale(locale)`; without it next-intl falls back to per-request rendering. The apply form (`/careers/[slug]/apply`) is the one dynamic page. Job detail pages are pre-rendered via `generateStaticParams` over `jobsData.ts`.
 * **Server vs client components.** Presentation-only pages and sections are server components (fire protection, intelligent building, job detail, About, Values, …). Pages that use scroll animation, forms or `dynamic(..., { ssr: false })` are client components. Client pages get their metadata from a sibling `layout.tsx` (see SEO).
 * **Static assets** are cached immutably (`next.config.ts` headers); images go through `next/image` (AVIF/WebP, `sharp` in the Docker image).
 
@@ -42,7 +51,7 @@ A statically pre-rendered, seven-language marketing site on **Next.js 16 (App Ro
 
 `tests/messages.test.ts` enforces identical keys, matching placeholders and tags, no empty values, and that every message formats, across all locales. The `meta.*` namespace feeds page titles/descriptions; the `email.*` namespace feeds visitor emails.
 
-Job content (responsibilities, qualifications, …) is in `messages/<locale>.json → careers.jobs.<slug>`, with English fallback data in `app/[locale]/careers/jobsData.ts`. **Legal notice and privacy policy are English-only** pending a qualified legal translation.
+Job content (responsibilities, qualifications, …) is in `messages/<locale>.json → careers.jobs.<slug>`, with English fallback data in `app/(legacy)/[locale]/careers/jobsData.ts`. **Legal notice and privacy policy are English-only** pending a qualified legal translation.
 
 ## Form pipeline
 
@@ -51,8 +60,9 @@ Browser form ──▶ shared Zod schema (lib/schemas/*)  friendly errors before
       │  FormData / JSON  (+ locale, + Turnstile token)
       ▼
 POST /api/<form>
-  1. tooLarge()         Content-Length cap (100 KB; 62 MB for applications)
-  2. parse body
+  1. checkRequest()     same-origin check (403), Content-Length required and capped
+                        (411/413; 100 KB, 62 MB for applications), content type (415)
+  2. parse body         FormData or JSON (contact accepts both: legacy form / quote form)
   3. honeypot           hidden `website` field → 400
   4. verifyTurnstile()  skipped until TURNSTILE_SECRET_KEY is set; then fails closed
   5. schema.safeParse   trims, strips control chars, caps lengths, validates email, normalises locale
@@ -62,7 +72,7 @@ POST /api/<form>
   └▶ { success: true, … }   or  { error }   (500s never leak internals)
 ```
 
-`lib/schemas/` is imported by both the browser (contact, newsletter and corporate forms validate with it before submitting) and the API routes, so validation cannot drift. The careers apply form keeps its larger multi-step schema in `app/[locale]/careers/[slug]/apply/schema.ts`; its messages are translation keys, translated by a resolver wrapper in the page.
+`lib/schemas/` is imported by both the browser (contact, newsletter and corporate forms validate with it before submitting) and the API routes, so validation cannot drift. The careers apply form keeps its larger multi-step schema in `app/(legacy)/[locale]/careers/[slug]/apply/schema.ts`; its messages are translation keys, translated by a resolver wrapper in the page.
 
 ## Email
 
@@ -78,7 +88,7 @@ POST /api/<form>
 
 ## Layout and key components
 
-Root layout (`app/[locale]/layout.tsx`): fonts (`next/font`), `HBCGrandLoaderFull` (preloader), `LenisProvider` (smooth scroll), `Navbar`, page, `Footer` (with the newsletter form). The home page composes `Hero` (3D logo via React Three Fiber, client-only), `CoreServices`, `About`, `ValuesSection`, `SolutionsByAudience`. `components/pinned-showcase/` is the shared scroll-pinned showcase used by the industrial and IT pages.
+Root layout (`app/(legacy)/[locale]/layout.tsx`): fonts (`next/font`), `HBCGrandLoaderFull` (preloader), `LenisProvider` (smooth scroll), `Navbar`, page, `Footer` (with the newsletter form). The home page composes `Hero` (3D logo via React Three Fiber, client-only), `CoreServices`, `About`, `ValuesSection`, `SolutionsByAudience`. `components/pinned-showcase/` is the shared scroll-pinned showcase used by the industrial and IT pages.
 
 ## External services
 
