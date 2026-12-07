@@ -74,7 +74,10 @@ See the table in the [README](../README.md#configuration). For production:
 
 | Path | Cache-Control |
 |---|---|
-| `/images/*`, `/_next/static/*`, `/_next/image/*`, `/hbc-logo.glb` | `public, max-age=31536000, immutable` |
+| `/images/*`, `/hbc-logo.glb` | `public, max-age=31536000, immutable` |
+| `/assets/*` (2026 homepage media; names not hashed) | `public, max-age=86400, stale-while-revalidate=604800` |
+| `/_next/static/*` | set by Next.js: `public, max-age=31536000, immutable` |
+| `/_next/image` | set by Next.js from `minimumCacheTTL`: `public, max-age=31536000, must-revalidate` (nginx caches these itself) |
 | everything | security headers (see [security.md](./security.md)) |
 
 Images use AVIF/WebP at device sizes 640–1920 with a 1-year minimum cache TTL; only local images are allowed (no remote image hosts are configured).

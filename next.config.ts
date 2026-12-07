@@ -60,6 +60,8 @@ const nextConfig: NextConfig = {
           { key: 'Content-Security-Policy', value: csp },
         ],
       },
+      // /_next/static (immutable) and /_next/image (minimumCacheTTL above) get their Cache-Control
+      // from Next.js itself; setting it here too only triggers a build warning.
       {
         // 2026 homepage media (not content-hashed, so a day of caching, then revalidate)
         source: '/assets/:path*',
@@ -69,18 +71,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/images/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/_next/image/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
