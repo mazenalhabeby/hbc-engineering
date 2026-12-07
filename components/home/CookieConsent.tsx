@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { INTRO_END_EVENT, isIntroActive } from "./introState";
+import { C } from "./tokens";
 
 const KEY = "hbc-cookie-consent";
 const OPEN_EVENT = "hbc:cookie-settings";
@@ -47,7 +48,7 @@ const btn: CSSProperties = {
   fontSize: 14,
   borderRadius: 4,
   cursor: "pointer",
-  color: "#ffffff",
+  color: C.white,
 };
 
 export default function CookieBanner() {
@@ -86,8 +87,8 @@ export default function CookieBanner() {
           zIndex: 50,
           maxWidth: 980,
           margin: "0 auto",
-          background: "#15223B",
-          color: "#ffffff",
+          background: C.navy,
+          color: C.white,
           borderRadius: 8,
           boxShadow: "0 20px 50px rgba(0,0,0,.35)",
           padding: "20px 24px",
@@ -100,7 +101,7 @@ export default function CookieBanner() {
         <div style={{ flex: "1 1 420px", fontSize: 14, lineHeight: 1.6, color: "#E6EAF0" }}>
           We use essential cookies to run this site. With your consent, we would also use analytics cookies to understand
           how the site is used. See our{" "}
-          <Link href="/privacy" style={{ color: "#ffffff", textDecoration: "underline" }}>
+          <Link href="/privacy" style={{ color: C.white, textDecoration: "underline" }}>
             Privacy Policy
           </Link>
           .
@@ -109,7 +110,7 @@ export default function CookieBanner() {
           <button
             type="button"
             data-cookie="decline"
-            style={{ ...btn, border: "2px solid #ffffff", background: "transparent" }}
+            style={{ ...btn, border: `2px solid ${C.white}`, background: "transparent" }}
             onClick={() => {
               setConsent("declined");
               setOpen(false);
@@ -120,7 +121,7 @@ export default function CookieBanner() {
           <button
             type="button"
             data-cookie="accept"
-            style={{ ...btn, border: 0, background: "#B3261E" }}
+            style={{ ...btn, border: 0, background: C.red }}
             onClick={() => {
               setConsent("accepted");
               setOpen(false);

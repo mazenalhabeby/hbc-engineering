@@ -18,10 +18,7 @@ export const C = {
 export const FONT_BODY = "var(--font-inter), system-ui, sans-serif";
 export const FONT_HEAD = "var(--font-barlow), sans-serif";
 
-export const PHONE = "+1 (469) 475-4604";
-export const PHONE_HREF = "tel:+14694754604";
-export const EMAIL = "office@hbc-engineering.com";
-export const EMAIL_HREF = `mailto:${EMAIL}`;
+export { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF } from "@/lib/company";
 
 /** Small uppercase label above section headings. */
 export const eyebrow = (color: string = C.red, marginBottom = 12): CSSProperties => ({

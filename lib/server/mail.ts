@@ -1,4 +1,5 @@
 import nodemailer, { type Transporter } from "nodemailer";
+import { EMAIL } from "@/lib/company";
 
 let transporter: Transporter | null = null;
 
@@ -30,10 +31,10 @@ export const fromCareers = () =>
 
 /** Recipient addresses (all overridable by env). */
 export const recipients = {
-  office: () => process.env.OFFICE_EMAIL || "office@hbc-engineering.com",
-  contact: () => process.env.CONTACT_RECIPIENT_EMAIL || "office@hbc-engineering.com",
-  corporate: () => process.env.CORPORATE_RECIPIENT_EMAIL || "office@hbc-engineering.com",
-  newsletter: () => process.env.NEWSLETTER_RECIPIENT_EMAIL || "office@hbc-engineering.com",
+  office: () => process.env.OFFICE_EMAIL || EMAIL,
+  contact: () => process.env.CONTACT_RECIPIENT_EMAIL || EMAIL,
+  corporate: () => process.env.CORPORATE_RECIPIENT_EMAIL || EMAIL,
+  newsletter: () => process.env.NEWSLETTER_RECIPIENT_EMAIL || EMAIL,
   careers: () => process.env.CAREERS_EMAIL || "careers@hbc-engineering.com",
   applications: () => process.env.APPLICATION_RECIPIENT_EMAIL || "careers@hbc-engineering.com",
 };

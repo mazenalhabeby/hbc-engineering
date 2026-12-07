@@ -39,8 +39,11 @@ export const viewport: Viewport = {
   themeColor: "#15223B",
 };
 
+// The 2026 site is English only, so only the English pages are prebuilt. The other locale
+// prefixes (/de, /fr, ...) still work: they render the same English page on first request
+// and are cached from then on.
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [{ locale: routing.defaultLocale }];
 }
 
 export default async function SiteLayout({

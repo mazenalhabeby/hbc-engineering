@@ -61,6 +61,13 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // 2026 homepage media (not content-hashed, so a day of caching, then revalidate)
+        source: '/assets/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
+      },
+      {
         source: '/images/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },

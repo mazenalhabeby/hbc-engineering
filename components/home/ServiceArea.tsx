@@ -1,17 +1,18 @@
+import { AT_ENTITY, US_ENTITY } from "@/lib/company";
 import { C, FONT_HEAD, eyebrow, heading, lead } from "./tokens";
 
 const OFFICES = [
   {
     label: "Headquarters · USA",
-    name: "HBC USA Inc.",
+    name: US_ENTITY.name,
     city: "Dallas, Texas",
-    address: ["4245 N Central Expy, Suite 490", "Dallas, TX 75205, USA"],
+    address: US_ENTITY.lines,
   },
   {
     label: "Headquarters · Austria",
-    name: "HBC GmbH",
+    name: AT_ENTITY.name,
     city: "Upper Austria",
-    address: ["Kapellenstraße 30", "4664 Laakirchen, Austria"],
+    address: AT_ENTITY.lines,
   },
 ];
 

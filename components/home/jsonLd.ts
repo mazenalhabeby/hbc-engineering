@@ -1,16 +1,11 @@
+import { AT_ENTITY, EMAIL, PHONE_INTL, US_ENTITY, postalAddress } from "@/lib/company";
+import { SITE_URL } from "@/lib/seo";
 import { JOBS } from "./jobs";
 
-const SITE = "https://www.hbc-engineering.com/";
+const SITE = `${SITE_URL}/`;
 const DATE_POSTED = "2026-12-07";
 
-const dallas = {
-  "@type": "PostalAddress",
-  streetAddress: "4245 N Central Expy, Suite 490",
-  addressLocality: "Dallas",
-  addressRegion: "TX",
-  postalCode: "75205",
-  addressCountry: "US",
-};
+const dallas = postalAddress(US_ENTITY);
 
 /** Structured data: Organization + one JobPosting per open position (Google Jobs). */
 export const homeJsonLd = {
@@ -18,23 +13,17 @@ export const homeJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      name: "HBC USA Inc.",
+      name: US_ENTITY.name,
       alternateName: "HBC Engineering",
       url: SITE,
       logo: `${SITE}assets/img/hbc-logo.webp`,
-      telephone: "+1-469-475-4604",
-      email: "office@hbc-engineering.com",
+      telephone: PHONE_INTL,
+      email: EMAIL,
       address: dallas,
       parentOrganization: {
         "@type": "Organization",
-        name: "HBC GmbH",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Kapellenstraße 30",
-          addressLocality: "Laakirchen",
-          postalCode: "4664",
-          addressCountry: "AT",
-        },
+        name: AT_ENTITY.name,
+        address: postalAddress(AT_ENTITY),
       },
       areaServed: "US",
       sameAs: ["https://www.hbcfield.com"],

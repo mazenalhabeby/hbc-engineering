@@ -1,5 +1,5 @@
 import BackgroundVideo from "./BackgroundVideo";
-import { C, EMAIL, EMAIL_HREF, FONT_HEAD, PHONE, PHONE_HREF, btnOutline, btnPrimary } from "./tokens";
+import { C, EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, btnOutline, btnPrimary, eyebrow, heading } from "./tokens";
 
 const PROMISES = [
   "✓ Response within 1 business day",
@@ -31,17 +31,7 @@ export default function Hero() {
         }}
       >
         <div style={{ flex: "999 1 560px", minWidth: 0 }}>
-          <div
-            style={{
-              fontFamily: FONT_HEAD,
-              fontWeight: 600,
-              fontSize: 18,
-              letterSpacing: ".18em",
-              textTransform: "uppercase",
-              color: C.coral,
-              marginBottom: 20,
-            }}
-          >
+          <div style={{ ...eyebrow(C.coral, 20), fontSize: 18 }}>
             <svg
               width="18"
               height="18"
@@ -54,17 +44,7 @@ export default function Hero() {
             </svg>
             Engineering &amp; Maintenance · Texas-Based, Nationwide
           </div>
-          <h2
-            style={{
-              fontFamily: FONT_HEAD,
-              fontWeight: 700,
-              fontSize: 84,
-              lineHeight: 0.98,
-              margin: "0 0 24px",
-              textTransform: "uppercase",
-              letterSpacing: ".01em",
-            }}
-          >
+          <h2 style={heading(84, { lineHeight: 0.98, margin: "0 0 24px", letterSpacing: ".01em" })}>
             We Build It.
             <br />
             We Keep It Running.
@@ -116,16 +96,7 @@ export default function Hero() {
             </svg>
             Line down?
           </div>
-          <div
-            style={{
-              fontFamily: FONT_HEAD,
-              fontWeight: 700,
-              fontSize: 34,
-              lineHeight: 1.05,
-              textTransform: "uppercase",
-              marginBottom: 12,
-            }}
-          >
+          <div style={heading(34, { lineHeight: 1.05, marginBottom: 12 })}>
             24/7 Emergency Response
           </div>
           <p style={{ fontSize: 15, lineHeight: 1.55, color: C.slate, margin: "0 0 24px" }}>

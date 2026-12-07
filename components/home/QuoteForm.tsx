@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { REQUEST_TYPES, SERVICES, SITES } from "@/lib/quoteOptions";
-import { C, EMAIL } from "./tokens";
+import { C, EMAIL, PHONE } from "./tokens";
 
 const label = { display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600 } as const;
 const fullRow = { ...label, gridColumn: "1 / -1" } as const;
@@ -177,8 +177,7 @@ export default function QuoteForm() {
           role="alert"
           style={{ background: "#FDECEA", color: "#8C1D17", borderRadius: 4, padding: 16, fontSize: 15, fontWeight: 600 }}
         >
-          Your email app was opened with your request so you can send it directly. You can also call us at +1 (469)
-          475-4604.
+          Your email app was opened with your request so you can send it directly. You can also call us at {PHONE}.
         </div>
       </div>
       <div style={{ gridColumn: "1 / -1", fontSize: 12, lineHeight: 1.5, color: C.muted }}>

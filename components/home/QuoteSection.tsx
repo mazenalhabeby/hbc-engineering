@@ -1,3 +1,4 @@
+import { US_ENTITY } from "@/lib/company";
 import QuoteForm from "./QuoteForm";
 import { C, EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, eyebrow, heading, lead } from "./tokens";
 
@@ -25,7 +26,7 @@ export default function QuoteSection() {
               <span style={{ fontWeight: 700 }}>Email:</span> <a href={EMAIL_HREF}>{EMAIL}</a>
             </div>
             <div>
-              <span style={{ fontWeight: 700 }}>HBC USA Inc.:</span> 4245 N Central Expy, Suite 490, Dallas, TX 75205, USA
+              <span style={{ fontWeight: 700 }}>{US_ENTITY.name}:</span> {US_ENTITY.lines.join(", ")}
             </div>
             <div
               style={{

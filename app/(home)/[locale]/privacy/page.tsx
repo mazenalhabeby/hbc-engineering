@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalContact } from "@/components/legal/LegalPage";
+import { EMAIL, EMAIL_HREF } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | HBC Engineering",
@@ -91,7 +92,7 @@ export default function PrivacyPage() {
         withdraw consent at any time, and to lodge a complaint with a supervisory authority.
       </p>
       <p>
-        To exercise any of these rights, email <a href="mailto:office@hbc-engineering.com">office@hbc-engineering.com</a>{" "}
+        To exercise any of these rights, email <a href={EMAIL_HREF}>{EMAIL}</a>{" "}
         with the subject &quot;Privacy Request&quot;. We will verify your request and respond within the time required by
         law. We will not discriminate against you for exercising your rights.
       </p>

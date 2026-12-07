@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AT_ENTITY, EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, US_ENTITY } from "@/lib/company";
 import "./legal.css";
 
 /** Shared frame of /privacy and /terms (header with logo + back link, footer). */
@@ -48,22 +49,22 @@ export function LegalContact() {
   return (
     <>
       <p>
-        <strong>HBC USA Inc.</strong>
+        <strong>{US_ENTITY.name}</strong>
         <br />
-        4245 N Central Expy, Suite 490
+        {US_ENTITY.lines[0]}
         <br />
-        Dallas, TX 75205, USA
+        {US_ENTITY.lines[1]}
         <br />
-        Phone: <a href="tel:+14694754604">+1 (469) 475-4604</a>
+        Phone: <a href={PHONE_HREF}>{PHONE}</a>
         <br />
-        Email: <a href="mailto:office@hbc-engineering.com">office@hbc-engineering.com</a>
+        Email: <a href={EMAIL_HREF}>{EMAIL}</a>
       </p>
       <p>
-        <strong>HBC GmbH</strong>
+        <strong>{AT_ENTITY.name}</strong>
         <br />
-        Kapellenstraße 30
+        {AT_ENTITY.lines[0]}
         <br />
-        4664 Laakirchen, Austria
+        {AT_ENTITY.lines[1]}
       </p>
     </>
   );

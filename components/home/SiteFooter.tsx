@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsLink } from "./CookieConsent";
+import { AT_ENTITY, US_ENTITY } from "@/lib/company";
 import { C, EMAIL, EMAIL_HREF, PHONE, PHONE_HREF } from "./tokens";
 
 const col = { display: "flex", flexDirection: "column", gap: 10, fontSize: 14 } as const;
@@ -53,18 +54,18 @@ export default function SiteFooter() {
             <a href={PHONE_HREF} style={{ color: C.white, fontWeight: 700, fontSize: 18 }}>{PHONE}</a>
             <a href={EMAIL_HREF} style={link}>{EMAIL}</a>
             <div>
-              HBC USA Inc.
+              {US_ENTITY.name}
               <br />
-              4245 N Central Expy, Suite 490
+              {US_ENTITY.lines[0]}
               <br />
-              Dallas, TX 75205, USA
+              {US_ENTITY.lines[1]}
             </div>
             <div style={{ marginTop: 8 }}>
-              HBC GmbH
+              {AT_ENTITY.name}
               <br />
-              Kapellenstraße 30
+              {AT_ENTITY.lines[0]}
               <br />
-              4664 Laakirchen, Austria
+              {AT_ENTITY.lines[1]}
             </div>
           </div>
         </div>

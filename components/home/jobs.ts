@@ -1,3 +1,5 @@
+import { EMAIL } from "@/lib/company";
+
 /** Open positions – used by <OpenPositions /> and by the JobPosting JSON-LD. */
 export type Job = {
   title: string;
@@ -97,5 +99,5 @@ export const JOBS: Job[] = [
 /** mailto: link with a prefilled subject, e.g. "Application: Industrial Mechanic – Dallas, TX". */
 export function applyHref(job: Job) {
   const subject = encodeURIComponent(`Application: ${job.title} – Dallas, TX`).replace(/\(/g, "%28").replace(/\)/g, "%29");
-  return `mailto:office@hbc-engineering.com?subject=${subject}`;
+  return `mailto:${EMAIL}?subject=${subject}`;
 }
