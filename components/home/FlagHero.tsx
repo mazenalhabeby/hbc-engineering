@@ -40,11 +40,11 @@ export default function FlagHero() {
       >
         <HbcMark>
           <Image
-            src="/assets/img/hbc-letters.webp"
+            src="/assets/img/hbc-mark-letters.svg"
             alt="HBC Engineering"
-            width={700}
-            height={371}
-            sizes="(max-width: 700px) 40vw, 280px"
+            width={1390}
+            height={736}
+            unoptimized
             loading="eager"
             style={{ position: "relative", width: "100%", height: "auto", display: "block" }}
           />

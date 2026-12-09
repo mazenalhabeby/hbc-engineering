@@ -49,7 +49,7 @@ export default function Intro() {
       const markW = r.width * LOGO_MARK.w;
       il.style.setProperty("--tx", `${r.left + r.width * LOGO_MARK.cx}px`);
       il.style.setProperty("--ty", `${r.top + r.height * LOGO_MARK.cy}px`);
-      il.style.setProperty("--ts", String(markW / (il.offsetWidth * 0.972)));
+      il.style.setProperty("--ts", String(markW / il.offsetWidth)); // same 1390×736 mark box in both
     }
 
     // If the animation already finished before hydration (slow connection), clean up now.
@@ -87,22 +87,22 @@ export default function Intro() {
         ))}
       </div>
       <Image
-        src="/assets/img/sphere.webp"
+        src="/assets/img/hbc-sphere.svg"
         alt=""
         width={200}
         height={200}
-        sizes="72px"
+        unoptimized
         loading="eager"
         className="hbc-intro-dot"
       />
       <div className="hbc-intro-logo" id="hbc-intro-logo" ref={logoRef}>
         <HbcMark idSuffix="I">
           <Image
-            src="/assets/img/hbc-letters.webp"
+            src="/assets/img/hbc-mark-letters.svg"
             alt=""
-            width={700}
-            height={371}
-            sizes="(max-width: 718px) 78vw, 560px"
+            width={1390}
+            height={736}
+            unoptimized
             loading="eager"
             style={{ position: "relative" }}
           />

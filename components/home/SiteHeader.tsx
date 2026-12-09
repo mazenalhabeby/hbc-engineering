@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeaderLogo from "./HeaderLogo";
 import { C, btnPrimary } from "./tokens";
 
 const NAV = [
@@ -26,19 +26,8 @@ export default function SiteHeader() {
         }}
       >
         <a href="#top" style={{ display: "flex", alignItems: "center" }}>
-          {/* Light-mode logo (white header): HBC mark + ENGINEERING, slogan under both. 1372×399 box;
-              Intro.tsx aims the intro's flying mark at the mark inside it (see LOGO_MARK there). */}
-          <Image
-            src="/assets/img/hbc-logo-row-light.svg"
-            alt="HBC Engineering"
-            width={1372}
-            height={399}
-            unoptimized
-            priority
-            id="hdr-logo"
-            className="hdr-logo"
-            style={{ height: 72, width: "auto", maxWidth: "70vw", display: "block" }}
-          />
+          {/* Light-mode logo (white header): HBC mark + ENGINEERING, slogan under both (animated after the intro). */}
+          <HeaderLogo style={{ height: 72, maxWidth: "70vw" }} />
         </a>
 
         <nav className="mainnav" style={{ display: "flex", flexWrap: "wrap", gap: 22, fontSize: 15, fontWeight: 600 }}>

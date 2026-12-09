@@ -31,10 +31,21 @@
 @keyframes hbcFlash{0%,47%{opacity:0;transform:scale(.3)}49%{opacity:1;transform:scale(2.5)}58%{opacity:0;transform:scale(9)}100%{opacity:0}}
 @keyframes hbcShock{0%,48%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.5)}62%{opacity:0;transform:scale(9)}100%{opacity:0}}
 @keyframes hbcPart{0%,48%{opacity:0;transform:translate(0,0) scale(1)}49%{opacity:1;transform:translate(0,0) scale(1.2)}64%{opacity:0;transform:translate(var(--px),var(--py)) scale(.3)}100%{opacity:0}}
-@keyframes hbcLogo{0%,49%{opacity:0;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4)}57%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.06)}61%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}76%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}80%{opacity:1;left:50%;top:44%;transform:translate(-50%,-50%) scale(.82)}93%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}97%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}100%{opacity:0;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}}
+@keyframes hbcLogo{0%,49%{opacity:0;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4)}57%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.06)}61%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}76%{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(1)}80%{opacity:1;left:50%;top:44%;transform:translate(-50%,-50%) scale(.82)}93%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts));animation-timing-function:ease-in-out}100%{opacity:0;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(var(--ts))}}
 @keyframes hbcWord{0%,76%{opacity:1}82%,100%{opacity:0}}
 @keyframes hbcIntroBg{0%,80%{opacity:1}94%,100%{opacity:0}}
 @keyframes hbcBg2{0%,80%{opacity:1}88%,100%{opacity:0}}
+/* Header logo (HeaderLogo.tsx) during the intro: the mark stays hidden while the intro mark flies in, then
+   cross-fades with it (93%→100%) so the dark mark seems to turn into the light one. The text waits; when the
+   intro ends, .hdr-typing types ENGINEERING letter by letter, then fades the slogan in. */
+html.hbc-show-intro .hdr-logo-mark{animation:hbcHdrLogo 5.2s forwards}
+html.hbc-show-intro .hdr-l,html.hbc-show-intro .hdr-tag{opacity:0}
+.hdr-typing .hdr-l{animation:hdrType 70ms ease-out both;animation-delay:calc(60ms + var(--i) * 45ms)}
+.hdr-typing .hdr-tag{animation:hdrTag .45s ease-out both;animation-delay:.62s}
+@keyframes hdrType{from{opacity:0}to{opacity:1}}
+@keyframes hdrTag{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.hdr-typing .hdr-l,.hdr-typing .hdr-tag{animation:none}}
+@keyframes hbcHdrLogo{0%,93%{opacity:0;animation-timing-function:ease-in-out}100%{opacity:1}}
 @keyframes hbcIntroEnd{0%,99%{visibility:visible}100%{visibility:hidden;pointer-events:none}}
 @media (prefers-reduced-motion: reduce){.hbc-intro{display:none}}
 .hbc-intro{display:none!important}

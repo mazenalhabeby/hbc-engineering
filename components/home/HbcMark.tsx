@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { COMET_PATH, RING_PATH } from "./markPaths";
 
 /**
- * The HBC mark: letters image plus an SVG ring with an orbiting comet (CSS animation
- * "hbcOrbit" in home.css). Used in the flag hero and in the intro.
+ * The HBC mark: letters image (hbc-mark-letters.svg, dark-background metal) on top of an SVG ring
+ * with an orbiting comet (CSS animation "hbcOrbit" in home.css). Used in the flag hero and in the intro.
+ * The comet only shows where the ring is drawn (mask), so it hides behind the letters and in the C.
  * `idSuffix` keeps the SVG gradient/filter/mask ids unique when the mark appears twice.
  */
 export default function HbcMark({ idSuffix = "", children }: { idSuffix?: string; children: ReactNode }) {
@@ -44,6 +45,7 @@ export default function HbcMark({ idSuffix = "", children }: { idSuffix?: string
             strokeWidth="24"
             strokeLinecap="round"
             strokeDasharray="322 2154"
+            pathLength={2476}
             filter={`url(#${f})`}
             opacity=".85"
           />
@@ -55,6 +57,7 @@ export default function HbcMark({ idSuffix = "", children }: { idSuffix?: string
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray="322 2154"
+            pathLength={2476}
           />
         </g>
       </svg>
