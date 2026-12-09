@@ -22,13 +22,14 @@ export default function SiteFooter() {
           }}
         >
           <div>
+            {/* Dark-mode logo (navy footer): HBC mark + ENGINEERING, slogan under both. */}
             <Image
-              src="/assets/img/hbc-logo-dark.webp"
+              src="/assets/img/hbc-logo-row-dark.svg"
               alt="HBC Engineering"
-              width={900}
-              height={140}
-              sizes="310px"
-              style={{ height: 48, width: "auto", maxWidth: "100%", display: "block", marginBottom: 18 }}
+              width={1372}
+              height={399}
+              unoptimized
+              style={{ width: 300, height: "auto", maxWidth: "100%", display: "block", marginBottom: 18 }}
             />
             <div style={{ fontSize: 14, lineHeight: 1.6 }}>
               Engineering, new build and industrial maintenance — plus fire protection, smart buildings and IT.

@@ -12,13 +12,13 @@ export default function LegalPage({ title, updated, children }: { title: string;
         <div className="bar">
           <Link href="/">
             <Image
-              src="/assets/img/hbc-logo.webp"
+              src="/assets/img/hbc-logo-row-light.svg"
               alt="HBC Engineering"
-              width={900}
-              height={140}
-              sizes="300px"
-              loading="eager"
-              style={{ height: 46, width: "auto", display: "block" }}
+              width={1372}
+              height={399}
+              unoptimized
+              priority
+              style={{ height: 60, width: "auto", maxWidth: "60vw", display: "block" }}
             />
           </Link>
           <Link href="/" style={{ fontWeight: 700, fontSize: 15, color: "#15223B", textDecoration: "none" }}>
