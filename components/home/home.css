@@ -50,7 +50,7 @@ html.hbc-show-intro .hbc-intro{display:block!important}
   .hbc-home .mnav[open]>div{position:absolute;left:0;right:0;top:100%;background:#ffffff;padding:0 20px 12px;box-shadow:0 16px 32px rgba(21,34,59,.18)}
   .hbc-home .u-sub{display:none}
   .hbc-home .u-links a:not(:first-child){display:none}
-  .hbc-home .hdr-logo{height:38px!important}
+  .hbc-home .hdr-logo{height:54px!important}
   .hbc-home .hdr-cta{padding:10px 14px!important;font-size:14px!important}
   .hbc-home .hero-logo{width:40%!important;top:20px!important;min-width:0!important}
   .hbc-home .hero-logo div{font-size:8px!important;letter-spacing:.22em!important}

@@ -26,16 +26,18 @@ export default function SiteHeader() {
         }}
       >
         <a href="#top" style={{ display: "flex", alignItems: "center" }}>
+          {/* Light-mode logo (white header): HBC mark + ENGINEERING, slogan under both. 1372×399 box;
+              Intro.tsx aims the intro's flying mark at the mark inside it (see LOGO_MARK there). */}
           <Image
-            src="/assets/img/hbc-logo.webp"
+            src="/assets/img/hbc-logo-row-light.svg"
             alt="HBC Engineering"
-            width={900}
-            height={140}
-            sizes="300px"
-            loading="eager"
+            width={1372}
+            height={399}
+            unoptimized
+            priority
             id="hdr-logo"
             className="hdr-logo"
-            style={{ height: 46, width: "auto", maxWidth: "70vw", display: "block" }}
+            style={{ height: 72, width: "auto", maxWidth: "70vw", display: "block" }}
           />
         </a>
 

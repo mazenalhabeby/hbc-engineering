@@ -7,6 +7,10 @@ import { INTRO_CLASS, INTRO_END_EVENT, isIntroActive } from "./introState";
 
 const PARTICLES = Array.from({ length: 12 });
 
+/** Where the HBC mark sits inside the header logo (hbc-logo-row-light.svg, 1372×399), as fractions
+ *  of the logo box: mark centre x/y and mark width. Update together with that file. */
+const LOGO_MARK = { cx: 315.33 / 1372, cy: 164.64 / 399, w: 583.8 / 1372 };
+
 /**
  * First-visit intro (≈5 s): a bouncing sphere bursts into the HBC mark, which then flies
  * into the header logo. Visible only while <html> has the class set by INTRO_BOOT_SCRIPT
@@ -42,9 +46,9 @@ export default function Intro() {
     const il = logoRef.current;
     if (hdr && il) {
       const r = hdr.getBoundingClientRect();
-      const markW = ((r.height * 774) / 120) * 0.2933;
-      il.style.setProperty("--tx", `${r.left + markW / 2}px`);
-      il.style.setProperty("--ty", `${r.top + r.height / 2}px`);
+      const markW = r.width * LOGO_MARK.w;
+      il.style.setProperty("--tx", `${r.left + r.width * LOGO_MARK.cx}px`);
+      il.style.setProperty("--ty", `${r.top + r.height * LOGO_MARK.cy}px`);
       il.style.setProperty("--ts", String(markW / (il.offsetWidth * 0.972)));
     }
 
