@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow_Condensed, Great_Vibes, Inter } from "next/font/google";
 import { routing } from "@/i18n/routing";
+import ChristmasDecor from "@/components/ChristmasDecor";
 import "./base.css";
 
 // Root layout for the 2026 site (homepage, /privacy, /terms).
@@ -11,6 +12,9 @@ import "./base.css";
 // Fonts are self-hosted by next/font (no request to Google from the visitor's browser).
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", adjustFontFallback: false });
 const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap", adjustFontFallback: false });
+// Script font for the Christmas greeting ("Merry Christmas"), exposed as --font-xmas.
+// preload: false – the file is only downloaded when the greeting is on screen (1 Dec – 6 Jan).
+const xmasFont = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-xmas", display: "swap", preload: false });
 
 // --font-inter / --font-barlow hold only the real font family, without the metric-adjusted
 // Arial fallback next/font appends (Turbopack adds it even with adjustFontFallback: false).
@@ -53,8 +57,12 @@ export default async function SiteLayout({
   // The 2026 site is English-only, so lang stays "en" for every locale prefix.
   // suppressHydrationWarning: the intro boot script adds a class to <html> before React hydrates.
   return (
-    <html lang="en" data-scroll-behavior="smooth" style={fontVars} suppressHydrationWarning>
-      <body>{children}</body>
+    <html lang="en" className={xmasFont.variable} data-scroll-behavior="smooth" style={fontVars} suppressHydrationWarning>
+      <body>
+        {children}
+        {/* Snow, tree and greeting card; renders only from 1 Dec to 6 Jan (?xmas=1 to test). */}
+        <ChristmasDecor />
+      </body>
     </html>
   );
 }

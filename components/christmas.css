@@ -1,0 +1,132 @@
+/* HBC Engineering – Weihnachts-Deko */
+.hbcx-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+.hbcx-snow[hidden]{display:none}
+
+.hbcx-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(244,241,234,.35);background:#15223B;color:#F4F1EA;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(21,34,59,.3);transition:transform .2s,background .2s}
+.hbcx-toggle:hover{transform:scale(1.06);background:#B3261E}
+.hbcx-toggle:focus-visible{outline:2px solid #B3261E;outline-offset:3px}
+.hbcx-toggle[aria-pressed="false"]{opacity:.55}
+.hbcx-toggle svg{width:22px;height:22px}
+
+.hbcx-tree{position:fixed;left:16px;bottom:10px;width:70px;z-index:9997;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(21,34,59,.25))}
+.hbcx-tree .l{animation:hbcx-tw 2.4s ease-in-out infinite}
+.hbcx-tree .star{transform-origin:30px 8px;animation:hbcx-star 3s ease-in-out infinite}
+@keyframes hbcx-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes hbcx-star{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+.hbcx-hat-host{position:relative}
+.hbcx-hat{position:absolute;pointer-events:none;transform:rotate(-20deg);transform-origin:50% 100%;z-index:2}
+.hbcx-hat svg{display:block;width:100%;height:auto}
+
+/* Gruß als schwebende Karte unten in der Mitte: kollidiert nicht mit dem fixen SiteHeader */
+.hbcx-banner{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 180px);
+  background:#15223B;color:#F4F1EA;font-size:14px;font-weight:500;line-height:1.4;text-align:center;
+  padding:11px 46px 11px 20px;border-radius:999px;border:1px solid rgba(244,241,234,.2);
+  box-shadow:0 10px 30px rgba(21,34,59,.35),inset 0 -3px 0 #B3261E;animation:hbcx-in .6s ease-out both .8s}
+@keyframes hbcx-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.hbcx-banner span{margin:0 .5em}
+.hbcx-banner button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;
+  color:#F4F1EA;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px;opacity:.75}
+.hbcx-banner button:hover{opacity:1}
+
+@media (max-width:640px){.hbcx-tree{width:48px;left:8px}
+  .hbcx-banner{font-size:13px;bottom:74px;max-width:calc(100% - 24px);width:max-content;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.hbcx-tree .l,.hbcx-tree .star,.hbcx-banner{animation:none}}
+@media print{.hbcx-snow,.hbcx-toggle,.hbcx-tree,.hbcx-banner,.hbcx-hat{display:none!important}}
+
+/* ---------- Lichterkette ---------- */
+.hbcx-garland{position:absolute;left:0;top:100%;width:100%;pointer-events:none;z-index:60;overflow:visible;margin-top:-5px}
+.hbcx-bulb{animation:hbcx-bulb 2.4s ease-in-out infinite}
+@keyframes hbcx-bulb{0%,100%{opacity:1}45%{opacity:1}60%{opacity:.35}75%{opacity:1}}
+.hbcx-glow{filter:blur(3px)}
+
+/* ---------- Schneehaube ---------- */
+.hbcx-snowcap{position:absolute;left:-4px;right:-4px;top:-9px;width:calc(100% + 8px);height:18px;pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(21,34,59,.25))}
+
+/* ---------- Schneedecke ---------- */
+.hbcx-drift{position:absolute;left:0;bottom:-1px;width:100%;pointer-events:none;z-index:3;overflow:visible}
+.hbcx-sparkle{animation:hbcx-sparkle 3s ease-in-out infinite;opacity:0}
+@keyframes hbcx-sparkle{0%,100%{opacity:0}50%{opacity:1}}
+
+/* ---------- Sterne ---------- */
+.hbcx-stars{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hbcx-stars span{position:absolute;border-radius:50%;background:#fff8e6;box-shadow:0 0 6px 1px rgba(255,236,190,.7);
+  animation:hbcx-star-tw 4s ease-in-out infinite;opacity:.2}
+.hbcx-stars span.big{box-shadow:0 0 10px 3px rgba(255,236,190,.8)}
+@keyframes hbcx-star-tw{0%,100%{opacity:.15}50%{opacity:1}}
+.hbcx-shoot{position:absolute;top:12%;left:8%;width:140px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,rgba(255,248,230,0),#fff8e6);transform:rotate(18deg);animation:hbcx-shoot 9s ease-in 2s infinite}
+@keyframes hbcx-shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}2%{opacity:1}9%{opacity:0;transform:translate(420px,136px) rotate(18deg)}100%{opacity:0}}
+
+/* Gruß-Karte: Countdown */
+.hbcx-banner b{color:#F2C14E;font-weight:700}
+
+@media (prefers-reduced-motion:reduce){.hbcx-bulb,.hbcx-sparkle,.hbcx-stars span,.hbcx-shoot{animation:none}.hbcx-sparkle{opacity:.6}.hbcx-stars span{opacity:.7}}
+@media print{.hbcx-garland,.hbcx-snowcap,.hbcx-drift,.hbcx-stars{display:none!important}}
+
+/* ---------- Gruß ---------- */
+.hbcx-greeting{color:#F4F1EA;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hbcx-greeting p{margin:0}
+.hbcx-greeting .g1,.hbcx-greeting .g3{font-weight:600;font-size:clamp(13px,1.1vw,18px);letter-spacing:.02em}
+.hbcx-greeting .g2{font-family:var(--font-xmas,'Great Vibes'),'Brush Script MT',cursive;font-weight:400;color:#F3D36B;
+  font-size:clamp(32px,3.4vw,60px);line-height:1.05;margin:.06em 0 .02em;
+  text-shadow:0 0 18px rgba(243,211,107,.45),0 2px 10px rgba(0,0,0,.6)}
+.hbcx-greeting.is-large .g1,.hbcx-greeting.is-large .g3{font-size:clamp(16px,1.8vw,26px)}
+.hbcx-greeting.is-large .g2{font-size:clamp(54px,7vw,112px)}
+
+/* ---------- Intro ---------- */
+.hbcx-intro{position:fixed;inset:0;z-index:10050;overflow:hidden;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 120%,#d0652e 0%,#8a3a2c 22%,#3a2440 48%,#15223B 78%,#0c1426 100%);
+  transition:opacity .8s ease}
+.hbcx-intro.is-out{opacity:0;pointer-events:none}
+.hbcx-intro .hbcx-stars{z-index:0}
+.hbcx-intro-moon{position:absolute;right:12%;top:12%;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffaf0,#f1e3c4 60%,#d8c49b);box-shadow:0 0 60px 18px rgba(255,240,200,.25)}
+.hbcx-intro-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:hbcx-fall linear infinite}
+@keyframes hbcx-fall{to{transform:translate(40px,110vh)}}
+.hbcx-intro-stage{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3}
+.hbcx-intro-burst{opacity:0}
+.hbcx-intro.is-greet .hbcx-intro-burst{animation:hbcx-burst .7s ease-out forwards}
+@keyframes hbcx-burst{0%{opacity:1;transform-box:fill-box}100%{opacity:0}}
+.hbcx-intro-logo{position:absolute;left:0;top:0;z-index:2;will-change:transform;transform:translate(-200vw,0)}
+.hbcx-intro-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.hbcx-intro-greeting{position:absolute;left:0;right:0;top:60%;z-index:4;padding:0 16px;opacity:0;transform:translateY(14px);
+  transition:opacity .9s ease .35s,transform .9s ease .35s}
+.hbcx-intro.is-greet .hbcx-intro-greeting{opacity:1;transform:none}
+.hbcx-intro-skip{position:absolute;right:20px;bottom:20px;z-index:5;background:rgba(21,34,59,.6);color:#F4F1EA;
+  border:1px solid rgba(244,241,234,.4);border-radius:999px;padding:10px 18px;font:600 14px/1 inherit;cursor:pointer}
+.hbcx-intro-skip:hover{background:#B3261E}
+.hbcx-intro-skip:focus-visible{outline:2px solid #F3D36B;outline-offset:3px}
+@media (max-width:640px){.hbcx-intro-moon{width:56px;height:56px;right:8%;top:8%}.hbcx-intro-greeting{top:55%}}
+@media (prefers-reduced-motion:reduce){.hbcx-intro-snow i{animation:none;display:none}}
+
+/* ---------- Einbindung in die 2026-Seite ---------- */
+/* body hat dort keine Schrift gesetzt (die steckt in .hbc-home), daher hier explizit */
+.hbcx-banner,.hbcx-intro,.hbcx-greeting{font-family:var(--font-inter),system-ui,sans-serif}
+/* Gruß-Karte erst zeigen, wenn der Cookie-Banner beantwortet ist (beide sitzen unten mittig) */
+body:has(#cookie-banner:not([hidden])) .hbcx-banner{display:none}
+/* Während eines Intros keine Deko über der Animation */
+html.hbc-show-intro .hbcx-banner,html.hbc-show-intro .hbcx-tree,html.hbc-show-intro .hbcx-toggle,
+html.hbc-xmas-intro .hbcx-banner,html.hbc-xmas-intro .hbcx-tree,html.hbc-xmas-intro .hbcx-toggle{display:none}
+/* Abdeckung ab dem ersten Bild, bis das Weihnachts-Intro (Client) gerendert ist; nach 4 s
+   verschwindet sie notfalls von selbst, damit die Seite nie hinter ihr hängen bleibt. */
+html.hbc-xmas-intro:not(.hbc-xmas-ready) body::after{content:"";position:fixed;inset:0;z-index:10049;
+  background:radial-gradient(ellipse at 50% 120%,#d0652e 0%,#8a3a2c 22%,#3a2440 48%,#15223B 78%,#0c1426 100%);
+  animation:hbcx-cover-off 0s linear 4s forwards}
+@keyframes hbcx-cover-off{to{visibility:hidden}}
+/* Gruß im Flaggen-Hero direkt unter „HBC-ENGINEERING“ (FlagHero.tsx) */
+.hbc-home .hero-xmas-greeting{margin:18px -40px 0}
+@media (max-width:700px){
+  /* home.css sperrt dort alle Divs im Hero-Logo (letter-spacing .22em) – nicht den Gruß */
+  .hbc-home .hero-logo .hero-xmas-greeting,.hbc-home .hero-logo .hbcx-greeting{letter-spacing:normal!important}
+  .hbc-home .hero-xmas-greeting{margin:10px -20px 0}
+  .hbc-home .hero-xmas-greeting .g1,.hbc-home .hero-xmas-greeting .g3{font-size:11px}
+  .hbc-home .hero-xmas-greeting .g2{font-size:28px}
+}
+/* Sterne im Flaggen-Hero: z-index 0 statt 1, damit Logo und Text (z-index auto, im DOM danach)
+   darüber liegen, ohne dass FlagHero.tsx dafür eigene z-index-Werte braucht */
+.hbc-home .hbcx-stars{z-index:0}

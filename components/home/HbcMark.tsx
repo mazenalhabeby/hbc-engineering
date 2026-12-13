@@ -1,12 +1,29 @@
 import type { ReactNode } from "react";
+import SleighOrbit from "../SleighOrbit";
+import XmasOnly from "../XmasSeason";
 import { COMET_PATH, RING_PATH } from "./markPaths";
+
+// Orbit ellipse of the mark in viewBox units, least-squares fit to COMET_PATH (the comet's full loop;
+// RING_PATH gives the same ellipse within 4 units). Max deviation of the drawn path: 9.5 units.
+const ORBIT = { cx: 781, cy: 354, rx: 572, ry: 153, angle: -34.6 };
+// Bounding box of the opaque pixels of hbc-letters.webp, scaled to the viewBox.
+const LETTERS_BOX: [number, number, number, number] = [16, 246, 1360, 512];
 
 /**
  * The HBC mark: letters image plus an SVG ring with an orbiting comet (CSS animation
  * "hbcOrbit" in home.css). Used in the flag hero and in the intro.
+ * `sleigh` adds Santa's sleigh on the orbit during the Christmas season (hero only, not the intro).
  * `idSuffix` keeps the SVG gradient/filter/mask ids unique when the mark appears twice.
  */
-export default function HbcMark({ idSuffix = "", children }: { idSuffix?: string; children: ReactNode }) {
+export default function HbcMark({
+  idSuffix = "",
+  sleigh = false,
+  children,
+}: {
+  idSuffix?: string;
+  sleigh?: boolean;
+  children: ReactNode;
+}) {
   const g = `hbcRingG${idSuffix}`;
   const f = `hbcGlow${idSuffix}`;
   const m = `hbcRingM${idSuffix}`;
@@ -59,6 +76,11 @@ export default function HbcMark({ idSuffix = "", children }: { idSuffix?: string
         </g>
       </svg>
       {children}
+      {sleigh && (
+        <XmasOnly>
+          <SleighOrbit viewBox="0 0 1390 736" {...ORBIT} occlude={LETTERS_BOX} size={320} />
+        </XmasOnly>
+      )}
     </div>
   );
 }

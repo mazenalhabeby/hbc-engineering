@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { Fragment } from "react";
+import XmasOnly from "../XmasSeason";
+import { SnowDrift, Stars } from "../XmasExtras";
+import { XmasGreeting } from "../XmasGreeting";
 import HbcMark from "./HbcMark";
 import { C, FONT_BODY, btnOutline, btnPrimary } from "./tokens";
 
@@ -34,11 +37,14 @@ export default function FlagHero() {
           background: "linear-gradient(180deg, rgba(10,10,14,.05) 40%, rgba(10,10,14,.82) 100%)",
         }}
       />
+      <XmasOnly>
+        <Stars />
+      </XmasOnly>
       <div
         className="hero-logo"
         style={{ position: "absolute", top: 44, right: "5%", width: "19%", maxWidth: 280, minWidth: 150, textAlign: "center" }}
       >
-        <HbcMark>
+        <HbcMark sleigh>
           <Image
             src="/assets/img/hbc-letters.webp"
             alt="HBC Engineering"
@@ -63,6 +69,11 @@ export default function FlagHero() {
         >
           HBC-ENGINEERING
         </div>
+        <XmasOnly>
+          <div className="hero-xmas-greeting">
+            <XmasGreeting />
+          </div>
+        </XmasOnly>
       </div>
       <div className="wrap" style={{ position: "relative", textAlign: "center", paddingTop: 360, paddingBottom: 64 }}>
         <div style={{ width: 120, height: 4, background: C.red, margin: "0 auto 28px" }} />
@@ -106,6 +117,9 @@ export default function FlagHero() {
           <a href="#film" style={btnOutline(16, "16px 30px")}>Watch Our Film</a>
         </div>
       </div>
+      <XmasOnly>
+        <SnowDrift firsAt="left" />
+      </XmasOnly>
     </section>
   );
 }

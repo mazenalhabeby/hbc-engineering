@@ -20,6 +20,7 @@ import Stats from "./Stats";
 import TwoCountries from "./TwoCountries";
 import UtilityBar from "./UtilityBar";
 import WhyHbc from "./WhyHbc";
+import XmasIntroGate from "./XmasIntroGate";
 import { C, FONT_BODY } from "./tokens";
 import "./home.css";
 
@@ -47,6 +48,7 @@ export default function HomePage() {
       <QuoteSection />
       <SiteFooter />
       <Intro />
+      <XmasIntroGate />
       <CookieBanner />
       <BackgroundVideoController />
     </div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HbcMark from "./HbcMark";
-import { INTRO_CLASS, INTRO_END_EVENT, isIntroActive } from "./introState";
+import { INTRO_CLASS, INTRO_END_EVENT, isRegularIntroActive } from "./introState";
 
 const PARTICLES = Array.from({ length: 12 });
 
@@ -29,8 +29,8 @@ export default function Intro() {
       window.dispatchEvent(new Event(INTRO_END_EVENT));
     };
 
-    if (!isIntroActive()) {
-      setGone(true); // returning visitor in this session, or reduced motion
+    if (!isRegularIntroActive()) {
+      setGone(true); // returning visitor, reduced motion, or the Christmas intro runs instead
       return;
     }
 
