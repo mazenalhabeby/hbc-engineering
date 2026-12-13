@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HbcMark from "./HbcMark";
-import { INTRO_CLASS, INTRO_END_EVENT, isIntroActive } from "./introState";
+import { INTRO_CLASS, INTRO_END_EVENT, isRegularIntroActive } from "./introState";
 
 const PARTICLES = Array.from({ length: 12 });
 
@@ -33,11 +33,11 @@ export default function Intro() {
       window.dispatchEvent(new Event(INTRO_END_EVENT));
     };
 
-    if (!isIntroActive()) {
+    if (!isRegularIntroActive()) {
       // Intentional: whether the intro runs is only known in the browser (sessionStorage via the
       // boot script, reduced motion). Unmounting after hydration keeps server and client HTML identical.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setGone(true); // returning visitor in this session, or reduced motion
+      setGone(true); // returning visitor, reduced motion, or the Christmas intro runs instead
       return;
     }
 

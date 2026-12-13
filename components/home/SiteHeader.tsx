@@ -1,4 +1,6 @@
 import HeaderLogo from "./HeaderLogo";
+import XmasOnly from "../XmasSeason";
+import { Garland, SnowCap } from "../XmasExtras";
 import { C, btnPrimary } from "./tokens";
 
 const NAV = [
@@ -38,8 +40,11 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <a href="#quote" className="hdr-cta" style={btnPrimary(15, "14px 22px")}>
+        <a href="#quote" className="hdr-cta" style={{ ...btnPrimary(15, "14px 22px"), position: "relative" }}>
           Request a Proposal
+          <XmasOnly>
+            <SnowCap />
+          </XmasOnly>
         </a>
 
         {/* Mobile menu: native <details>, works without JavaScript */}
@@ -74,6 +79,9 @@ export default function SiteHeader() {
           </div>
         </details>
       </div>
+      <XmasOnly>
+        <Garland />
+      </XmasOnly>
     </header>
   );
 }
