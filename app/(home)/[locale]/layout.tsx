@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Default social preview for pages without their own (privacy, terms); the homepage sets its own.
   openGraph: { type: "website", siteName: "HBC Engineering", images: ["/assets/img/og-image.jpg"] },
+  // iPhone Safari turns phone numbers, emails and addresses in plain text into links before React
+  // starts. That changes the server HTML, React reports error #418 and rebuilds the page, which
+  // also drops the intro class the boot script set. Our numbers and emails are real links anyway.
+  formatDetection: { telephone: false, email: false, address: false },
   icons: {
     icon: [{ url: "/assets/img/favicon.png", type: "image/png" }],
     apple: "/assets/img/apple-touch-icon.png",

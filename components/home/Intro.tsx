@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HbcMark from "./HbcMark";
-import { INTRO_CLASS, INTRO_END_EVENT, isRegularIntroActive } from "./introState";
+import { INTRO_CLASS, INTRO_END_EVENT, clearIntroChoice, isRegularIntroActive } from "./introState";
 
 const PARTICLES = Array.from({ length: 12 });
 
@@ -29,6 +29,7 @@ export default function Intro() {
       if (ended) return;
       ended = true;
       document.documentElement.classList.remove(INTRO_CLASS);
+      clearIntroChoice();
       setGone(true);
       window.dispatchEvent(new Event(INTRO_END_EVENT));
     };

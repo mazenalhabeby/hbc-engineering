@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import XmasIntro from "../XmasIntro";
-import { INTRO_END_EVENT, XMAS_INTRO_CLASS, XMAS_READY_CLASS } from "./introState";
+import { INTRO_END_EVENT, XMAS_INTRO_CLASS, XMAS_READY_CLASS, clearIntroChoice, restoreIntroClass } from "./introState";
 
 /** The HBC mark with its orbit, light metal for dark backgrounds, transparent (viewBox 1390 × 736). */
 const LOGO_SRC = "/assets/img/hbc-mark-layered.svg";
@@ -19,6 +19,7 @@ export default function XmasIntroGate() {
   useEffect(() => {
     // Intentional: the boot script's class on <html> is only visible in the browser; starting the
     // intro after hydration keeps server and client HTML identical.
+    restoreIntroClass(); // in case a React rebuild of <html> removed the class
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (document.documentElement.classList.contains(XMAS_INTRO_CLASS)) setRun(true);
   }, []);
@@ -38,6 +39,7 @@ export default function XmasIntroGate() {
   // Stable identity: XmasIntro restarts when onDone changes.
   const done = useCallback(() => {
     document.documentElement.classList.remove(XMAS_INTRO_CLASS, XMAS_READY_CLASS);
+    clearIntroChoice();
     setRun(false);
     window.dispatchEvent(new Event(INTRO_END_EVENT));
   }, []);
