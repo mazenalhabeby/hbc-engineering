@@ -38,7 +38,7 @@
 @media print{.hbcx-snow,.hbcx-toggle,.hbcx-tree,.hbcx-banner,.hbcx-hat{display:none!important}}
 
 /* ---------- Lichterkette ---------- */
-.hbcx-garland{position:absolute;left:0;top:100%;width:100%;pointer-events:none;z-index:60;overflow:visible;margin-top:-5px}
+.hbcx-garland{position:absolute;left:0;right:0;top:100%;width:100%!important;max-width:none!important;pointer-events:none;z-index:60;overflow:visible;margin-top:-5px}
 .hbcx-bulb{animation:hbcx-bulb 2.4s ease-in-out infinite}
 @keyframes hbcx-bulb{0%,100%{opacity:1}45%{opacity:1}60%{opacity:.35}75%{opacity:1}}
 .hbcx-glow{filter:blur(3px)}
@@ -79,7 +79,7 @@
 .hbcx-greeting.is-large .g2{font-size:clamp(54px,7vw,112px)}
 
 /* ---------- Intro ---------- */
-.hbcx-intro{position:fixed;inset:0;z-index:10050;overflow:hidden;cursor:pointer;
+.hbcx-intro{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:10050;overflow:hidden;cursor:pointer;
   background:radial-gradient(ellipse at 50% 120%,#d0652e 0%,#8a3a2c 22%,#3a2440 48%,#15223B 78%,#0c1426 100%);
   transition:opacity .8s ease}
 .hbcx-intro.is-out{opacity:0;pointer-events:none}

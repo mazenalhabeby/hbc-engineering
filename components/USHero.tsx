@@ -1,5 +1,5 @@
 /**
- * HBC Engineering – Hero-Botschaft für den US-Markt
+ * HBC Engineering – Hero-Botschaft für den US-Markt („Engineered in Austria. Trusted in America.“)
  *
  *  <HeroPitch />     Text + Buttons, links im bestehenden FlagHero (FlagHero braucht position:relative)
  *  <BrandStrip />    Leiste „We service machines & controls from …“ direkt unter dem Hero
@@ -18,7 +18,12 @@ const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, '')}`;
 const TRUST = ['OSHA-trained technicians', 'Fully insured', 'Response within 4 business hours'];
 const BRANDS = ['Siemens', 'Bosch Rexroth', 'Festo', 'Weingärtner', 'SMW-Autoblok'];
 
-export function HeroPitch({ quoteHref = '/contact', phone = PHONE }: { quoteHref?: string; phone?: string }) {
+// Spruch im Hero – hier einfach austauschen
+const HEADLINE: [string, string] = ['Engineered in Austria.', 'Trusted in America.'];
+
+export function HeroPitch({ quoteHref = '/contact', phone = PHONE, headline = HEADLINE }: {
+  quoteHref?: string; phone?: string; headline?: [string, string];
+}) {
   return (
     <div className="ush">
       <p className="ush-where">
@@ -26,12 +31,12 @@ export function HeroPitch({ quoteHref = '/contact', phone = PHONE }: { quoteHref
         Dallas, TX · Service nationwide
       </p>
       <h1>
-        European machines.<br />
-        <span>American service.</span>
+        {headline[0]}<br />
+        <span>{headline[1]}</span>
       </h1>
       <p className="ush-lead">
-        Industrial maintenance, machine repair and new builds for plants across the U.S. – by technicians
-        trained on European machine tools, hydraulics and Siemens controls.
+        Austrian engineering know-how, delivered by our team in Dallas: industrial maintenance, machine repair
+        and new builds for plants across the U.S.
       </p>
       <div className="ush-cta">
         <a className="ush-btn" href={quoteHref}>Request a Quote</a>

@@ -136,7 +136,8 @@ export default function ChristmasDecor({
       c: Math.random() < 0.16, s: Math.random() * 6.28,
     });
     const resize = () => {
-      W = window.innerWidth; H = window.innerHeight;
+      W = Math.min(window.innerWidth, window.screen?.width || window.innerWidth);
+      H = Math.min(window.innerHeight, window.screen?.height || window.innerHeight);
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = W < 640 ? Math.round(flakes / 2) : flakes;

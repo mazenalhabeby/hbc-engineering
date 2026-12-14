@@ -52,7 +52,7 @@ export function Garland({ span = 170, sag = 16, spacing = 30 }: { span?: number;
   }, [w, span, sag, spacing]);
 
   return (
-    <svg ref={ref} className="hbcx-garland" aria-hidden="true" height={sag + 26}>
+    <svg ref={ref} className="hbcx-garland" aria-hidden="true" height={sag + 26} style={{ height: sag + 26 }}>
       <path d={wire} fill="none" stroke="#1d2a22" strokeWidth="1.6" />
       {bulbs.map((b, i) => {
         const c = BULBS[i % BULBS.length];

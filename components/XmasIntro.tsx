@@ -33,6 +33,14 @@ type Props = {
 };
 
 const KEY = 'hbcx-intro-seen';
+// Sichtbare Größe: In eingebetteten Ansichten (z. B. Apps, die die Seite in voller Höhe einbetten)
+// ist innerHeight die ganze Seitenhöhe. Dann auf die Bildschirmhöhe begrenzen.
+function viewport() {
+  const sw = window.screen?.width || window.innerWidth;
+  const sh = window.screen?.height || window.innerHeight;
+  return { W: Math.min(window.innerWidth, sw), H: Math.min(window.innerHeight, sh) };
+}
+
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -44,6 +52,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
   const burstRef = useRef<SVGGElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let seen = false;
@@ -82,13 +91,16 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FLY = 4600;          // Flug quer durchs Bild
-    let raf = 0, t0 = 0, released = -1, relY = 0;
+    let raf = 0, t0 = 0, released = -1, relY = 0, pausedAt = 0;
     const timers: number[] = [];
 
     const frame = (now: number) => {
+      const { W, H } = viewport();
+      if (rootRef.current) rootRef.current.style.height = `${H}px`;
+      // Erst loslegen, wenn die Seite sichtbar ist und eine echte Größe hat (Handy, eingebettete Ansichten)
+      if (document.hidden || W < 120 || H < 120) { raf = requestAnimationFrame(frame); return; }
       if (!t0) t0 = now;
       const t = now - t0;
-      const W = window.innerWidth, H = window.innerHeight;
       const scale = clamp(W / 1400, 0.55, 1.15) * 1.75;
       const logoW = Math.min(640, W * 0.8), logoH = logoW / logoRatio;
       const L = Math.min(W * 0.2, 260);                 // Seillänge
@@ -136,11 +148,13 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
     };
 
     if (reduce) {
-      const W = window.innerWidth, H = window.innerHeight;
+      const { W, H } = viewport();
+      if (rootRef.current) rootRef.current.style.height = `${H}px`;
       const logoW = Math.min(640, W * 0.8), logoH = logoW / logoRatio;
       logo.style.width = `${logoW}px`;
       logo.style.transform = `translate(${W / 2 - logoW / 2}px, ${H * 0.36 - logoH / 2}px)`;
-      team.style.display = 'none';
+      const sc = clamp(W / 1400, 0.55, 1.15) * 1.75;
+      team.setAttribute('transform', `translate(${W / 2 + logoW * 0.18} ${H * 0.36 - logoH * 0.62}) scale(${sc})`);
       rope.style.display = 'none';
       // Reduced motion: no flight, go straight to the greeting (decided in the browser).
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -148,15 +162,27 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       timers.push(window.setTimeout(finish, 3200));
     } else {
       raf = requestAnimationFrame(frame);
-      timers.push(window.setTimeout(finish, 11000)); // Sicherheitsnetz: Intro endet immer
     }
-    return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
+    // Pausieren, solange die Seite im Hintergrund ist; danach genau dort weitermachen
+    const onVis = () => {
+      if (document.hidden) { pausedAt = performance.now(); }
+      else if (pausedAt && t0) { t0 += performance.now() - pausedAt; pausedAt = 0; }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    // Sicherheitsnetz: Intro endet immer, gezählt ab dem ersten sichtbaren Moment
+    const safety = window.setInterval(() => {
+      if (t0 && !document.hidden && performance.now() - t0 > 12000) finish();
+    }, 500);
+    return () => {
+      cancelAnimationFrame(raf); timers.forEach(clearTimeout); clearInterval(safety);
+      document.removeEventListener('visibilitychange', onVis);
+    };
   }, [show, logoRatio, finish]);
 
   if (!show) return null;
 
   return (
-    <div className={`hbcx-intro is-${phase}`} onClick={finish} role="dialog" aria-label="Merry Christmas from the HBC Team">
+    <div ref={rootRef} className={`hbcx-intro is-${phase}`} onClick={finish} role="dialog" aria-label="Merry Christmas from the HBC Team">
       <style>{SLEIGH_CSS}</style>
       <Stars count={46} area={0.7} />
       <div className="hbcx-intro-snow" aria-hidden="true">

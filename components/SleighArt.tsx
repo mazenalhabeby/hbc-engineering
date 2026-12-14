@@ -137,7 +137,7 @@ function Sleigh({ ids, santaScale, x = -66 }: { ids: { red: string; gold: string
 type Ids = { fur: string; glow: string; red: string; gold: string };
 
 export function useSleighIds(): Ids {
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   return { fur: `f${uid}`, glow: `g${uid}`, red: `r${uid}`, gold: `o${uid}` };
 }
 
@@ -184,7 +184,7 @@ export function RudolphPart({ ids }: { ids: Ids }) {
 
 /** santaScale: Weihnachtsmann im Schlitten vergrößern (1 = normal) */
 export function SleighTeam({ santaScale = 1 }: { santaScale?: number }) {
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const ids = {
     fur: `f${uid}`, glow: `g${uid}`, red: `r${uid}`, gold: `o${uid}`,
   };
