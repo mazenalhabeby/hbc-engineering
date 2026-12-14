@@ -149,3 +149,7 @@ html.hbcx-hero-in .hbcx-banner{visibility:hidden!important}
   body:has(#cookie-banner:not([hidden])) .hbcx-tree{bottom:10px}
   body:has(#cookie-banner:not([hidden])) .hbcx-toggle{bottom:18px}
 }
+
+/* "Skip intro": "font:600 14px/1 inherit" oben ist ungültig (inherit geht nicht in der Kurzform),
+   Safari zeigt den Button dann in der Serifenschrift des Systems. */
+.hbcx-intro-skip{font:600 14px/1 var(--font-inter),system-ui,sans-serif}

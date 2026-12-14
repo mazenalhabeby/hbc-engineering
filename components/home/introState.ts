@@ -26,11 +26,14 @@ export const XMAS_END = "01-06";
  * season test repeats isXmasSeason() because this script must work before any bundle loads.
  */
 export const INTRO_BOOT_SCRIPT =
-  // Reduced motion: never set a class, so no intro (regular or Christmas) can flash before hydration.
+  // Reduced motion: no regular intro (it is all motion). The Christmas intro still runs, in its calm
+  // version (XmasIntro.tsx: logo and greeting without the flight, no falling snow), so phones with
+  // "Reduce Motion" turned on also get the greeting.
   `try{var h=document.documentElement,s=location.search,d=new Date(),` +
   `md=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),` +
-  `x=/[?&]xmas=1\\b/.test(s)||md>='${XMAS_START}'||md<='${XMAS_END}';` +
-  `if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(s.indexOf('intro')>-1||!sessionStorage.getItem('${INTRO_KEY}'))){` +
+  `x=/[?&]xmas=1\\b/.test(s)||md>='${XMAS_START}'||md<='${XMAS_END}',` +
+  `r=matchMedia('(prefers-reduced-motion: reduce)').matches;` +
+  `if((x||!r)&&(s.indexOf('intro')>-1||!sessionStorage.getItem('${INTRO_KEY}'))){` +
   `h.className+=x?' ${XMAS_INTRO_CLASS}':' ${INTRO_CLASS}';sessionStorage.setItem('${INTRO_KEY}','1')}}catch(e){}`;
 
 /** True while the regular intro is shown (class set by the boot script, and motion not reduced). */
