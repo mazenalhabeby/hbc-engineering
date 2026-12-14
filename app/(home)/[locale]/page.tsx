@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/home/HomePage";
+import { DEBUG_BOOT_SCRIPT } from "@/components/home/debugOverlay";
 import { INTRO_BOOT_SCRIPT } from "@/components/home/introState";
 import { homeJsonLd, jsonLdString } from "@/components/home/jsonLd";
 
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      {/* "?debug=1" only: shows JavaScript errors on screen (for phones without a console). */}
+      <script dangerouslySetInnerHTML={{ __html: DEBUG_BOOT_SCRIPT }} />
       {/* Decides before first paint whether the intro plays (once per browser session). */}
       <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
