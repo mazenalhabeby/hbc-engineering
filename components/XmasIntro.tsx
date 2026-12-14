@@ -41,6 +41,11 @@ function viewport() {
   return { W: Math.min(window.innerWidth, sw), H: Math.min(window.innerHeight, sh) };
 }
 
+/** Writes to the ?debug=1 overlay (components/home/debugOverlay.ts) when it is active; otherwise does nothing. */
+const debugLog = (msg: string) => {
+  if (typeof window !== 'undefined') (window as Window & { __hbcDebug?: (s: string) => void }).__hbcDebug?.(msg);
+};
+
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -57,7 +62,8 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
   useEffect(() => {
     let seen = false;
     try { seen = once && sessionStorage.getItem(KEY) === '1'; } catch {}
-    if (seen) { onDone?.(); return; }
+    if (seen) { debugLog('intro skipped: already seen'); onDone?.(); return; }
+    debugLog('intro start');
     doneRef.current = false;
     // Intentional: sessionStorage is only readable in the browser, so the intro starts after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -65,9 +71,10 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
     setShow(true);
   }, [once, onDone, replayKey]);
 
-  const finish = useCallback(() => {
+  const finish = useCallback((reason: string) => {
     if (doneRef.current) return;
     doneRef.current = true;
+    debugLog(`intro end: ${reason}`);
     setPhase('out');
     try { sessionStorage.setItem(KEY, '1'); } catch {}
     window.setTimeout(() => { setShow(false); onDone?.(); }, 800);
@@ -75,7 +82,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
 
   useEffect(() => {
     if (!show) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') finish(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') finish('Esc key'); };
     window.addEventListener('keydown', onKey);
     document.documentElement.style.overflow = 'hidden';
     return () => {
@@ -123,7 +130,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       let lx = rx - L - logoW * 0.5;
       let ly = ry + logoH * 0.15;
       let rot = -3 + Math.sin(t / 300) * 2;
-      if (released < 0 && (lx >= cx || p >= 0.9)) { released = t; relY = ly; setPhase('greet'); timers.push(window.setTimeout(finish, 3600)); }
+      if (released < 0 && (lx >= cx || p >= 0.9)) { released = t; relY = ly; setPhase('greet'); debugLog('intro greeting'); timers.push(window.setTimeout(() => finish('greeting done'), 3600)); }
       if (released >= 0) {
         const k = (t - released);
         lx = cx + 22 * Math.exp(-k / 260) * Math.sin(k / 95);
@@ -159,7 +166,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       // Reduced motion: no flight, go straight to the greeting (decided in the browser).
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhase('greet');
-      timers.push(window.setTimeout(finish, 3200));
+      timers.push(window.setTimeout(() => finish('calm version done'), 3200));
     } else {
       raf = requestAnimationFrame(frame);
     }
@@ -171,7 +178,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
     document.addEventListener('visibilitychange', onVis);
     // Sicherheitsnetz: Intro endet immer, gezählt ab dem ersten sichtbaren Moment
     const safety = window.setInterval(() => {
-      if (t0 && !document.hidden && performance.now() - t0 > 12000) finish();
+      if (t0 && !document.hidden && performance.now() - t0 > 12000) finish('safety timeout');
     }, 500);
     return () => {
       cancelAnimationFrame(raf); timers.forEach(clearTimeout); clearInterval(safety);
@@ -182,7 +189,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
   if (!show) return null;
 
   return (
-    <div ref={rootRef} className={`hbcx-intro is-${phase}`} onClick={finish} role="dialog" aria-label="Merry Christmas from the HBC Team">
+    <div ref={rootRef} className={`hbcx-intro is-${phase}`} onClick={() => finish('tap on intro')} role="dialog" aria-label="Merry Christmas from the HBC Team">
       <style>{SLEIGH_CSS}</style>
       <Stars count={46} area={0.7} />
       <div className="hbcx-intro-snow" aria-hidden="true">
@@ -219,7 +226,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
         <XmasGreeting large />
       </div>
 
-      <button type="button" className="hbcx-intro-skip" onClick={(e) => { e.stopPropagation(); finish(); }}>
+      <button type="button" className="hbcx-intro-skip" onClick={(e) => { e.stopPropagation(); finish('Skip button'); }}>
         Skip intro
       </button>
     </div>
