@@ -1,0 +1,74 @@
+/* HBC Engineering – US-Hero, Markenleiste, Anruf-Leiste */
+
+/* Dunkler Verlauf links, damit der Text auf dem Flaggenfoto lesbar ist.
+   Im FlagHero: <div className="ush-shade" /> vor <HeroPitch /> einsetzen. */
+.ush-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(13,20,36,.9) 0%,rgba(13,20,36,.72) 34%,rgba(13,20,36,.25) 58%,rgba(13,20,36,0) 72%)}
+
+.ush{position:relative;z-index:2;max-width:620px;color:#F4F1EA}
+.ush *{box-sizing:border-box}
+.ush p,.ush h1,.ush ul{margin:0}
+.ush-where{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#e9dccf}
+.ush-where svg{width:18px;height:18px;fill:none;stroke:#E8574D;stroke-width:2}
+.ush h1{margin-top:14px;font-size:clamp(38px,5vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.015em;color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.ush h1 span{color:#F4F1EA;opacity:.92}
+.ush .ush-lead{margin-top:20px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#e3e6ec;max-width:52ch}
+.ush-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ush-btn,.ush-call{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:4px;
+  font-size:17px;font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.ush-btn{background:#B3261E;color:#fff;box-shadow:0 8px 22px rgba(179,38,30,.35)}
+.ush-btn:hover{background:#c9312a}
+.ush-call{border:2px solid rgba(244,241,234,.75);color:#fff;background:rgba(13,20,36,.25)}
+.ush-call:hover{background:#F4F1EA;color:#15223B;border-color:#F4F1EA}
+.ush-call svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ush a:focus-visible{outline:3px solid #F4F1EA;outline-offset:3px}
+.ush .ush-trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px}
+.ush-trust li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#f1ede6}
+.ush-trust svg{width:20px;height:20px;flex:none;fill:none;stroke:#5CC08A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Markenleiste */
+.usb{background:#15223B;color:#F4F1EA;border-top:3px solid #B3261E}
+.usb-in{max-width:1240px;margin:0 auto;padding:22px clamp(16px,4vw,40px);display:flex;align-items:center;gap:14px 36px;flex-wrap:wrap}
+.usb p{margin:0;font-size:14px;font-weight:600;color:#aab3c3;flex:none}
+.usb ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px}
+.usb li{font-size:18px;font-weight:800;letter-spacing:.01em;color:#fff;opacity:.88}
+
+/* Anruf-Leiste am Handy */
+.usm{display:none}
+@media (max-width:760px){
+  .usm{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:9990;
+    background:#15223B;padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+  .usm a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+  .usm-call{background:#B3261E;color:#fff}
+  .usm-quote{background:#F4F1EA;color:#15223B}
+  .usm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+  body{padding-bottom:72px}
+}
+
+@media (max-width:760px){
+  .ush-shade{background:linear-gradient(180deg,rgba(13,20,36,.55) 0%,rgba(13,20,36,.82) 45%,rgba(13,20,36,.92) 100%)}
+  .ush-btn,.ush-call{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ush-btn,.ush-call{transition:none}}
+
+/* --- Einbau in die HBC-Startseite --- */
+/* home.css färbt alle Links rot (.hbc-home a); Buttons hier wieder weiß bzw. navy */
+.hbc-home .ush a.ush-btn,.hbc-home .ush a.ush-btn:hover,.hbc-home .ush a.ush-call{color:#fff}
+.hbc-home .ush a.ush-call:hover{color:#15223B}
+.hbc-home .usb ul,.hbc-home .ush ul{list-style:none}
+/* FlagHero: Text links unten, Logo + Weihnachtsgruß bleiben in der rechten Spalte.
+   .wrap.hero-main, weil home.css (.hbc-home .wrap) sonst das Padding überschreibt. */
+.hbc-home .wrap.hero-main{padding-top:150px;padding-bottom:72px}
+.hbc-home .hero-main .ush{max-width:min(720px,64%)}
+/* Weihnachten: Platz für die Schneedecke mit den Tannen (SnowDrift, Tannen ca. 150px hoch) */
+.hbc-home section:has(.hbcx-drift) .wrap.hero-main{padding-bottom:160px}
+@media (max-width:760px){
+  .hbc-home .wrap.hero-main{padding-top:300px;padding-bottom:48px}
+  .hbc-home section:has(.hbcx-drift) .wrap.hero-main{padding-bottom:120px}
+  .hbc-home .hero-main .ush{max-width:none}
+}
+/* Die Anruf-Leiste liegt außerhalb von .hbc-home und braucht die Schrift selbst */
+.usm{font-family:var(--font-inter),system-ui,sans-serif}
+/* Solange der Cookie-Hinweis offen ist, hat er Vorrang vor der Anruf-Leiste */
+body:has(#cookie-banner:not([hidden])) .usm{display:none}

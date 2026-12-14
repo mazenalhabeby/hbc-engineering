@@ -55,7 +55,7 @@ export default function Hero() {
             lifecycle, headquartered in Dallas, Texas.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-            <a href="#quote" style={btnPrimary(16, "18px 30px")}>Request a Proposal</a>
+            <a href="#quote" style={btnPrimary(16, "18px 30px")}>Request a Quote</a>
             <a href="#quote" style={btnOutline(16, "16px 28px")}>Schedule an Executive Briefing</a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 40, fontSize: 14, color: C.mist }}>

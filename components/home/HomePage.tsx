@@ -11,6 +11,9 @@ import Industries from "./Industries";
 import Intro from "./Intro";
 import OpenPositions from "./OpenPositions";
 import Process from "./Process";
+import RecentWork from "../RecentWork";
+import { BrandStrip } from "../USHero";
+import { PHONE } from "@/lib/company";
 import QuoteSection from "./QuoteSection";
 import Safety from "./Safety";
 import ServiceArea from "./ServiceArea";
@@ -31,6 +34,7 @@ export default function HomePage() {
       <UtilityBar />
       <SiteHeader />
       <FlagHero />
+      <BrandStrip />
       <Hero />
       <Stats />
       <Divisions />
@@ -38,6 +42,8 @@ export default function HomePage() {
       <TwoCountries />
       <WhyHbc />
       <Capabilities />
+      {/* Shop-floor photos; the proposal button goes to the quote form further down. */}
+      <RecentWork phone={PHONE} proposalHref="#quote" />
       <Industries />
       <Safety />
       <Process />

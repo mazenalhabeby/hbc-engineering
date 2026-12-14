@@ -130,3 +130,22 @@ html.hbc-xmas-intro:not(.hbc-xmas-ready) body::after{content:"";position:fixed;i
 /* Sterne im Flaggen-Hero: z-index 0 statt 1, damit Logo und Text (z-index auto, im DOM danach)
    darüber liegen, ohne dass FlagHero.tsx dafür eigene z-index-Werte braucht */
 .hbc-home .hbcx-stars{z-index:0}
+/* Schwebende Gruß-Karte: nicht über dem Flaggen-Hero (dort steht der große Gruß, und die Karte
+   würde die Hero-Buttons verdecken); erscheint, sobald der Hero aus dem Bild gescrollt ist */
+html.hbcx-hero-in .hbcx-banner{visibility:hidden!important}
+@media (max-width:640px){
+  /* Padding und Rahmen in die Breite einrechnen, sonst ragt die Karte über den Rand und das × ist abgeschnitten */
+  .hbcx-banner{box-sizing:border-box;width:calc(100% - 24px)}
+}
+/* Handy: dort würde die Karte dauerhaft ein Zehntel des Bildschirms über dem Inhalt belegen;
+   der Gruß steht ohnehin groß im Hero */
+@media (max-width:640px){.hbcx-banner{display:none}}
+
+/* Handy: Tannenbaum, Schnee-Schalter und Gruß-Karte über der Anruf-Leiste (us-hero.css, ab 760px) */
+@media (max-width:760px){
+  .hbcx-tree{bottom:82px}
+  .hbcx-toggle{bottom:90px}
+  .hbcx-banner{bottom:94px}
+  body:has(#cookie-banner:not([hidden])) .hbcx-tree{bottom:10px}
+  body:has(#cookie-banner:not([hidden])) .hbcx-toggle{bottom:18px}
+}

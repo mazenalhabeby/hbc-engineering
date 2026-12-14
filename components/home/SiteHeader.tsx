@@ -41,7 +41,7 @@ export default function SiteHeader() {
         </nav>
 
         <a href="#quote" className="hdr-cta" style={{ ...btnPrimary(15, "14px 22px"), position: "relative" }}>
-          Request a Proposal
+          Request a Quote
           <XmasOnly>
             <SnowCap />
           </XmasOnly>

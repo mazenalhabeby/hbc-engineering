@@ -5,6 +5,8 @@ import { Barlow_Condensed, Great_Vibes, Inter } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 import ChristmasDecor from "@/components/ChristmasDecor";
+import { MobileCallBar } from "@/components/USHero";
+import { PHONE } from "@/lib/company";
 import "./base.css";
 
 // Root layout for the 2026 site (homepage, /privacy, /terms).
@@ -66,6 +68,8 @@ export default async function SiteLayout({
     <html lang="en" className={xmasFont.variable} data-scroll-behavior="smooth" style={fontVars} suppressHydrationWarning>
       <body>
         {children}
+        {/* Phone-only call bar (hidden above 760px); "/#quote" so it also works from /privacy and /terms. */}
+        <MobileCallBar phone={PHONE} quoteHref="/#quote" />
         {/* Snow, tree and greeting card; renders only from 1 Dec to 6 Jan (?xmas=1 to test). */}
         <ChristmasDecor />
       </body>

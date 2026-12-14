@@ -90,13 +90,17 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       const t = now - t0;
       const W = window.innerWidth, H = window.innerHeight;
       const scale = clamp(W / 1400, 0.55, 1.15) * 1.75;
-      const logoW = Math.min(760, W * 0.8), logoH = logoW / logoRatio;
+      const logoW = Math.min(640, W * 0.8), logoH = logoW / logoRatio;
       const L = Math.min(W * 0.2, 260);                 // Seillänge
       const cx = W / 2, cy = H * 0.36;
 
       // Gespann: von links nach rechts, im Bogen, nach dem Loslassen steigt es auf
       const p = t / FLY;
-      const tx = -0.22 * W + ease(clamp(p, 0, 1)) * 1.5 * W;
+      // Strecke so gewählt, dass das Logo auf jeder Bildschirmbreite die Mitte erreicht
+      const rearOff = -SLEIGH_REAR[0] * scale;
+      const startX = -0.05 * W - rearOff;
+      const endX = cx + logoW * 0.5 + L + rearOff + W * 0.9;
+      const tx = startX + ease(clamp(p, 0, 1)) * (endX - startX);
       let ty = cy - Math.sin(clamp(p, 0, 1) * Math.PI) * H * 0.1 + Math.sin(t / 260) * 5;
       if (released >= 0) ty -= ((t - released) / 1000) ** 2 * H * 0.55;
       const rx = tx + SLEIGH_REAR[0] * scale, ry = ty + SLEIGH_REAR[1] * scale;
@@ -107,7 +111,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       let lx = rx - L - logoW * 0.5;
       let ly = ry + logoH * 0.15;
       let rot = -3 + Math.sin(t / 300) * 2;
-      if (released < 0 && lx >= cx) { released = t; relY = ly; setPhase('greet'); timers.push(window.setTimeout(finish, 3600)); }
+      if (released < 0 && (lx >= cx || p >= 0.9)) { released = t; relY = ly; setPhase('greet'); timers.push(window.setTimeout(finish, 3600)); }
       if (released >= 0) {
         const k = (t - released);
         lx = cx + 22 * Math.exp(-k / 260) * Math.sin(k / 95);
@@ -128,12 +132,12 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
         rope.style.opacity = String(clamp(1 - (t - released) / 250, 0, 1));
       }
 
-      if (tx < W * 1.4 || released < 0) raf = requestAnimationFrame(frame);
+      if (released < 0 || t - released < 2500) raf = requestAnimationFrame(frame);
     };
 
     if (reduce) {
       const W = window.innerWidth, H = window.innerHeight;
-      const logoW = Math.min(760, W * 0.8), logoH = logoW / logoRatio;
+      const logoW = Math.min(640, W * 0.8), logoH = logoW / logoRatio;
       logo.style.width = `${logoW}px`;
       logo.style.transform = `translate(${W / 2 - logoW / 2}px, ${H * 0.36 - logoH / 2}px)`;
       team.style.display = 'none';
@@ -144,6 +148,7 @@ export default function XmasIntro({ logoSrc, logoRatio = 595 / 318, once = true,
       timers.push(window.setTimeout(finish, 3200));
     } else {
       raf = requestAnimationFrame(frame);
+      timers.push(window.setTimeout(finish, 11000)); // Sicherheitsnetz: Intro endet immer
     }
     return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
   }, [show, logoRatio, finish]);

@@ -22,7 +22,7 @@ export const SLEIGH_CSS = `
 @keyframes hbcx-legf{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}
 @keyframes hbcx-legb{from{transform:rotate(12deg)}to{transform:rotate(-10deg)}}
 @keyframes hbcx-wave{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
-@keyframes hbcx-nose{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes hbcx-nose{0%,100%{opacity:1}50%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.hbcx-deer,.hbcx-deer .fl,.hbcx-deer .bl,.hbcx-wave,.hbcx-rudolph{animation:none}}
 `;
 
@@ -60,9 +60,9 @@ function Reindeer({ x, y = 0, nose = false, shade = false, delay = 0, ids }: {
         {/* Nase */}
         {nose ? (
           <g className="hbcx-rudolph">
-            <circle cx="34.2" cy="-17.4" r="7" fill={`url(#${ids.glow})`} />
-            <circle cx="34.2" cy="-17.4" r="2.4" fill="#FF3B2F" />
-            <circle cx="33.6" cy="-18.1" r=".8" fill="#fff" opacity=".8" />
+            <circle cx="34.6" cy="-17.4" r="12" fill={`url(#${ids.glow})`} />
+            <circle cx="34.6" cy="-17.4" r="3.6" fill="#FF2A1F" stroke="#B3140C" strokeWidth=".6" />
+            <circle cx="33.6" cy="-18.6" r="1.1" fill="#fff" opacity=".85" />
           </g>
         ) : (
           <circle cx="34" cy="-17.4" r="1.4" fill="#2b1a0e" />
@@ -82,9 +82,9 @@ function Reindeer({ x, y = 0, nose = false, shade = false, delay = 0, ids }: {
   );
 }
 
-function Sleigh({ ids }: { ids: { red: string; gold: string } }) {
+function Sleigh({ ids, santaScale, x = -66 }: { ids: { red: string; gold: string }; santaScale: number; x?: number }) {
   return (
-    <g transform="translate(-66 0)">
+    <g transform={`translate(${x} 0)`}>
       {/* Geschenkesack + Pakete */}
       <path d="M-29 -18 C-37 -34 -22 -44 -15 -33 C-12.5 -28 -14 -22 -18 -17 Z" fill="#7A5634" />
       <path d="M-24 -38 C-22 -36 -19 -36 -17.5 -38" stroke="#5b3f22" strokeWidth="1.2" fill="none" />
@@ -92,8 +92,8 @@ function Sleigh({ ids }: { ids: { red: string; gold: string } }) {
       <path d="M-26 -36.5 V-28 M-30 -32 H-22" stroke="#E9C04F" strokeWidth="1.2" transform="rotate(-12 -26 -32)" />
       <rect x="-21" y="-42" width="7" height="7" rx="1" fill="#3E7FD0" transform="rotate(10 -17.5 -38.5)" />
       <path d="M-17.5 -42.5 V-35 M-21 -38.5 H-14" stroke="#F4F1EA" strokeWidth="1.1" transform="rotate(10 -17.5 -38.5)" />
-      {/* Weihnachtsmann */}
-      <g>
+      {/* Weihnachtsmann (vergrößert, sitzt auf der Bank) */}
+      <g transform={`translate(-1 -6) scale(${santaScale}) translate(1 6)`}>
         <path d="M-12 -6 C-14 -17 -8 -25 0 -25 C8 -25 11 -17 9.5 -6 Z" fill="#C42B22" />
         <path d="M-1 -24.5 V-6" stroke="#F4F1EA" strokeWidth="2.6" />
         <path d="M-11.5 -11.5 H9" stroke="#1d1d1d" strokeWidth="2.6" />
@@ -133,7 +133,57 @@ function Sleigh({ ids }: { ids: { red: string; gold: string } }) {
   );
 }
 
-export function SleighTeam() {
+
+type Ids = { fur: string; glow: string; red: string; gold: string };
+
+export function useSleighIds(): Ids {
+  const uid = useId().replace(/:/g, '');
+  return { fur: `f${uid}`, glow: `g${uid}`, red: `r${uid}`, gold: `o${uid}` };
+}
+
+export function SleighDefs({ ids }: { ids: Ids }) {
+  return (
+    <defs>
+        <linearGradient id={ids.fur} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7A4B27" />
+          <stop offset="1" stopColor="#A06A3E" />
+        </linearGradient>
+        <radialGradient id={ids.glow}>
+          <stop offset="0" stopColor="#FF3B2F" stopOpacity=".9" />
+          <stop offset="1" stopColor="#FF5A3C" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={ids.red} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#E0453A" />
+          <stop offset=".55" stopColor="#B3261E" />
+          <stop offset="1" stopColor="#7E1A14" />
+        </linearGradient>
+        <linearGradient id={ids.gold} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#B8861F" />
+          <stop offset=".5" stopColor="#F3D36B" />
+          <stop offset="1" stopColor="#C8951F" />
+        </linearGradient>
+    </defs>
+  );
+}
+
+/* Einzelteile für das gelenkige Gespann – jeweils um den eigenen Mittelpunkt, Unterkante bei y≈12 */
+export function SleighPart({ ids, santaScale = 1 }: { ids: Ids; santaScale?: number }) {
+  return <Sleigh ids={ids} santaScale={santaScale} x={0} />;
+}
+export function ReindeerPairPart({ ids }: { ids: Ids }) {
+  return (
+    <g>
+      <Reindeer x={-9} y={-4} shade delay={0.2} ids={ids} />
+      <Reindeer x={-5} y={0} delay={0} ids={ids} />
+    </g>
+  );
+}
+export function RudolphPart({ ids }: { ids: Ids }) {
+  return <Reindeer x={-5} y={0} nose delay={0.35} ids={ids} />;
+}
+
+/** santaScale: Weihnachtsmann im Schlitten vergrößern (1 = normal) */
+export function SleighTeam({ santaScale = 1 }: { santaScale?: number }) {
   const uid = useId().replace(/:/g, '');
   const ids = {
     fur: `f${uid}`, glow: `g${uid}`, red: `r${uid}`, gold: `o${uid}`,
@@ -146,7 +196,7 @@ export function SleighTeam() {
           <stop offset="1" stopColor="#A06A3E" />
         </linearGradient>
         <radialGradient id={ids.glow}>
-          <stop offset="0" stopColor="#FF5A3C" stopOpacity=".75" />
+          <stop offset="0" stopColor="#FF3B2F" stopOpacity=".9" />
           <stop offset="1" stopColor="#FF5A3C" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={ids.red} x1="0" y1="0" x2="0" y2="1">
@@ -167,7 +217,7 @@ export function SleighTeam() {
       <path d="M-50 -12 C-30 -18 -12 -14 4 -10 C20 -8 34 -12 56 -12" stroke="#7a1a12" strokeWidth=".9" fill="none" />
       {/* hinteres Rentier des Paares */}
       <Reindeer x={-12} y={-4} shade delay={0.2} ids={ids} />
-      <Sleigh ids={ids} />
+      <Sleigh ids={ids} santaScale={santaScale} />
       <Reindeer x={-8} y={0} delay={0} ids={ids} />
       <Reindeer x={52} y={-2} nose delay={0.35} ids={ids} />
     </g>
