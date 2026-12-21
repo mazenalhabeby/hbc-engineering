@@ -3,7 +3,7 @@
 /**
  * Gezeichnetes Gespann: Weihnachtsmann im Schlitten + Rentiere, Rudolph vorne.
  * Lokale Koordinaten: Fahrtrichtung +x, Länge 200 Einheiten (x -104 … 92), Mitte bei 0.
- * Benutzt von SleighOrbit (Fahrt um das Logo) und XmasIntro (Intro).
+ * Benutzt von SleighOrbit (Fahrt um das Logo).
  */
 
 import { useId } from 'react';

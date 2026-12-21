@@ -5,7 +5,7 @@
  * reload or when coming back from a subpage. The flag lives in sessionStorage under
  * INTRO_KEY. Add "?intro" to the URL to force the intro (for testing).
  *
- * From 1 Dec to 6 Jan the Christmas intro (components/XmasIntro.tsx) replaces the regular
+ * From 1 Dec to 6 Jan the Christmas intro (components/HBCXmas.tsx, via XmasIntroGate) replaces the regular
  * one (Intro.tsx). Both share INTRO_KEY, so a session sees at most one intro.
  * Add "?xmas=1" to the URL to get the Christmas season outside December.
  */
@@ -23,7 +23,7 @@ export const INTRO_END_EVENT = "hbc:intro-end";
 const CHOICE_KEY = "__hbcIntro";
 type IntroWindow = Window & { [CHOICE_KEY]?: "xmas" | "regular" };
 
-/** Christmas season, MM-DD. Same window as isXmasSeason() in components/XmasIntro.tsx. */
+/** Christmas season, MM-DD. Same window as isXmasSeason() in components/XmasSeason.tsx. */
 export const XMAS_START = "12-01";
 export const XMAS_END = "01-06";
 
@@ -34,7 +34,7 @@ export const XMAS_END = "01-06";
  */
 export const INTRO_BOOT_SCRIPT =
   // Reduced motion: no regular intro (it is all motion). The Christmas intro still runs, in its calm
-  // version (XmasIntro.tsx: logo and greeting without the flight, no falling snow), so phones with
+  // version (HBCXmas.tsx: only the final frame, no falling snow), so phones with
   // "Reduce Motion" turned on also get the greeting.
   `try{var h=document.documentElement,s=location.search,d=new Date(),` +
   `md=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),` +

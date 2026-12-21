@@ -54,6 +54,7 @@ export default function HomePage() {
       <QuoteSection />
       <SiteFooter />
       <Intro />
+      {/* Christmas: cowboy intro and "N days until Christmas" bar (HBCXmas, 1 Dec to 6 Jan, ?xmas=1 to test) */}
       <XmasIntroGate />
       <CookieBanner />
       <BackgroundVideoController />

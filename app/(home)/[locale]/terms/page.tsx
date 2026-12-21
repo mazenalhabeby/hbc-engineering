@@ -32,7 +32,7 @@ export default function TermsPage() {
 
       <h2>3. Intellectual property</h2>
       <p>
-        The Site and its content, including the HBC and HBCField names and logos, text, images, videos and design, are
+        The Site and its content, including the HBC and HBC Field names and logos, text, images, videos and design, are
         owned by HBC or its licensors and are protected by intellectual property laws. You may not copy, modify,
         distribute or use them without our prior written permission, except for viewing and printing pages for your own
         internal business use.

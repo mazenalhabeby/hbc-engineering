@@ -24,7 +24,7 @@ export default function UtilityBar() {
           <a href={PHONE_HREF} style={{ color: C.white, fontWeight: 600 }}>{PHONE}</a>
           <a href={EMAIL_HREF} style={{ color: C.mist }}>{EMAIL}</a>
           <a href="https://shop.hbc-engineering.com" style={{ color: C.mist }}>Shop</a>
-          <a href="https://www.hbcfield.com" style={{ color: C.mist }}>HBCField App</a>
+          <a href="https://www.hbcfield.com" style={{ color: C.mist }}>HBC Field App</a>
         </div>
       </div>
     </div>

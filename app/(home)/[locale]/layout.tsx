@@ -74,8 +74,9 @@ export default async function SiteLayout({
         {children}
         {/* Phone-only call bar (hidden above 760px); "/#quote" so it also works from /privacy and /terms. */}
         <MobileCallBar phone={PHONE} quoteHref="/#quote" />
-        {/* Snow, tree and greeting card; renders only from 1 Dec to 6 Jan (?xmas=1 to test). */}
-        <ChristmasDecor />
+        {/* Snow and tree; renders only from 1 Dec to 6 Jan (?xmas=1 to test). Its countdown card is off:
+            the homepage shows the countdown of components/HBCXmas.tsx instead. */}
+        <ChristmasDecor banner={false} />
       </body>
     </html>
   );

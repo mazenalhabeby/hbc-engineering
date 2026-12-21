@@ -49,7 +49,7 @@ export default function PrivacyPage() {
       <h2>3. How we share information</h2>
       <p>
         We share personal information only with service providers who help us run our business (for example website
-        hosting, email delivery and our field service platform HBCField), within the HBC Group (HBC USA Inc. and HBC
+        hosting, email delivery and our field service platform HBC Field), within the HBC Group (HBC USA Inc. and HBC
         GmbH) where needed to handle your request, or when required by law. Service providers may only use the
         information to perform services for us.
       </p>

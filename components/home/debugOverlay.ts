@@ -8,7 +8,7 @@
  *  - browser, reduced-motion and storage state, how the page was opened (navigate/reload/back)
  *  - JavaScript errors, failed file loads, rejected promises and console.error
  *  - every change of the <html> class (intro chosen, intro ready, intro over) and when the intro
- *    overlay appears or disappears; XmasIntro.tsx reports start and end reason via window.__hbcDebug
+ *    overlay appears or disappears
  *  - page unload / hide; the log is kept in sessionStorage, so after a reload the previous
  *    page's log is shown too
  *  - whether React started and the Christmas decoration is on the page after 1.5 / 4 / 8 seconds
@@ -54,7 +54,7 @@ var introOn=false;
 function watchBody(){
   if(!document.body){setTimeout(watchBody,30);return}
   try{new MutationObserver(function(){
-    var i=document.querySelector('.hbcx-intro');
+    var i=document.querySelector('.hbcc-intro');
     if(!!i!==introOn){introOn=!!i;add('intro overlay '+(i?'ON SCREEN':'GONE'))}
     if(box&&!box.isConnected)show();
   }).observe(document.body,{childList:true,subtree:true})}catch(e){}}
@@ -66,5 +66,5 @@ addEventListener('pointerdown',function(e){var t=e.target;add('tap on '+(t&&t.cl
 [1500,4000,8000].forEach(function(t){setTimeout(function(){
   var top=document.getElementById('top');
   var react=!!top&&Object.keys(top).some(function(k){return k.indexOf('__react')===0});
-  add('check | react started: '+react+' | intro: '+((document.querySelector('.hbcx-intro')||{}).className||'none')+' | garland: '+!!document.querySelector('.hbcx-garland')+' | snow: '+!!document.querySelector('.hbcx-snow'))},t)});
+  add('check | react started: '+react+' | intro: '+((document.querySelector('.hbcc-intro')||{}).className||'none')+' | garland: '+!!document.querySelector('.hbcx-garland')+' | snow: '+!!document.querySelector('.hbcx-snow'))},t)});
 }catch(e){}})();`;

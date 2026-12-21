@@ -9,7 +9,7 @@ const NAV = [
   { href: "#services", label: "Capabilities" },
   { href: "#industries", label: "Industries" },
   { href: "#careers", label: "Careers" },
-  { href: "#hbcfield", label: "HBCField App", accent: true },
+  { href: "#hbcfield", label: "HBC Field App", accent: true },
 ];
 
 export default function SiteHeader() {

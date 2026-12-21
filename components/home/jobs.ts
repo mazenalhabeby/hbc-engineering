@@ -80,7 +80,7 @@ export const JOBS: Job[] = [
     summary:
       "Keep our Dallas office running — scheduling, customer communication and back-office support for our field teams.",
     tasks: [
-      "Coordinate technician schedules and job assignments in HBCField",
+      "Coordinate technician schedules and job assignments in HBC Field",
       "Handle customer calls, emails and quote requests",
       "Prepare quotes, invoices and service documentation",
       "Manage purchasing, supplier contacts and office supplies",

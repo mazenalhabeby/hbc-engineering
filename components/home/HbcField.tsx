@@ -41,7 +41,7 @@ export default function HbcField() {
             }}
           >
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2FCB7E" }} />
-            Built by HBC · HBCField
+            Built by HBC · HBC Field
           </div>
           <h2 style={heading(64, { lineHeight: 0.98, margin: "0 0 20px" })}>
             The Field,
@@ -50,7 +50,7 @@ export default function HbcField() {
           </h2>
           <p style={lead(18, { margin: "0 0 32px" })}>
             Our crews don&apos;t run on clipboards. Every HBC job is dispatched, tracked and closed in{" "}
-            <strong style={{ color: C.navy }}>HBCField</strong> — the field service platform we built for our own
+            <strong style={{ color: C.navy }}>HBC Field</strong> — the field service platform we built for our own
             operations. You see live status, GPS-verified attendance and signed service reports. Now any field team can
             use it.
           </p>
@@ -77,7 +77,7 @@ export default function HbcField() {
               Start 14-Day Free Trial
             </a>
             <a href="https://www.hbcfield.com" style={btnOutline(16, "16px 26px", C.navy)}>
-              Explore HBCField →
+              Explore HBC Field →
             </a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", fontSize: 14, color: C.muted }}>
@@ -107,7 +107,7 @@ export default function HbcField() {
             </div>
             <Image
               src="/assets/img/hbcfield-dashboard.webp"
-              alt="HBCField dashboard in the web app"
+              alt="HBC Field dashboard in the web app"
               width={1568}
               height={560}
               sizes="(max-width: 1100px) 100vw, 600px"
@@ -131,14 +131,14 @@ export default function HbcField() {
           >
             <Image
               src="/assets/img/hbcfield-mobile.webp"
-              alt="HBCField technician app home screen"
+              alt="HBC Field technician app home screen"
               width={404}
               height={873}
               sizes="220px"
               style={{ width: "100%", height: "auto", display: "block", borderRadius: 20 }}
             />
           </div>
-          <div style={{ fontSize: 13, color: C.muted, marginTop: 16 }}>Real screens: HBCField web dashboard &amp; technician app</div>
+          <div style={{ fontSize: 13, color: C.muted, marginTop: 16 }}>Real screens: HBC Field web dashboard &amp; technician app</div>
         </div>
       </div>
     </section>
